@@ -1,12 +1,12 @@
 /* Mockup sidebar per kategori (konsep @kodebin): Scroll Progress / Radial / Vertical Typography.
    Mati = katalog persis live. Kategori dari data-cat kartu (kolom category database). */
 (function () {
-  var KEY = "arv-mockup-sidebar";
+  var KEY = "arv-mockup-sidebar-v2";
   var ORDER = ["video-lirik", "mixed-media", "starter-kreator", "iklan-produk"];
   var LABELS = { "video-lirik": "Video Lirik", "mixed-media": "Mixed Media", "starter-kreator": "Starter Kreator", "iklan-produk": "Iklan Produk" };
-  var STYLES = ["scroll", "radial", "typo", "mati"];
+  var STYLES = ["typo", "scroll", "radial", "mati"];
   var NAMES = { scroll: "Scroll", radial: "Radial", typo: "Typo", mati: "Mati" };
-  var style = "scroll";
+  var style = "typo";
   try { var saved = localStorage.getItem(KEY); if (STYLES.indexOf(saved) >= 0) style = saved; } catch (e) {}
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var originalOrder = null, grouped = false, sections = [], observer = null, ui = {};
@@ -80,13 +80,15 @@
       wrap.appendChild(b); ui.btns[s.cat] = b;
     });
     document.body.appendChild(wrap);
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          Object.keys(ui.btns).forEach(function (k) { ui.btns[k].classList.toggle("active", k === en.target.dataset.cat); });
-        }
+    function setActive() {
+      var band = window.innerHeight * 0.475, cur = null;
+      sections.forEach(function (s) {
+        var r = s.el.getBoundingClientRect();
+        if (r.top <= band && r.bottom > band) cur = s.cat;
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+      if (cur) Object.keys(ui.btns).forEach(function (k) { ui.btns[k].classList.toggle("active", k === cur); });
+    }
+    var io = new IntersectionObserver(setActive, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { io.observe(s.el); });
     ui.io = io;
   }
@@ -115,25 +117,52 @@
   }
   function buildTypo() {
     document.body.classList.add("sb-typo-on");
+    /* Mitigasi 1: satu pintu kategori — reset filter pill ke "Semua" supaya
+       tidak ada kartu tersembunyi oleh filter lama; pill disembunyikan CSS. */
+    var semua = document.querySelector('.pill[data-cat="semua"]');
+    if (semua && !semua.classList.contains("active")) semua.click();
     var wrap = document.createElement("div"); wrap.id = "sb-typo";
     ui.btns = {};
     sections.forEach(function (s, i) {
-      var b = document.createElement("button"); b.type = "button";
-      b.innerHTML = '<span class="tnum">' + String(i + 1).padStart(2, "0") + "</span>" + s.label.toUpperCase();
+      var num = String(i + 1).padStart(2, "0");
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Kategori " + s.label);
+      /* Mitigasi 3: chip horizontal untuk kategori aktif.
+         Mitigasi 4: tombol selebar 44px (area sentuh), visual rel di .trail. */
+      b.innerHTML = '<span class="tchip">' + num + " · " + s.label + '</span><span class="trail"><span class="tnum">' + num + "</span>" + s.label.toUpperCase() + "</span>";
       b.addEventListener("click", function () { jump(s.cat); });
       wrap.appendChild(b); ui.btns[s.cat] = b;
     });
     document.body.appendChild(wrap);
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) Object.keys(ui.btns).forEach(function (k) { ui.btns[k].classList.toggle("active", k === en.target.dataset.cat); });
+    /* Kategori aktif ditentukan geometris (section yang memuat garis tengah
+       layar) supaya lompat jauh tidak meninggalkan label aktif yang salah. */
+    function setActive() {
+      var band = window.innerHeight * 0.475, cur = null;
+      sections.forEach(function (s) {
+        var r = s.el.getBoundingClientRect();
+        if (r.top <= band && r.bottom > band) cur = s.cat;
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+      if (cur) Object.keys(ui.btns).forEach(function (k) { ui.btns[k].classList.toggle("active", k === cur); });
+    }
+    var io = new IntersectionObserver(setActive, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { io.observe(s.el); });
     ui.io = io;
+    setActive();
+    /* Mitigasi 2: rel hanya tampil saat section katalog (#showcase) di layar —
+       tersembunyi di hero/bundle dan sesudah katalog (footer). */
+    var showcase = document.getElementById("showcase");
+    if (showcase && "IntersectionObserver" in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { wrap.classList.toggle("sb-rail-show", en.isIntersecting); });
+      }, { rootMargin: "-8% 0px -12% 0px" });
+      rio.observe(showcase);
+      ui.railIo = rio;
+    } else {
+      wrap.classList.add("sb-rail-show");
+    }
   }
   function apply() {
     if (ui.io) { ui.io.disconnect(); ui.io = null; }
+    if (ui.railIo) { ui.railIo.disconnect(); ui.railIo = null; }
     clearUI();
     if (style === "mati") { ungroup(); return; }
     group();
