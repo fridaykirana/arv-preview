@@ -28,12 +28,13 @@
 /*.css
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/sw.js
-  Cache-Control: no-cache, must-revalidate
-
-/service-worker.js
-  Cache-Control: no-cache, must-revalidate
-
 /*.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/service-worker.js
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
