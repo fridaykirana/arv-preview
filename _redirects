@@ -1,5 +1,10 @@
 /f /katalog 302
 /f/* /katalog/:splat 302
-/hub/ /hub 200
-/panduan/ /panduan 200
-/katalog/* /katalog 200
+https://www.arv.web.id/* https://arv.web.id/:splat 301
+/katalog/ /katalog 301
+/katalog/:id/ /katalog/:id 301
+/hub/ /hub 301
+/panduan/ /panduan 301
+/tentang/ /tentang 301
+/kontak/ /kontak 301
+/affiliator/ /affiliator 301
