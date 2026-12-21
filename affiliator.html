@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Dashboard Affiliator — ARV Supply</title><link rel="icon" href="/arv-preview/favicon.png"><style>
+@font-face{font-family:"Bangers";src:url("/arv-preview/assets/comic/fonts/Bangers-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("/arv-preview/assets/comic/fonts/ComicNeue-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("/arv-preview/assets/comic/fonts/ComicNeue-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B3325;--navy2:#123F2E;--gold:#FFC81A;--gold2:#EBC34B;--ink:#0D0D0D;--paper:#FAFAFA;--cream:#E7E4C6;--muted:#A8C4B2;--green:#35c759;--red:#ff6b5e;--card:#143C2C;--line:#265C42}
+body{font-family:"Comic Neue","Comic Sans MS",system-ui,sans-serif;background:var(--navy);color:var(--paper);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 48px}
+.logo{display:block;width:190px;height:auto;max-width:60vw;margin:10px auto 6px}
+h1{font-family:"Bangers","Comic Neue",cursive;font-weight:400;letter-spacing:.04em;text-align:center;font-size:30px;color:var(--gold)}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#0a1730;color:var(--paper);font-size:16px;font-family:inherit}
+input:focus{outline:none;border-color:var(--gold)}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gold);color:var(--ink);font-family:"Bangers",cursive;font-size:20px;letter-spacing:.05em;cursor:pointer;margin-top:16px;box-shadow:0 4px 0 #a97e00}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a97e00}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-ghost{background:transparent;color:var(--paper);border:2px solid var(--line);box-shadow:none;font-size:16px;padding:10px}
+.err{background:#3d1420;border:2px solid var(--red);color:#ffd9d4;border-radius:12px;padding:11px 13px;margin-top:14px;font-size:14px;display:none}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px;line-height:1.5}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 2px}
+.topbar .logo{width:120px;height:auto;margin:0}
+.hello{font-size:15px;color:var(--muted)}
+.hello b{color:var(--paper);font-size:18px}
+.chip{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px;vertical-align:2px}
+.modepantau{display:inline-block;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px;margin-top:6px}
+.refresh-row{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+.btn-refresh{flex:0 0 auto;width:auto;margin:0;padding:10px 18px;font-size:17px}
+.stamp{color:var(--muted);font-size:12.5px}
+.spin{display:inline-block;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lvl-head{display:flex;align-items:center;gap:14px}
+.medal{flex:0 0 64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,var(--gold) 60%,#c99300);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Bangers",cursive;font-size:26px;color:var(--ink)}
+.lvl-title{font-family:"Bangers",cursive;font-size:24px;color:var(--gold);letter-spacing:.03em}
+.lvl-sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.bar{height:16px;background:#0a1730;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ffb400,var(--gold));border-radius:999px;transition:width .5s}
+.progress-txt{font-size:14px}
+.progress-txt b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.stat .k{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-family:"Bangers",cursive;font-size:25px;color:var(--paper);margin-top:3px;letter-spacing:.02em}
+.stat .v.gold{color:var(--gold)}
+.stat .s{color:var(--muted);font-size:12.5px;margin-top:2px}
+h2{font-family:"Bangers",cursive;font-weight:400;font-size:21px;color:var(--gold);letter-spacing:.04em;margin-bottom:8px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.col .n{font-size:12px;font-weight:700;color:var(--gold)}
+.col .b{width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold),#c99300);border:2px solid var(--ink);border-radius:7px 7px 3px 3px;min-height:5px}
+.col .d{font-size:11px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1.5px dashed var(--line);font-size:14.5px}
+.row:last-child{border-bottom:none}
+.row .l small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.row .r{text-align:right;font-weight:700;white-space:nowrap}
+.row .r small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.badge.self{background:#3a2c00;color:var(--gold2);border:1px solid var(--gold2)}
+.badge.ok{background:#0f2f1a;color:var(--green);border:1px solid var(--green)}
+.badge.wait{background:#3a2c00;color:var(--gold2);border:1px solid var(--gold2)}
+.empty{color:var(--muted);font-size:14px;padding:8px 0;line-height:1.55}
+.ladder .row{align-items:center}
+.ladder .cur{background:rgba(255,200,26,.09);border-radius:10px;padding-left:8px;padding-right:8px}
+.lvl-n{font-family:"Bangers",cursive;color:var(--gold);font-size:17px}
+.caption-box{background:#0a1730;border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:999px;border:2px solid var(--ink);transition:transform .25s;z-index:50;font-size:14.5px;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.6}
+@media (min-width:720px){.wrap{max-width:640px}h1{font-size:34px}}
+</style></head><body><div class="wrap"><section id="view-login"><img class="logo" src="/arv-preview/arv-v2-stacked.png" alt="ARV Supply" width="984" height="487"><h1>Dashboard Affiliator</h1><p class="sub">Pantau penjualan &amp; penghasilan kodemu di sini.</p><div class="card"><label for="in-email">Email affiliator</label><input id="in-email" type="email" autocomplete="email" inputmode="email" placeholder="email@contoh.id"><label for="in-code">Kode referral kamu</label><input id="in-code" type="text" autocomplete="off" autocapitalize="characters" placeholder="MIS. CHRIS20"><button class="btn" id="btn-login" type="button">MASUK</button><div class="err" id="login-err"></div></div><p class="note">Masuk hanya bisa dengan pasangan email + kode milikmu sendiri.<br>Dashboard ini hanya untuk memantau — tidak ada yang bisa diubah dari sini.</p></section><section id="view-dash" class="hidden"><div class="topbar"><img class="logo" src="/arv-preview/arv-v2-stacked.png" alt="ARV Supply" width="984" height="487"><button class="btn btn-ghost" id="btn-logout" type="button" style="width:auto;margin:0;padding:8px 16px">Keluar</button></div><p class="hello">Halo, <b id="d-name">—</b><span class="chip" id="d-code">—</span></p><span class="modepantau">Mode pantau — data diperbarui otomatis oleh toko</span><div class="refresh-row"><button class="btn btn-refresh" id="btn-refresh" type="button">↻ Refresh</button><span class="stamp" id="d-stamp">Terakhir diperbarui: —</span></div><div class="card"><div class="lvl-head"><div class="medal" id="d-medal">0</div><div><div class="lvl-title" id="d-lvl-title">Level 0 · Baru Mulai</div><div class="lvl-sub" id="d-lvl-sub">Komisi kamu sekarang 25%</div></div></div><div class="bar"><i id="d-bar" style="width:0%"></i></div><p class="progress-txt" id="d-progress">—</p></div><div class="grid"><div class="stat"><div class="k">Total Penjualan</div><div class="v" id="d-sales">0</div><div class="s" id="d-sales-amt">Rp0</div></div><div class="stat"><div class="k">Total Penghasilan</div><div class="v gold" id="d-earn">Rp0</div><div class="s" id="d-earn-sub">komisi + bonus level</div></div><div class="stat"><div class="k">Belum Dibayar</div><div class="v" id="d-unpaid">Rp0</div><div class="s">dibayar tiap Senin</div></div><div class="stat"><div class="k">Sudah Dibayar</div><div class="v" id="d-paid">Rp0</div><div class="s" id="d-bonus-sub">bonus level didapat Rp0</div></div></div><div class="card"><h2>Penjualan 7 Hari Terakhir</h2><div class="chart" id="d-chart"></div></div><div class="card"><h2>Skill Gratis Bahan Promo</h2><p class="progress-txt" id="d-freeskill">—</p><div class="bar"><i id="d-fs-bar" style="width:0%"></i></div><p class="note" style="text-align:left;margin-top:6px">Tiap 3 penjualan lunas pakai kodemu, kamu dapat 1 skill gratis buat bahan promo berikutnya.</p></div><div class="card"><h2>Riwayat Penjualan</h2><div id="d-history"></div></div><div class="card"><h2>Pembayaran Komisi</h2><div id="d-payouts"></div><p class="note" style="text-align:left;margin-top:8px">Komisi + bonus level dibayar bersama setiap Senin untuk penjualan minggu sebelumnya.</p></div><div class="card"><h2>Kode &amp; Caption Promo</h2><div class="btn-row"><button class="btn" id="btn-copy-code" type="button" style="margin-top:0">SALIN KODE</button></div><div class="caption-box" id="d-caption" style="margin-top:12px"></div><div class="btn-row"><button class="btn btn-ghost" id="btn-copy-caption" type="button">Salin Caption</button></div></div><div class="card ladder"><h2>Tangga Level</h2><div id="d-ladder"></div><p class="note" style="text-align:left;margin-top:8px">Level dihitung dari total penjualan lunas pakai kodemu dan tidak pernah turun. Bonus level dibayar sekali bersama pembayaran komisi mingguan. Persen komisi baru berlaku untuk penjualan sesudah level tercapai.</p></div><p class="footer">ARV Supply · Dashboard Affiliator<br>Data hanya milik kodemu — data pembeli tidak ditampilkan di sini.</p></section></div><div class="toast" id="toast"></div><script src="/arv-preview/affiliator.js?v=astro1"></script></body></html>

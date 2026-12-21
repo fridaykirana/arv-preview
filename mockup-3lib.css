@@ -1,0 +1,15 @@
+/* Mockup 3 library (GSAP+ScrollTrigger, Motion, Lenis) — add-only.
+   Tanpa JS/library ini halaman tetap persis live. */
+#mockup-anim-toggle{
+  position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:9999;border:2px solid #141414;border-radius:999px;
+  background:#ffd23f;color:#141414;font:800 12px/1.2 system-ui,sans-serif;
+  padding:9px 13px;box-shadow:3px 3px 0 #141414;cursor:pointer;
+}
+#mockup-anim-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+html.anim3-on .w3{display:inline-block;will-change:transform,opacity}
+html.anim3-on .skill-card{will-change:transform,opacity}
+html.anim3-on{scroll-behavior:auto}
+@media (prefers-reduced-motion: reduce){
+  html.anim3-on .w3{will-change:auto}
+}
