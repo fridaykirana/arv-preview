@@ -1,0 +1,61 @@
+/* Hero slider terintegrasi — CSS transform murni, tanpa pustaka */
+body:not(.hsi-off) #bundle-slider{display:none!important}
+body.detail-mode .hsi-wrap,body.bundle-detail-mode .hsi-wrap,body.detail-mode .hsi-fp,body.bundle-detail-mode .hsi-fp{display:none!important}
+body.hsi-off .hsi-wrap{display:none!important}
+body.hsi-fp-off .hsi-fp{display:none!important}
+#hsi-hero{padding:0!important;margin:0!important}
+.hsi-wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:4px 14px 0;text-align:center}
+.hsi-info{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 9px}
+.hsi-info .hsi-nama,.hsi-info .hsi-flash-meta{width:100%;text-align:center}
+.hsi-info .hsi-tombol,.hsi-info .hsi-nav{margin-top:3px}
+.hsi-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;align-items:center;justify-content:flex-start;background:#FAFAFA;border:2px solid #0D0D0D;border-radius:14px;box-shadow:3px 3px 0 #0D0D0D;padding:6px 8px;margin:2px 0 6px;scrollbar-width:none}
+.hsi-bar::-webkit-scrollbar{display:none}
+.hsi-bar .hsi-tag{font-family:"Bangers",cursive;letter-spacing:.06em;background:#EBC34B;border:2px solid #0D0D0D;border-radius:8px;padding:1px 8px;font-size:15px}
+.hsi-bar button{font:inherit;font-size:11.5px;font-weight:700;border:2px solid #0D0D0D;border-radius:999px;padding:4px 8px;background:#FAFAFA;cursor:pointer;box-shadow:2px 2px 0 #0D0D0D;white-space:nowrap}
+.hsi-bar button.on{background:#C81F1E;color:#FAFAFA}
+.hsi-judul{font-family:"Bangers",cursive;color:#E7E4C6;font-size:20px;letter-spacing:.05em;text-shadow:2px 2px 0 rgba(0,0,0,.4);margin:0}
+.hsi-sub{display:none}
+.hsi-stage{position:relative;height:150px;perspective:950px;touch-action:pan-y;overflow:visible}
+.hsi-card{position:absolute;left:50%;top:3px;width:96px;margin-left:-48px;border:3px solid #0D0D0D;border-radius:15px;background:#FAFAFA;box-shadow:4px 5px 0 rgba(0,0,0,.4);overflow:hidden;cursor:pointer;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .3s,filter .45s,box-shadow .45s;will-change:transform,filter;text-align:left;filter:brightness(.6) saturate(.72)}
+.hsi-card.aktif{filter:brightness(1.04) saturate(1.08);box-shadow:0 0 0 3px #EBC34B,7px 9px 0 rgba(0,0,0,.5)}
+.hsi-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#0D0D0D}
+.hsi-card.aktif img{animation:hsiMelayang 3.2s ease-in-out infinite}
+@keyframes hsiMelayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+body.hsi-jeda .hsi-card.aktif img{animation-play-state:paused}
+.hsi-chip{position:absolute;top:6px;left:6px;z-index:3;background:#EBC34B;border:2px solid #0D0D0D;border-radius:999px;padding:1px 6px;font-size:9px;font-weight:800;line-height:1.35;max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsi-chip.flash{background:#C81F1E;color:#FAFAFA}
+.hsi-card .hsi-nama-kecil{font-family:"Bangers",cursive;font-size:13.5px;letter-spacing:.04em;padding:4px 7px 6px;color:#0D0D0D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsi-lock{position:absolute;right:6px;top:26px;z-index:3;background:#0D0D0D;color:#EBC34B;border:2px solid #FAFAFA;border-radius:999px;padding:1px 6px;font-size:8.5px;font-weight:800}
+.hsi-info{margin-top:4px}
+.hsi-kat{display:inline-block;background:#EBC34B;border:2px solid #0D0D0D;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;color:#0D0D0D}
+.hsi-kat.flash{background:#C81F1E;color:#FAFAFA}
+.hsi-nama{font-family:"Bangers",cursive;color:#E7E4C6;font-size:21px;letter-spacing:.04em;line-height:1.05;margin:2px 0 0;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.hsi-harga{color:#E7E4C6;font-size:14.5px;font-weight:700}
+.hsi-harga s{opacity:.65;font-weight:400;font-size:15px;margin-right:6px}
+.hsi-flash-meta{color:#E7E4C6;font-size:11.5px;font-weight:700;margin-top:2px}
+.hsi-flash-meta .hsi-count{font-variant-numeric:tabular-nums;background:#0D0D0D;border:2px solid #EBC34B;border-radius:8px;padding:0 7px;margin-left:4px}
+.hsi-tombol{display:flex;gap:8px;justify-content:center;margin:5px 0 1px;flex-wrap:wrap}
+.hsi-btn{font:inherit;font-weight:700;border:2px solid #0D0D0D;border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:3px 3px 0 #0D0D0D;font-size:13px;text-decoration:none;display:inline-block}
+.hsi-btn.beli{background:#C81F1E;color:#FAFAFA}
+.hsi-btn.beli.terkunci{background:#5c5648}
+.hsi-btn.lihat{background:#FAFAFA;color:#0D0D0D}
+.hsi-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.hsi-panah{width:34px;height:34px;border-radius:50%;border:2px solid #0D0D0D;background:#FAFAFA;font-size:17px;font-weight:700;cursor:pointer;box-shadow:2px 2px 0 #0D0D0D}
+.hsi-dots{display:flex;gap:7px}
+.hsi-dot{width:11px;height:11px;border-radius:50%;border:2px solid #0D0D0D;background:#FAFAFA;cursor:pointer;padding:0}
+.hsi-dot.on{background:#EBC34B}
+.hsi-petunjuk{display:none}
+/* follow path */
+.hsi-fp{max-width:480px;margin:22px auto 6px;padding:0 14px}
+.hsi-fp-box{background:#E7E4C6;border:3px solid #0D0D0D;border-radius:20px;box-shadow:5px 6px 0 rgba(0,0,0,.45);padding:16px 14px 20px}
+.hsi-fp-box h2{font-family:"Bangers",cursive;font-size:26px;letter-spacing:.04em;text-align:center;color:#0D0D0D;margin:0}
+.hsi-fp-box .sub{text-align:center;color:#5c5648;font-size:13.5px;margin:2px 0 6px}
+.hsi-fp-wrap{position:relative;height:430px}
+.hsi-fp-svg{position:absolute;left:50%;top:0;transform:translateX(-50%);height:430px;width:120px}
+.hsi-fp-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#EBC34B;border:3px solid #0D0D0D;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:2px 2px 0 #0D0D0D;z-index:3;will-change:transform}
+.hsi-fp-langkah{position:absolute;width:44%;background:#FAFAFA;border:2px solid #0D0D0D;border-radius:14px;padding:8px 10px;box-shadow:3px 3px 0 #0D0D0D;opacity:.45;transition:opacity .25s,transform .25s;color:#0D0D0D}
+.hsi-fp-langkah.aktif{opacity:1;transform:scale(1.03)}
+.hsi-fp-langkah b{font-family:"Bangers",cursive;letter-spacing:.04em;font-size:16px;display:block}
+.hsi-fp-langkah span{font-size:12.5px;color:#5c5648}
+.hsi-fp-langkah .no{display:inline-block;background:#C81F1E;color:#FAFAFA;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;font-weight:700;margin-right:5px}
+@media (max-width:400px){.hsi-stage{height:150px}.hsi-card{width:96px;margin-left:-48px}.hsi-nama{font-size:21px}}
