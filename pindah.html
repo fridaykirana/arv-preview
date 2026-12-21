@@ -44,7 +44,7 @@
   (function () {
     var from = new URLSearchParams(location.search).get("from");
     var path = (from && from.charAt(0) === "/" && from.charAt(1) !== "/") ? from : location.pathname;
-    if (path === "/arv-preview/pindah.html" || path === "/") path = "/";
+    if (path === "/pindah.html" || path === "/") path = "/";
     var target = "https://arv.web.id" + path;
     document.getElementById("goBtn").href = target;
     var n = 10, el = document.getElementById("cd");
