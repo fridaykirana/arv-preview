@@ -4,9 +4,9 @@
 var BASE="/arv-preview";
 var DATA=[
  {id:"spesial-minggu",name:"Bundle Flash Sale",price:"Rp9.800",strike:"Rp22.500",beli:"Beli — Rp9.800",flash:true},
- {id:"lirik-coding",name:"Lirik Coding",price:"Rp3.000",strike:"",beli:"Beli — Rp3.000"},
+ {id:"lirik-coding-skill",name:"Lirik Coding",price:"Rp3.000",strike:"",beli:"Beli — Rp3.000"},
  {id:"stickman-25d-story",name:"Stickman 2,5D Story",price:"Rp12.600",strike:"Rp84.000",beli:"Beli — Rp12.600"},
- {id:"lirik-coding-jj",name:"Lirik Coding JJ",price:"GRATIS",strike:"",beli:"Ambil Gratis",free:true},
+ {id:"tvundsj6fzaa",name:"Lirik Coding JJ",price:"GRATIS",strike:"",beli:"Ambil Gratis",free:true},
  {id:"3d-blocky-story",name:"3D Blocky Story",price:"Rp14.600",strike:"Rp84.000",beli:"Beli — Rp14.600"}
 ];
 var cards=[].slice.call(document.querySelectorAll(".hsi-card"));
@@ -33,12 +33,12 @@ if(cards.length){
  DATA.forEach(function(_,i){var b=document.createElement("button");b.className="hsi-dot";b.type="button";b.setAttribute("aria-label","Produk "+(i+1));b.addEventListener("click",function(){go(i);poke(9000);});dotsWrap.appendChild(b);});
  document.getElementById("hsi-next").addEventListener("click",function(){go(cur+1);poke(9000);});
  document.getElementById("hsi-prev").addEventListener("click",function(){go(cur-1);poke(9000);});
- cards.forEach(function(c,i){c.addEventListener("click",function(){if(i===cur){location.href=BASE+"/arv-preview/katalog/"+DATA[i].id;}else{go(i);poke(9000);}});});
- document.getElementById("hsi-detail").addEventListener("click",function(){location.href=BASE+"/arv-preview/katalog/"+DATA[cur].id;});
+ cards.forEach(function(c,i){c.addEventListener("click",function(){if(i===cur){location.href=BASE+"/katalog/"+DATA[i].id;}else{go(i);poke(9000);}});});
+ document.getElementById("hsi-detail").addEventListener("click",function(){location.href=BASE+"/katalog/"+DATA[cur].id;});
  document.getElementById("hsi-beli").addEventListener("click",function(){
-   if(DATA[cur].free){location.href=BASE+"/arv-preview/katalog/"+DATA[cur].id;return;}
+   if(DATA[cur].free){location.href=BASE+"/katalog/"+DATA[cur].id;return;}
    try{sessionStorage.setItem("arv-slider-beli",DATA[cur].id);}catch(e){}
-   location.href=BASE+"/arv-preview/katalog/"+DATA[cur].id;
+   location.href=BASE+"/katalog/"+DATA[cur].id;
  });
  var stage=document.getElementById("hsi-stage"),sx=null;
  stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;poke(9000);},{passive:true});
