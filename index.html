@@ -115,6 +115,19 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 .jumlah{color:var(--redup);font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;margin-top:8px;text-align:center}
 /* panel kategori */
 .panel{padding:30px 0 6px;overflow:hidden}
+/* variasi warna halus per section kategori (bos 22 Des 12:57 WIB):
+   satu keluarga dongker Navy Crimson, beda tingkat gelap + aksen kecil */
+.panel{border-top:1px solid var(--line)}
+.panel[data-cat="video-lirik"]{background:#1a2a4f;--aksen:#e0455a}
+.panel[data-cat="mixed-media"]{background:#152140;--aksen:#93a7d4}
+.panel[data-cat="starter-kreator"]{background:#1f325c;--aksen:#e8edf7}
+.panel[data-cat="iklan-produk"]{background:#131e3a;--aksen:#e0455a}
+.panel[data-cat="gratis"]{background:#223661;--aksen:#f5f5f6}
+.panel .panel-head .num{color:var(--aksen,#c9d2e4);font-weight:700}
+.panel .panel-head h2 em{color:var(--aksen,#f5f5f6)}
+.panel .dot.is-on{background:var(--aksen,#af1b32)!important}
+.panel .arrow{border-color:color-mix(in srgb,var(--aksen,#36497a) 45%,transparent)}
+
 .panel-head{display:flex;align-items:baseline;gap:10px;padding:0 16px;max-width:640px;margin:0 auto}
 .panel-head .num{font-family:"Roboto Mono",monospace;color:var(--hijau);font-size:12px}
 .panel-head h2{font-size:24px;font-weight:900;letter-spacing:-.01em}
