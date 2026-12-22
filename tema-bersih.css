@@ -202,3 +202,114 @@ body.tb-ada-bar{padding-bottom:calc(178px + env(safe-area-inset-bottom))!importa
 #tb-bar button .ikon-svg{width:18px;height:18px;display:block;margin:0 auto 2px;color:#a7b0c4}
 body.tb-ada-bar{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 @media (prefers-reduced-motion:reduce){#tb-expand.on{animation:none}.tb-expand-btn .ikon-svg{transition:none}}
+
+/* Samakan isi katalog/hub/bundle/detail ke flat Navy Crimson (bos 22 Des 13:10).
+   Fungsi 1:1, hanya visual: buang komik kuning/stiker/kucing/rail/marquee Natal. */
+body.tb-tema .trail,body.tb-tema .ticker,body.tb-tema .torn-divider,
+body.tb-tema [class*="deco-"],body.tb-tema .bundle-burst,body.tb-tema .bundle-detail-burst,
+body.tb-tema .limited-detail-burst,body.tb-tema .limited-grid-stamp,
+body.tb-tema .first-sale-sticker,body.tb-tema .fs-salju,body.tb-tema .fs-bolt,
+body.tb-tema .gate-mascot,body.tb-tema .dl-cat,body.tb-tema .brand-lockup::before{display:none!important}
+body.tb-tema .brand-lockup{background:transparent!important;border:0!important;padding:0!important}
+body.tb-tema h1,body.tb-tema h2,body.tb-tema h3,body.tb-tema .catalog-title-row *,
+body.tb-tema .detail-title,body.tb-tema .bundle-detail-label{
+ color:#f5f5f6!important;font-family:Archivo,system-ui,sans-serif!important;
+ transform:none!important;letter-spacing:-.01em!important}
+body.tb-tema .lede,body.tb-tema .section-subtitle,body.tb-tema .muted,body.tb-tema .small,
+body.tb-tema .product-desc,body.tb-tema .product-meta,body.tb-tema .detail-desc,
+body.tb-tema .bundle-skill-desc,body.tb-tema .bundle-window-note,body.tb-tema .detail-back{
+ color:#a7b0c4!important;font-family:Archivo,system-ui,sans-serif!important}
+body.tb-tema .skill-card,body.tb-tema .bundle-card,body.tb-tema .bundle-skill-card,
+body.tb-tema .pay-summary,body.tb-tema .upload-form,body.tb-tema .detail-preview,
+body.tb-tema .bundle-total-box,body.tb-tema .tutorial-block,body.tb-tema .tutor-row{
+ background:#22335c!important;color:#f5f5f6!important;border:1px solid #36497a!important;
+ border-radius:18px!important;transform:none!important}
+body.tb-tema .product-info,body.tb-tema .product-bottom,body.tb-tema .bundle-skill-txt{
+ background:transparent!important;color:#f5f5f6!important}
+body.tb-tema .product-name,body.tb-tema .bundle-skill-name,body.tb-tema .detail-price,
+body.tb-tema .product-price,body.tb-tema .bundle-total-grand,body.tb-tema .product-count{
+ color:#f5f5f6!important;font-family:Archivo,system-ui,sans-serif!important;transform:none!important}
+body.tb-tema .sold-count{color:#a7b0c4!important}
+body.tb-tema .product-price del,body.tb-tema .bundle-item-price del,body.tb-tema .bundle-total-strike{
+ color:#a7b0c4!important}
+body.tb-tema .md-badge,body.tb-tema .custom-foto-badge,body.tb-tema .status-chip,
+body.tb-tema .paid-chip,body.tb-tema .pill,body.tb-tema .tchip,body.tb-tema .cat-num{
+ background:#162442!important;color:#f5f5f6!important;border:1px solid #36497a!important;
+ border-radius:99px!important;font-family:"Roboto Mono",monospace!important;
+ transform:none!important;clip-path:none!important}
+body.tb-tema .disc-chip,body.tb-tema .bundle-lockbadge,body.tb-tema .bundle-skill-included{
+ background:#af1b32!important;color:#fff!important;border:0!important;border-radius:99px!important;
+ font-family:"Roboto Mono",monospace!important;transform:none!important;clip-path:none!important;
+ padding:4px 10px!important}
+body.tb-tema .bookmark{background:#162442!important;border:1px solid #36497a!important;color:#f5f5f6!important}
+body.tb-tema .search-box{background:#22335c!important;border:1px solid #36497a!important;border-radius:14px!important}
+body.tb-tema .search-box input{background:transparent!important;color:#f5f5f6!important}
+body.tb-tema .search-box input::placeholder{color:#a7b0c4!important}
+body.tb-tema .cat-head h2,body.tb-tema .cat-count{color:#f5f5f6!important}
+body.tb-tema .cat-count{color:#a7b0c4!important}
+body.tb-tema .bundle-timer,body.tb-tema .bundle-detail-timer,body.tb-tema .fs-capsule{
+ background:#22335c!important;color:#f5f5f6!important;border:2px solid #af1b32!important;
+ border-radius:18px!important;transform:none!important}
+body.tb-tema .bundle-timer-digits,body.tb-tema .bundle-detail-timer-digits{
+ color:#f5f5f6!important;font-family:"Roboto Mono",monospace!important}
+body.tb-tema .bundle-timer-label,body.tb-tema .bundle-timer-units,
+body.tb-tema .bundle-detail-timer-label,body.tb-tema .bundle-detail-timer-units{
+ color:#a7b0c4!important;font-family:"Roboto Mono",monospace!important}
+body.tb-tema .bundle-stock-track,body.tb-tema .bundle-detail-stock{
+ background:#162442!important;border:1px solid #36497a!important}
+body.tb-tema .bundle-stock-fill,body.tb-tema .bundle-detail-stock-fill{
+ background:#af1b32!important}
+body.tb-tema .bundle-skill-num{background:#162442!important;color:#f5f5f6!important;
+ border:1px solid #36497a!important;border-radius:12px!important;transform:none!important}
+body.tb-tema .btn:not(.primary):not(.btn-beli),body.tb-tema .btn-ghost,body.tb-tema .a-ghost{
+ background:#22335c!important;color:#f5f5f6!important;border:1px solid #36497a!important;
+ border-radius:12px!important;font-family:Archivo,sans-serif!important}
+body.tb-tema input,body.tb-tema textarea,body.tb-tema select{
+ background:#162442!important;color:#f5f5f6!important;border-color:#36497a!important}
+body.tb-tema .pay-row,body.tb-tema .voucher-row,body.tb-tema .check-row{color:#f5f5f6!important}
+body.tb-tema .detail-points li,body.tb-tema .detail-desc p{color:#c7d2ea!important}
+body.tb-tema .preview-play-btn,body.tb-tema .detail-play-btn{
+ background:rgba(22,36,66,.85)!important;border:1px solid #36497a!important;color:#fff!important}
+body.tb-tema .visitor-pill{background:#22335c!important;color:#a7b0c4!important;border:1px solid #36497a!important}
+/* hub flat: panel teks Navy Crimson, tanpa gambar kucing komik */
+body.tb-tema .wrap{max-width:560px;margin:0 auto;padding:28px 16px 150px}
+body.tb-tema .logo{height:38px;width:auto;display:block;margin:6px auto 22px}
+body.tb-tema .panels{display:flex;flex-direction:column;gap:12px}
+body.tb-tema .panel{display:flex;align-items:center;gap:14px;background:#22335c!important;
+ border:1px solid #36497a!important;border-radius:18px!important;padding:18px!important;
+ color:#f5f5f6!important;text-decoration:none!important;transform:none!important}
+body.tb-tema .panel .hub-judul{display:block;font-family:Archivo,sans-serif;font-weight:900;font-size:19px}
+body.tb-tema .panel .hub-sub{display:block;color:#a7b0c4;font-size:13.5px;line-height:1.5;margin-top:3px}
+body.tb-tema .panel .hub-ikon{flex:none;width:44px;height:44px;border-radius:14px;background:#162442;
+ border:1px solid #36497a;display:flex;align-items:center;justify-content:center;color:#c9d2e4}
+body.tb-tema .panel .hub-ikon svg{width:22px;height:22px}
+body.tb-tema .panel .affiliate-arrow{margin-left:auto;color:#a7b0c4;flex:none}
+body.tb-tema .panel .affiliate-arrow svg{width:22px;height:22px}
+body.tb-tema .panduan-icon,body.tb-tema .affiliate-icon{display:none!important}
+body.tb-tema .panduan-title,body.tb-tema .affiliate-title{color:#f5f5f6!important;font-family:Archivo,sans-serif!important}
+body.tb-tema .panduan-subtitle,body.tb-tema .affiliate-subtitle{color:#a7b0c4!important}
+body.tb-tema .affiliate-badge{background:#af1b32!important;color:#fff!important;border-radius:99px!important}
+body.tb-tema .foot{color:#a7b0c4!important;text-align:center;font-family:"Roboto Mono",monospace;
+ font-size:11px;letter-spacing:.18em;margin-top:22px}
+body.tb-tema{--gold:#f5f5f6;--maroon:#22335c;--maroon-accent:#af1b32;--red:#af1b32;
+ --deep-red:#af1b32;--ink:#36497a;--paper:#f5f5f6;--cream:#22335c;--mint:#a7b0c4;--navy:#1a2a4f}
+body.tb-tema .catalog-title-row h2:after,body.tb-tema .tutorial-block h2:after{display:none!important}
+body.tb-tema .contact-band{background:#22335c!important;background-image:none!important;
+ border-top:1px solid #36497a!important;border-bottom:1px solid #36497a!important}
+body.tb-tema .contact-band .eyebrow,body.tb-tema .contact-number{color:#a7b0c4!important}
+body.tb-tema .contact-band-right .button-light{background:#af1b32!important;color:#fff!important;border:0!important}
+body.tb-tema .eyebrow{color:#a7b0c4!important}
+body.tb-tema .search-box{width:100%!important}
+body.tb-tema .catalog-controls{width:100%}
+body.tb-tema .pill.active{background:#af1b32!important;color:#fff!important;border-color:#af1b32!important}
+body.tb-tema .bundle-card,body.tb-tema .bundle-detail-extra{background:#22335c!important;background-image:none!important}
+body.tb-tema .bundle-stock-left,body.tb-tema .bundle-window-note strong{color:#f5f5f6!important}
+body.tb-tema .panel{text-align:left!important}
+body.tb-tema .panel>span:nth-child(2){flex:1;min-width:0}
+body.tb-tema .affiliate-title span{color:#f5f5f6!important}
+body.tb-tema .panel .affiliate-arrow{background:transparent!important;border:0!important;width:auto!important;height:auto!important}
+body.tb-tema .footer-wordmark span,body.tb-tema .footer-admin{color:#a7b0c4!important}
+body.tb-tema .pd-crumb,body.tb-tema .pd-crumb a{color:#a7b0c4!important}
+body.tb-tema .pd-lead{color:#c7d2ea!important}
+body.tb-tema .pd-cta,body.tb-tema .pd-cta a{color:#fff!important}
+body.tb-tema .pd-card a{color:#f5f5f6!important;text-decoration-color:#af1b32}
