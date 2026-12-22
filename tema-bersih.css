@@ -359,3 +359,105 @@ body.tb-tema .panel:active,body.tb-tema .skill-card:active{transform:scale(.985)
  .reveal{opacity:1!important;transform:none!important}
  .hero .kicker,.hero h1,.hero p.sub{opacity:1;filter:none;transform:none}
 }
+
+/* Rasa aplikasi HP (bos 22 Des 13:20): layar aplikasi, bukan halaman web kaku. */
+html{overflow-x:clip;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip;touch-action:manipulation}
+button,a,.card,.panel,.skill-card{-webkit-tap-highlight-color:transparent}
+.bar-bawah,#tb-bar,#tb-fabs,#tb-expand,header,nav,.controls,.dots{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.tb-sheet{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+::-webkit-scrollbar{width:0;height:0}
+/* transisi antarhalaman halus (Chrome Android, dokumen-ke-dokumen) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:tb-halaman-keluar .22s ease both}
+::view-transition-new(root){animation:tb-halaman-masuk .3s var(--pegas-lembut) both}
+@keyframes tb-halaman-keluar{to{opacity:0;transform:translateX(-14px)}}
+@keyframes tb-halaman-masuk{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+/* mode aplikasi terpasang: header lebih ringkas, tanpa strip berjalan */
+@media (display-mode:standalone){
+ .strip{display:none!important}
+ header{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:10px!important}
+ .hero{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+/* Layout aplikasi referensi bos 13:21 (TripGlide) diadaptasi Navy Crimson:
+   sapaan besar, search pill+filter, chip geser, kartu besar info overlay,
+   Beli pill lebar, bar bawah aktif lingkaran crimson. Tetap dongker. */
+.hero{position:relative;text-align:left!important;padding:24px 16px 4px!important;max-width:640px;margin:0 auto}
+.hero .kicker{padding-right:70px}
+.hero h1{padding:8px 70px 0 0!important;font-size:38px!important}
+.hero p.sub{padding:10px 40px 0 0!important;margin:0!important}
+.hero::after{content:"";position:absolute;top:22px;right:16px;width:56px;height:56px;border-radius:50%;
+ background:#22335c url(arv-v1-horizontal.webp) center/78% no-repeat;border:1px solid #36497a}
+main{display:flex;flex-direction:column}
+.hero{order:1}.cari{order:2;width:100%}.flash-wrap{order:3;width:100%}
+#panels{order:4}.carabeli{order:5}.info-seksi{order:6}
+.cari{margin-top:16px!important}
+.cari input{border-radius:99px!important;padding:14px 52px 14px 20px!important;background:#22335c!important}
+.tb-cari-wrap{position:relative}
+.tb-filter{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+ border:0;background:#af1b32;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tb-filter:active{transform:translateY(-50%) scale(.92)}
+.tb-filter svg{width:19px;height:19px}
+.tb-chiprow{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tb-chiprow::-webkit-scrollbar{display:none}
+.tb-chiprow button{flex:none;border:1px solid #36497a;background:#22335c;color:#a7b0c4;cursor:pointer;
+ font-family:Archivo,sans-serif;font-weight:800;font-size:12.5px;padding:9px 16px;border-radius:99px;
+ transition:transform .2s var(--pegas),background-color .2s ease,color .2s ease}
+.tb-chiprow button:active{transform:scale(.94)}
+.tb-chiprow button.aktif{background:#af1b32;border-color:#af1b32;color:#fff}
+.stage{height:288px!important}
+.card{width:196px!important;margin-left:-98px!important;border-radius:24px!important}
+.card img.poster,.card video.poster,.card .collage{height:224px!important;border-radius:24px!important}
+.card .cardname{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(22,36,66,.94)!important;
+ color:#f5f5f6!important;padding:11px 14px!important;font-size:14.5px!important;border-radius:0 0 24px 24px}
+.card.pos-l1{transform:translateX(-166px) rotateY(34deg) scale(.72)!important}
+.card.pos-r1{transform:translateX(166px) rotateY(-34deg) scale(.72)!important}
+.card.pos-l2{transform:translateX(-238px) rotateY(40deg) scale(.56)!important}
+.card.pos-r2{transform:translateX(238px) rotateY(-40deg) scale(.56)!important}
+.panel .stage{height:292px!important}
+.panel .card{width:192px!important;margin-left:-96px!important}
+.panel .card img.poster,.panel .card video.poster{height:224px!important}
+.play-btn{bottom:56px!important}
+.priceline{max-width:350px;margin-left:auto;margin-right:auto}
+.priceline .btn{border-radius:99px!important}
+.priceline .btn-beli{order:3;flex:1 1 100%;padding:14px 16px!important;font-size:15px!important;text-align:center}
+.bar-bawah{height:auto!important;min-height:72px;border-radius:26px!important}
+.bar-bawah button.aktif{background:transparent!important}
+.bar-bawah button.aktif .ikon-svg{background:#af1b32;color:#fff!important;border-radius:50%;
+ width:32px!important;height:32px!important;padding:6px;transform:translateY(-2px)}
+#tb-bar a.aktif .ikon-svg,#tb-bar button.aktif .ikon-svg{background:#af1b32;color:#fff;border-radius:50%;padding:5px;width:30px;height:30px}
+@media (prefers-reduced-motion:reduce){.tb-chiprow button{transition:none}}
+
+.hero .cari{padding:0!important;margin-top:16px!important;max-width:none}
+.hero .jumlah{text-align:left}
+
+/* Overlay info di dasar poster (bos 13:22): nama, rating, terjual, harga,
+   Beli pill — lapisan gelap tipis supaya terbaca. Hero + panel kategori. */
+.hero{box-sizing:border-box;width:100%}
+.tb-seksi-beranda{order:7}
+div:has(>.stage){position:relative}
+.stage{height:246px!important}
+.panel .stage{height:246px!important}
+.card .cardname{display:none!important}
+.info{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;z-index:7;
+ width:196px;box-sizing:border-box;min-height:0!important;text-align:left!important;
+ background:rgba(22,36,66,.94);border:1px solid #36497a;border-top:0;
+ border-radius:0 0 24px 24px;padding:10px 12px 12px!important}
+.panel .info{width:192px;min-height:0!important}
+.info .nama{font-size:16px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel .info .nama{font-size:15px!important}
+.info .terjual{font-size:11px!important;margin-top:2px}
+.info .flashline{font-size:11px!important}
+.priceline{justify-content:flex-start!important;gap:7px!important;margin-top:7px!important;max-width:none}
+.priceline .harga{font-size:17px!important}
+.priceline .strike{font-size:11.5px!important}
+.priceline .btn-detail{padding:7px 11px!important;font-size:12px!important}
+.priceline .btn-beli{padding:11px 14px!important;font-size:14px!important}
+.controls{margin-top:8px!important}
+.play-btn{bottom:auto!important;top:92px}

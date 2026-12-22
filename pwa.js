@@ -25,7 +25,7 @@
     b.type = "button";
     b.textContent = "Pasang aplikasi";
     b.setAttribute("aria-label", "Pasang ARV Supply sebagai aplikasi");
-    b.style.cssText = "position:fixed;left:14px;bottom:150px;z-index:9998;" +
+    b.style.cssText = "position:fixed;left:14px;bottom:224px;z-index:9998;" +
       "background:#f5f5f6;color:#1a2a4f;border:1px solid #24335c;border-radius:999px;" +
       "padding:9px 14px;font:600 13px Archivo,system-ui,sans-serif;" +
       "box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";

@@ -373,3 +373,37 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
  /* elemen countdown/terjual lahir belakangan (fetch katalog): pasang ulang berkala ringan */
  var n=0,iv=setInterval(function(){pasang();if(++n>12)clearInterval(iv);},1000);
 })();
+
+/* Search pill + tombol filter + chip kategori geser (beranda, referensi bos 13:21). */
+(function(){
+ var cari=document.querySelector(".cari input");
+ if(!cari||document.querySelector(".tb-chiprow"))return;
+ var wrap=document.createElement("div");wrap.className="tb-cari-wrap";
+ cari.parentNode.insertBefore(wrap,cari);wrap.appendChild(cari);
+ var filter=document.createElement("button");
+ filter.type="button";filter.className="tb-filter";filter.setAttribute("aria-label","Filter kategori");
+ filter.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>';
+ wrap.appendChild(filter);
+ var kats=[["video-lirik","Video Lirik"],["mixed-media","Mixed Media"],
+  ["starter-kreator","Starter Kreator"],["iklan-produk","Iklan Produk"],["gratis","Gratis"]];
+ var row=document.createElement("div");row.className="tb-chiprow";
+ kats.forEach(function(k,i){
+  var b=document.createElement("button");b.type="button";b.textContent=k[1];
+  if(i===0)b.className="aktif";
+  b.addEventListener("click",function(){
+   row.querySelectorAll("button").forEach(function(x){x.classList.remove("aktif");});
+   b.classList.add("aktif");
+   var sec=document.querySelector('.panel[data-cat="'+k[0]+'"]');
+   if(sec)sec.scrollIntoView({behavior:"smooth"});
+  });
+  row.appendChild(b);
+ });
+ wrap.parentNode.appendChild(row);
+ var hero=document.querySelector(".hero"),slider=document.getElementById("hero-slider");
+ var cariBox=document.querySelector(".cari");
+ if(hero&&slider&&cariBox)hero.insertBefore(cariBox,slider);
+ filter.addEventListener("click",function(){
+  row.scrollIntoView({behavior:"smooth",block:"nearest"});
+  cari.focus({preventScroll:true});
+ });
+})();
