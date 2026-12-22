@@ -34,13 +34,17 @@ var IKON_KAT={"semua": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"non
 /* ---------- tema halaman lama ---------- */
 if(!isHome){document.body.classList.add("tb-tema","tb-ada-bar");
  var bar=document.createElement("nav");bar.id="tb-bar";bar.setAttribute("aria-label","Kategori");
- [["Semua",""],["Video Lirik","video-lirik"],["Mixed Media","mixed-media"],
-  ["Starter Kreator","starter-kreator"],["Iklan Produk","iklan-produk"],["Gratis","gratis"]]
+ [["Video Lirik","video-lirik"],["Mixed Media","mixed-media"],
+  ["Starter Kreator","starter-kreator"],["Iklan Produk","iklan-produk"]]
  .forEach(function(k){
   var a=document.createElement("a");
   a.href=BASE+"/#katalog";a.dataset.cat=k[1];a.innerHTML=(IKON_KAT[k[1]||"semua"]||"")+"<span>"+k[0]+"</span>";
   a.addEventListener("click",function(){try{sessionStorage.setItem("tb-kat",k[1]);}catch(e){}});
   bar.appendChild(a);});
+ var ex=document.createElement("button");ex.type="button";ex.className="tb-expand-btn";
+ ex.setAttribute("aria-expanded","false");ex.setAttribute("aria-label","Buka menu Masukan, Chat, Bantuan");
+ ex.innerHTML='<svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Lainnya</span>';
+ bar.appendChild(ex);
  document.body.appendChild(bar);
 }
 
@@ -55,7 +59,7 @@ function buatSheet(id,html){
  s.querySelector(".tb-tutup").addEventListener("click",tutupSemua);
  return s;
 }
-function buka(id){tutupSemua(true);scrim.classList.add("on");sheets[id].classList.add("on");}
+function buka(id){if(typeof tutupExpand==="function")tutupExpand();tutupSemua(true);scrim.classList.add("on");sheets[id].classList.add("on");}
 function tutupSemua(keepScrim){Object.keys(sheets).forEach(function(k){sheets[k].classList.remove("on");});
  if(!keepScrim)scrim.classList.remove("on");}
 scrim.addEventListener("click",function(){tutupSemua();});
@@ -215,12 +219,23 @@ sheets.bantuan.querySelectorAll(".tb-faq button").forEach(function(b){
 
 /* ---------- tombol melayang ---------- */
 var fabs=document.createElement("div");fabs.id="tb-fabs";
-fabs.innerHTML=
- '<button type="button" id="tb-btn-peti"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0v1H4z"/><path d="M4 11v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M4 14h16"/><circle cx="12" cy="14" r="1.6"/><path d="M12 15.6V18"/></svg></span>Peti<span class="tb-lencana" id="tb-peti-badge"></span></button>'+
+fabs.innerHTML='<button type="button" id="tb-btn-peti"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0v1H4z"/><path d="M4 11v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M4 14h16"/><circle cx="12" cy="14" r="1.6"/><path d="M12 15.6V18"/></svg></span>Peti<span class="tb-lencana" id="tb-peti-badge"></span></button>';
+document.body.appendChild(fabs);
+var expandPanel=document.createElement("div");expandPanel.id="tb-expand";expandPanel.setAttribute("role","menu");
+expandPanel.innerHTML=
  '<button type="button" id="tb-btn-masukan"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></svg></span>Masukan</button>'+
  '<button type="button" id="tb-btn-chat"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4.5 3.5V6A1 1 0 0 1 5 5z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span>Chat<span class="tb-lencana" id="tb-chat-badge"></span></button>'+
  '<button type="button" id="tb-btn-bantuan"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.4a2.3 2.3 0 1 1 3.4 2c-.7.35-1.2.8-1.2 1.7"/><path d="M12 16.6h.01"/></svg></span>Bantuan</button>';
-document.body.appendChild(fabs);
+document.body.appendChild(expandPanel);
+function tutupExpand(){expandPanel.classList.remove("on");
+ document.querySelectorAll(".tb-expand-btn").forEach(function(b){b.classList.remove("terbuka");b.setAttribute("aria-expanded","false");});}
+document.querySelectorAll(".tb-expand-btn").forEach(function(b){
+ b.addEventListener("click",function(e){e.stopPropagation();
+  var bukaBaru=!expandPanel.classList.contains("on");
+  tutupExpand();
+  if(bukaBaru){expandPanel.classList.add("on");b.classList.add("terbuka");b.setAttribute("aria-expanded","true");}
+ });});
+document.addEventListener("click",function(e){if(!expandPanel.contains(e.target))tutupExpand();});
 function perbaruiLencana(){
  var n=voucherList().length+
   (bacaJson("arv-free-downloads",[])||[]).length+
@@ -228,7 +243,7 @@ function perbaruiLencana(){
  var b=document.getElementById("tb-peti-badge");
  b.textContent=n;b.classList.toggle("on",n>0);
  var c=document.getElementById("tb-chat-badge");
- var cn=chatTersimpan().length;c.textContent=cn;c.classList.toggle("on",cn>0);
+ var cn=chatTersimpan().length;c.textContent=cn;c.classList.toggle("on",cn>0);document.querySelectorAll(".tb-expand-btn").forEach(function(b){b.classList.toggle("ada-lencana",cn>0);});
 }
 document.getElementById("tb-btn-peti").addEventListener("click",function(){renderPeti();buka("peti");});
 document.getElementById("tb-btn-masukan").addEventListener("click",function(){buka("masukan");});

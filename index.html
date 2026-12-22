@@ -169,7 +169,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb3">
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb4">
 <style id="flat-navy-crimson">
 /* FLAT Navy Crimson (varian B pilihan bos): dongker #1a2a4f, off-white #f5f5f6,
    crimson #af1b32 aksen hemat. Tanpa gradasi/glow generik. */
@@ -227,7 +227,7 @@ header{backdrop-filter:none!important}
 .panel .info{min-height:112px}
 .controls{margin-top:6px}
 .priceline{flex-wrap:wrap;gap:8px}.priceline .btn{padding:9px 12px;font-size:13px;white-space:nowrap}.priceline .harga{font-size:20px;white-space:nowrap}.priceline .strike{font-size:13px;white-space:nowrap}
-body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .bar-bawah{background:#162442;height:70px;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom))}
 .bar-bawah button{font-size:9.5px;padding:6px 2px 5px;gap:2px}
 .bar-bawah button .ikon-svg{width:18px;height:18px}
@@ -300,12 +300,11 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
  ARV Supply — skill video lirik siap pakai di Gemini HP.
 </footer>
 <nav class="bar-bawah" aria-label="Kategori">
- <button type="button" data-bar="semua" data-ikon="semua" class="aktif"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.5"/><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.5"/><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.5"/><rect x="13" y="13" width="6.5" height="6.5" rx="1.5"/></svg><span>Semua</span><span class="titik"></span></button>
  <button type="button" data-bar="video-lirik" data-ikon="video-lirik"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg><span>Video Lirik</span><span class="titik"></span></button>
  <button type="button" data-bar="mixed-media" data-ikon="mixed-media"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M4.5 13L12 17l7.5-4"/><path d="M4.5 16.5L12 20.5l7.5-4"/></svg><span>Mixed Media</span><span class="titik"></span></button>
  <button type="button" data-bar="starter-kreator" data-ikon="starter-kreator"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c4.5-1.8 6.5-6 6.8-11.2C13.6 4.2 9.4 6.4 7.6 11L5 10l1 4-2.6 2.6L7 15.6 8 19.6l2.6-2.6z"/><circle cx="13.5" cy="9.5" r="1.8"/></svg><span>Starter Kreator</span><span class="titik"></span></button>
  <button type="button" data-bar="iklan-produk" data-ikon="iklan-produk"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l3 .5V9.5z"/><path d="M7 9.5L19 5v13l-12-3.5"/><path d="M9.5 15l1.3 4.5h3L12.6 15.4"/></svg><span>Iklan Produk</span><span class="titik"></span></button>
- <button type="button" data-bar="gratis" data-ikon="gratis"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16V20H4z"/><path d="M3 5.5h18v3H3z"/><path d="M12 5.5V20"/><path d="M12 5.5c-2.8 0-4-1-4-2.2C8 2 9.3 1.5 10.3 2.2c1.2.9 1.7 3.3 1.7 3.3zm0 0c2.8 0 4-1 4-2.2 0-1.3-1.3-1.8-2.3-1.1-1.2.9-1.7 3.3-1.7 3.3z"/></svg><span>Gratis</span><span class="titik"></span></button>
+ <button type="button" class="tb-expand-btn" aria-expanded="false" aria-label="Buka menu Masukan, Chat, Bantuan"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Lainnya</span><span class="titik"></span></button>
 </nav>
 <script>
 (function(){
@@ -389,27 +388,25 @@ function slider(wadah,items,opts){
   if(d===0)return"is-active";if(d===1)return"pos-r1";if(d===2)return"pos-r2";
   if(d===cards.length-1)return"pos-l1";if(d===cards.length-2)return"pos-l2";return"pos-far";
  }
- var infoTimer=null;
- function render(awal){
+ var infoTimer=null,infoToken=0,renderPertama=true;
+ function render(){
   cards.forEach(function(c,i){c.className="card "+posClass(i);});
   wadah.dataset.cur=cur;renderDots();
-  var d=items[cur];if(!d)return;
+  /* Satu sumber kebenaran: label diisi sinkron dari items[cur] pada frame
+     yang sama dengan perubahan kartu aktif, lalu disembunyikan selama
+     transisi kartu (340ms) dan dimunculkan lagi oleh token terakhir saja.
+     Tidak ada transitionend yang bisa hilang, label tidak pernah basi,
+     tidak pernah tumpang tindih, dan tidak hilang selamanya. */
+  isiInfo(items[cur]);
   var info=wadah.querySelector(".info");
-  if(!awal){clearTimeout(infoTimer);var token=(wadah._infoToken=(wadah._infoToken||0)+1);
-   info.style.transition="opacity .15s ease";info.style.opacity="0";
-   var sudah=false;
-   var tampil=function(){if(sudah||token!==wadah._infoToken)return;sudah=true;clearTimeout(infoTimer);isiInfo(items[cur]);
-    info.style.visibility="visible";info.style.transition="opacity .2s ease";
-    requestAnimationFrame(function(){info.style.opacity="1";});};
-   cards[cur].addEventListener("transitionend",function h(e){
-    if(e.propertyName!=="transform")return;
-    cards[cur].removeEventListener("transitionend",h);tampil();});
-   infoTimer=setTimeout(tampil,680);
-   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)tampil();
-   return;}
-  isiInfo(d);
+  if(renderPertama){renderPertama=false;info.style.opacity="1";return;}
+  var token=++infoToken;clearTimeout(infoTimer);
+  info.style.transition="opacity .12s ease";info.style.opacity="0";
+  infoTimer=setTimeout(function(){
+   if(token!==infoToken)return;
+   info.style.transition="opacity .2s ease";info.style.opacity="1";
+  },340);
  }
- 
 var ratingMap={};
 function teksTerjual(d){
  if(d.sold==null||isNaN(d.sold))return "";
@@ -429,29 +426,39 @@ function isiInfo(d){
   det.href=BASE+"/katalog/"+d.id;beli.href=BASE+"/katalog/"+d.id;beli.textContent=d.beli;
  }
  function renderDots(){[].slice.call(dotsWrap.children).forEach(function(dot,i){dot.classList.toggle("is-on",i===cur);});}
+ var autoTimer=null,geserTerakhir=0;
+ function jadwalAuto(jeda){
+  if(!opts.auto||cards.length<2)return;
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){
+   if(document.hidden){jadwalAuto(2000);return;}
+   go(cur+1);jadwalAuto(4000);
+  },jeda);
+ }
  function go(i){cur=(i+cards.length)%cards.length;
   track.querySelectorAll("video").forEach(function(v){v.dataset.niat="0";v.pause();});render();}
- function poke(ms){pauseUntil=Date.now()+ms;}
+ function manual(i){go(i);jadwalAuto(9000);} /* geser manual: timer diatur ulang, auto lanjut 9 dtk dari posisi manual */
+ function poke(ms){jadwalAuto(ms);}
  cards.forEach(function(c,i){
-  c.addEventListener("click",function(){if(i===cur){location.href=BASE+"/katalog/"+items[i].id;}else{go(i);poke(9000);}});
+  c.addEventListener("click",function(){if(Date.now()-geserTerakhir<450)return;if(i===cur){location.href=BASE+"/katalog/"+items[i].id;}else{manual(i);}});
  });
  items.forEach(function(_,i){
   var b=document.createElement("button");b.className="dot";b.type="button";b.setAttribute("aria-label","Produk "+(i+1));
-  b.addEventListener("click",function(){go(i);poke(9000);});dotsWrap.appendChild(b);
+  b.addEventListener("click",function(){manual(i);});dotsWrap.appendChild(b);
  });
- wadah.querySelector(".next").addEventListener("click",function(){go(cur+1);poke(9000);});
- wadah.querySelector(".prev").addEventListener("click",function(){go(cur-1);poke(9000);});
+ wadah.querySelector(".next").addEventListener("click",function(){manual(cur+1);});
+ wadah.querySelector(".prev").addEventListener("click",function(){manual(cur-1);});
  var stage=wadah.querySelector(".stage"),sx=null;
- stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;poke(9000);},{passive:true});
+ stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;clearTimeout(autoTimer);},{passive:true});
  stage.addEventListener("touchend",function(e){
-  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
-  if(Math.abs(dx)>36)go(cur+(dx<0?1:-1));sx=null;
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>36){geserTerakhir=Date.now();manual(cur+(dx<0?1:-1));}
+  else jadwalAuto(9000);
  },{passive:true});
- if(opts.auto&&cards.length>1){
-  window.addEventListener("scroll",function(){poke(5000);},{passive:true});
-  timer=setInterval(function(){if(Date.now()>=pauseUntil)go(cur+1);},4000);
- }
- render(true);
+ stage.addEventListener("touchcancel",function(){sx=null;jadwalAuto(9000);},{passive:true});
+ if(wadah._hancurkan)wadah._hancurkan();
+ wadah._hancurkan=function(){clearTimeout(autoTimer);};
+ render();jadwalAuto(4000);
  return {go:go,cur:function(){return cur;}};
 }
 function bangun(rows){document.getElementById("jumlah").textContent=rows.length?rows.length+" SKILL DI KATALOG":"";
@@ -498,7 +505,7 @@ function amati(){
 var barBtns=[].slice.call(document.querySelectorAll(".bar-bawah button"));
 function barAktif(cat){barBtns.forEach(function(b){b.classList.toggle("aktif",b.dataset.bar===cat);});}
 barBtns.forEach(function(b){b.addEventListener("click",function(){
- var cat=b.dataset.bar;barAktif(cat);
+ var cat=b.dataset.bar;if(!cat)return;barAktif(cat);
  if(cat==="semua"){window.scrollTo({top:0,behavior:"smooth"});return;}
  var sec=document.querySelector('.panel[data-cat="'+cat+'"]');
  if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
@@ -558,5 +565,5 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
 }).catch(function(){});
 })();
 </script>
-<script src="/arv-preview/tema-bersih.js?v=tb3" defer></script></body>
+<script src="/arv-preview/tema-bersih.js?v=tb4" defer></script></body>
 </html>
