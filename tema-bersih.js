@@ -1,0 +1,302 @@
+/* Tema bersih ARV — Peti, Masukan, Chat, Bantuan, bar bawah, loading premium.
+   Jalur data sama dengan live: localStorage Peti, RPC submit_feedback,
+   get_testimonials, visitor_total, bundle-stock. Chat: belum ada tabel
+   produksi — pesan tersimpan di perangkat + mockup notif admin berlabel contoh. */
+(function () {
+"use strict";
+var BASE = location.pathname.indexOf("/arv-preview/") === 0 ? "/arv-preview" : "";
+var SB = "https://ekqkzxsamvstdxmxqrsf.supabase.co";
+var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE";
+var isHome = /(^|\/)(index\.html)?$/.test(location.pathname) && !/\/(katalog|f|premium)\//.test(location.pathname);
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bacaJson(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function rpc(name,payload){
+ return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",
+  headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},
+  body:JSON.stringify(payload||{})}).then(function(r){return r.json().catch(function(){return null;});});
+}
+
+/* ---------- loading premium (ganti kucing) ---------- */
+var loading=document.createElement("div");loading.id="tb-loading";loading.setAttribute("aria-hidden","true");
+loading.innerHTML='<img src="'+BASE+'/arv-v1-horizontal.webp" alt="ARV Supply">'+
+ '<div class="tb-bar"><i></i></div><div class="tb-teks">MEMUAT TOKO</div>';
+document.body.appendChild(loading);
+function loadingPergi(){loading.classList.add("tb-pergi");
+ setTimeout(function(){loading.remove();},500);}
+var tbParam=new URLSearchParams(location.search).get("tb");
+if(tbParam==="loading"){/* tahan untuk bukti tangkapan */}
+else if(document.readyState==="complete")setTimeout(loadingPergi,350);
+else{window.addEventListener("load",function(){setTimeout(loadingPergi,250);});
+ setTimeout(loadingPergi,3500);}
+
+/* ---------- tema halaman lama ---------- */
+if(!isHome){document.body.classList.add("tb-tema","tb-ada-bar");
+ var bar=document.createElement("nav");bar.id="tb-bar";bar.setAttribute("aria-label","Kategori");
+ [["Semua",""],["Video Lirik","video-lirik"],["Mixed Media","mixed-media"],
+  ["Starter Kreator","starter-kreator"],["Iklan Produk","iklan-produk"],["Gratis","gratis"]]
+ .forEach(function(k){
+  var a=document.createElement("a");
+  a.href=BASE+"/#katalog";a.textContent=k[0];a.dataset.cat=k[1];
+  a.addEventListener("click",function(){try{sessionStorage.setItem("tb-kat",k[1]);}catch(e){}});
+  bar.appendChild(a);});
+ document.body.appendChild(bar);
+}
+
+/* ---------- sheet bersama ---------- */
+var scrim=document.createElement("div");scrim.className="tb-scrim";document.body.appendChild(scrim);
+var sheets={};
+function buatSheet(id,html){
+ var s=document.createElement("section");s.className="tb-sheet";s.id="tb-"+id;
+ s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
+ s.innerHTML='<button type="button" class="tb-tutup" aria-label="Tutup">✕</button>'+html;
+ document.body.appendChild(s);sheets[id]=s;
+ s.querySelector(".tb-tutup").addEventListener("click",tutupSemua);
+ return s;
+}
+function buka(id){tutupSemua(true);scrim.classList.add("on");sheets[id].classList.add("on");}
+function tutupSemua(keepScrim){Object.keys(sheets).forEach(function(k){sheets[k].classList.remove("on");});
+ if(!keepScrim)scrim.classList.remove("on");}
+scrim.addEventListener("click",function(){tutupSemua();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")tutupSemua();});
+
+/* ---------- Peti ---------- */
+var petiSheet=buatSheet("peti",
+ '<h3>Peti <em>kamu</em></h3><p class="tb-sub">Hadiah voucher dan pembelian terakhir di perangkat ini. '+
+ 'Pembelian yang belum ter-download tetap tampil sampai kamu unduh.</p><div id="tb-peti-isi"></div>');
+function voucherList(){
+ var list=bacaJson("arv-mystery-vouchers",[]);
+ if(!Array.isArray(list))list=[];
+ var old=bacaJson("arv-mystery-voucher",null);
+ if(old&&old.code&&!list.some(function(v){return v&&v.code===old.code;}))list=list.concat([old]);
+ return list.filter(function(v){return v&&v.code;});
+}
+function renderPeti(){
+ var isi=petiSheet.querySelector("#tb-peti-isi");
+ var vouchers=voucherList();
+ var gratis=bacaJson("arv-free-downloads",[]);if(!Array.isArray(gratis))gratis=[];
+ var orders=bacaJson("arv-peti-orders",{});
+ var paidIds=(orders&&typeof orders==="object")?Object.keys(orders):[];
+ var html='<div class="tb-seksi">HADIAH KAMU</div>';
+ if(vouchers.length){
+  html+=vouchers.map(function(v){
+   return '<div class="tb-kartu"><strong>Voucher '+(v.tier?esc(v.tier):"Telur Misteri")+'</strong>'+
+    '<p>Kode: <span class="tb-kode">'+esc(v.code)+'</span>'+
+    (v.skill_title?' · untuk '+esc(v.skill_title):"")+
+    (v.expires_at?' · berlaku sampai '+esc(new Date(v.expires_at).toLocaleDateString("id-ID")):"")+
+    '</p></div>';}).join("");
+ }else html+='<div class="tb-kosong">Belum ada hadiah.<br>Voucher dari Telur Misteri akan muncul di sini.</div>';
+ html+='<div class="tb-seksi">PEMBELIAN TERAKHIR KAMU</div>';
+ var items=[];
+ gratis.forEach(function(r){if(r&&r.file_id)items.push({judul:r.title||r.file_id,
+  meta:"Diambil gratis"+(r.at?" · "+new Date(Number(r.at)).toLocaleDateString("id-ID"):""),
+  href:BASE+"/katalog/"+encodeURIComponent(r.file_id)});});
+ paidIds.forEach(function(oid){var rec=orders[oid]||{};
+  if(rec.product)items.push({judul:rec.product,
+   meta:rec.downloaded_at?"Sudah ter-download":"Sudah lunas · belum ter-download",
+   href:BASE+"/katalog/"+encodeURIComponent(rec.product)});});
+ if(items.length){
+  html+=items.map(function(it){
+   return '<div class="tb-kartu"><strong>'+esc(it.judul)+'</strong><p>'+esc(it.meta)+'</p>'+
+    '<a class="tb-btn tb-btn-hijau" href="'+it.href+'">Download</a></div>';}).join("");
+ }else html+='<div class="tb-kosong">Petimu masih kosong.<br>Skill yang baru kamu beli atau ambil gratis akan muncul di sini.</div>';
+ isi.innerHTML=html;
+ return vouchers.length+items.length;
+}
+
+/* ---------- Masukan ---------- */
+var rating=0;
+var masukanSheet=buatSheet("masukan",
+ '<h3>Gimana hasil <em>video pertamamu?</em></h3>'+
+ '<p class="tb-sub">Masukanmu masuk privat ke dashboard penjual.</p>'+
+ '<div id="tb-fb-form"><label class="tb-label">Nilai skill-nya</label>'+
+ '<div class="tb-bintang" id="tb-bintang"></div><div class="tb-rate-lbl" id="tb-rate-lbl">Ketuk bintang untuk menilai</div>'+
+ '<label class="tb-label">Skill-nya</label><select class="tb-select" id="tb-fb-skill"></select>'+
+ '<label class="tb-label">Masukanmu</label><textarea class="tb-area" id="tb-fb-msg" rows="3" '+
+ 'placeholder="Ceritakan hasil videomu, atau kendala yang kamu temui…"></textarea>'+
+ '<label class="tb-label">Nama <span>(opsional, tampil kalau jadi testimoni)</span></label>'+
+ '<input class="tb-input" id="tb-fb-name" type="text" autocomplete="name">'+
+ '<p class="tb-err" id="tb-fb-err"></p>'+
+ '<button type="button" class="tb-btn tb-btn-merah" id="tb-fb-send">Kirim Masukan</button></div>'+
+ '<div id="tb-fb-thanks" hidden><div class="tb-kosong"><strong style="color:var(--tb-teks);font-size:16px">✓ Makasih masukannya!</strong><br>'+
+ 'Sudah masuk ke dashboard penjual. Belum tampil di toko — penjual yang memilih mana yang jadi testimoni.</div></div>');
+var RATE=["","Kecewa","Kurang oke","Biasa aja","Bagus!","Mantap banget!"];
+var bintangWrap=masukanSheet.querySelector("#tb-bintang");
+for(var i=1;i<=5;i++){(function(n){
+ var b=document.createElement("button");b.type="button";b.textContent="★";
+ b.setAttribute("aria-label",n+" bintang");
+ b.addEventListener("click",function(){rating=n;
+  [].slice.call(bintangWrap.children).forEach(function(x,idx){x.classList.toggle("lit",idx<n);});
+  masukanSheet.querySelector("#tb-rate-lbl").textContent=RATE[n];
+  masukanSheet.querySelector("#tb-fb-err").classList.remove("on");});
+ bintangWrap.appendChild(b);})(i);}
+fetch(SB+"/rest/v1/shared_files?select=id,title&visible=eq.true&order=title.asc",
+ {headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
+.then(function(r){return r.json();}).then(function(rows){
+ var sel=masukanSheet.querySelector("#tb-fb-skill");
+ if(Array.isArray(rows))sel.innerHTML=rows.map(function(s){
+  return '<option value="'+esc(s.id)+'">'+esc(s.title)+"</option>";}).join("")+
+  '<option value="">Skill lain</option>';
+}).catch(function(){});
+masukanSheet.querySelector("#tb-fb-send").addEventListener("click",function(){
+ var err=masukanSheet.querySelector("#tb-fb-err");
+ var msg=masukanSheet.querySelector("#tb-fb-msg").value.trim();
+ function gagal(m){err.textContent=m;err.classList.add("on");}
+ if(!rating)return gagal("Pilih bintangnya dulu ya.");
+ if(msg.length<4)return gagal("Tulis masukannya sedikit ya.");
+ var btn=this;btn.disabled=true;btn.textContent="Mengirim…";
+ rpc("submit_feedback",{p_rating:rating,
+  p_skill_id:masukanSheet.querySelector("#tb-fb-skill").value||null,
+  p_message:msg,p_name:masukanSheet.querySelector("#tb-fb-name").value.trim(),
+  p_source:"fab",p_stage:2}).then(function(res){
+  btn.disabled=false;btn.textContent="Kirim Masukan";
+  if(res==="ok"||res==="duplicate"){
+   masukanSheet.querySelector("#tb-fb-form").hidden=true;
+   masukanSheet.querySelector("#tb-fb-thanks").hidden=false;
+  }else if(res==="rate_limited")gagal("Terlalu sering mengirim. Coba lagi nanti ya.");
+  else gagal("Gagal mengirim. Coba lagi ya.");
+ }).catch(function(){btn.disabled=false;btn.textContent="Kirim Masukan";
+  gagal("Gagal mengirim. Cek koneksimu lalu coba lagi.");});
+});
+
+/* ---------- Chat pembeli (tampilan + mockup notif admin) ---------- */
+var chatSheet=buatSheet("chat",
+ '<h3>Chat <em>penjual</em></h3><p class="tb-sub">Tanya soal skill, pembayaran, atau download yang bermasalah.</p>'+
+ '<div class="tb-chat-log" id="tb-chat-log"></div>'+
+ '<label class="tb-label">Nama / kontak <span>(WA atau email, supaya bisa dibalas)</span></label>'+
+ '<input class="tb-input" id="tb-chat-nama" type="text" autocomplete="name">'+
+ '<label class="tb-label">Pesan</label>'+
+ '<textarea class="tb-area" id="tb-chat-msg" rows="3" placeholder="Tulis pertanyaanmu…"></textarea>'+
+ '<p class="tb-err" id="tb-chat-err"></p>'+
+ '<button type="button" class="tb-btn tb-btn-hijau" id="tb-chat-send">Kirim Pesan</button>'+
+ '<div class="tb-seksi">MOCKUP NOTIFIKASI DASHBOARD ADMIN <span class="tb-contoh-tag">· CONTOH</span></div>'+
+ '<div class="tb-kartu"><strong>🔔 Pesan chat baru <span class="tb-contoh-tag">CONTOH</span></strong>'+
+ '<p id="tb-admin-contoh">Belum ada pesan. Pesan pembeli akan muncul di sini dengan badge notif di dashboard admin.</p></div>');
+function chatTersimpan(){var a=bacaJson("tb-chat-pesan",[]);return Array.isArray(a)?a:[];}
+function renderChat(){
+ var log=chatSheet.querySelector("#tb-chat-log");
+ var pesan=chatTersimpan();
+ log.innerHTML=pesan.length?pesan.map(function(p){
+  return '<div class="tb-gelembung saya">'+esc(p.msg)+'</div>';}).join("")+
+  '<div class="tb-gelembung admin">Pesanmu tersimpan di perangkat ini. Fitur kirim ke penjual sedang disiapkan.</div>'
+  :'<div class="tb-gelembung admin">Halo! Ada yang bisa dibantu soal skill atau pembayaran?</div>';
+ var contoh=chatSheet.querySelector("#tb-admin-contoh");
+ if(pesan.length){var p=pesan[pesan.length-1];
+  contoh.textContent=(p.nama||"Pembeli")+": "+p.msg;}
+}
+chatSheet.querySelector("#tb-chat-send").addEventListener("click",function(){
+ var err=chatSheet.querySelector("#tb-chat-err");
+ var nama=chatSheet.querySelector("#tb-chat-nama").value.trim();
+ var msg=chatSheet.querySelector("#tb-chat-msg").value.trim();
+ if(msg.length<2){err.textContent="Tulis pesannya dulu ya.";err.classList.add("on");return;}
+ err.classList.remove("on");
+ var pesan=chatTersimpan();pesan.push({nama:nama,msg:msg,at:Date.now()});
+ try{localStorage.setItem("tb-chat-pesan",JSON.stringify(pesan));}catch(e){}
+ chatSheet.querySelector("#tb-chat-msg").value="";
+ renderChat();perbaruiLencana();
+});
+
+/* ---------- Bantuan cepat ---------- */
+var FAQ=[
+ ["Cara pakai skill-nya gimana?","Beli/unduh skill-nya, pasang di Gemini lewat menu Tugas (unggah file, kirim “install skill ini”), kirim lagu/foto + perintahnya, lalu unduh MP4-nya."],
+ ["Kenapa skill tidak jalan di Gemini?","Biasanya karena diketik di menu Obrolan. Jalankan dari menu Tugas; kalau menunya tidak muncul di aplikasi, buka Gemini web di browser."],
+ ["Hasil video beda dari contoh?","Hasil mengikuti bahanmu: sebutkan mulai reff pertama atau detik tertentu dan durasi yang jelas, lalu render ulang. Pastikan nama skill yang dipanggil benar."],
+ ["File tidak masuk email?","Link download tampil di halaman toko sesudah pembayaran cocok, bukan lewat email. Link berlaku 10 menit dan bisa diterbitkan ulang dalam 24 jam."],
+ ["Bisa dipakai dari HP?","Bisa — beli lewat QRIS, pasang di aplikasi Gemini atau Gemini web, kirim lagu, unduh MP4. Semua dari HP."]];
+buatSheet("bantuan",'<h3>Bantuan <em>cepat</em></h3>'+
+ '<p class="tb-sub">Jawaban cepat pertanyaan yang paling sering ditanyakan pembeli.</p>'+
+ FAQ.map(function(f){
+  return '<div class="tb-faq"><button type="button">'+esc(f[0])+'<span>+</span></button>'+
+   '<div class="tb-jawab">'+esc(f[1])+"</div></div>";}).join("")+
+ '<a class="tb-btn" href="'+BASE+'/panduan">Buka panduan lengkap</a>');
+sheets.bantuan.querySelectorAll(".tb-faq button").forEach(function(b){
+ b.addEventListener("click",function(){b.parentElement.classList.toggle("on");});});
+
+/* ---------- tombol melayang ---------- */
+var fabs=document.createElement("div");fabs.id="tb-fabs";
+fabs.innerHTML=
+ '<button type="button" id="tb-btn-peti"><span class="tb-ikon">🧰</span>Peti<span class="tb-lencana" id="tb-peti-badge"></span></button>'+
+ '<button type="button" id="tb-btn-masukan"><span class="tb-ikon">★</span>Masukan</button>'+
+ '<button type="button" id="tb-btn-chat"><span class="tb-ikon">💬</span>Chat<span class="tb-lencana" id="tb-chat-badge"></span></button>'+
+ '<button type="button" id="tb-btn-bantuan"><span class="tb-ikon">?</span>Bantuan</button>';
+document.body.appendChild(fabs);
+function perbaruiLencana(){
+ var n=voucherList().length+
+  (bacaJson("arv-free-downloads",[])||[]).length+
+  Object.keys(bacaJson("arv-peti-orders",{})||{}).length;
+ var b=document.getElementById("tb-peti-badge");
+ b.textContent=n;b.classList.toggle("on",n>0);
+ var c=document.getElementById("tb-chat-badge");
+ var cn=chatTersimpan().length;c.textContent=cn;c.classList.toggle("on",cn>0);
+}
+document.getElementById("tb-btn-peti").addEventListener("click",function(){renderPeti();buka("peti");});
+document.getElementById("tb-btn-masukan").addEventListener("click",function(){buka("masukan");});
+document.getElementById("tb-btn-chat").addEventListener("click",function(){renderChat();buka("chat");});
+document.getElementById("tb-btn-bantuan").addEventListener("click",function(){buka("bantuan");});
+perbaruiLencana();
+window.addEventListener("storage",perbaruiLencana);
+
+/* ---------- beranda: Kata Pembeli, pengunjung, countdown+stok ---------- */
+if(isHome){
+ var main=document.querySelector("main");
+ var seksi=document.createElement("section");seksi.className="tb-seksi-beranda reveal";
+ seksi.innerHTML='<h2>Kata <em>pembeli</em></h2><p class="tb-agg" id="tb-agg"></p><div id="tb-testi"></div>'+
+  '<p class="tb-visitor" id="tb-visitor" hidden>👁 Total pengunjung: <b></b></p>';
+ if(main)main.appendChild(seksi);
+ rpc("get_testimonials",{}).then(function(rows){
+  if(!Array.isArray(rows)||!rows.length)return;
+  var avg=rows.reduce(function(a,r){return a+(r.rating||0);},0)/rows.length;
+  document.getElementById("tb-agg").innerHTML="<b>★</b> "+
+   avg.toFixed(1).replace(".",",")+" dari "+rows.length+" ulasan pembeli";
+  var full=rows.filter(function(r){return String(r.message||"").trim().length>=20;});
+  var mini=rows.filter(function(r){return String(r.message||"").trim().length<20;});
+  document.getElementById("tb-testi").innerHTML=full.concat(mini).map(function(r){
+   var msg=String(r.message||"").trim();
+   var stars="";for(var s=1;s<=5;s++)stars+='<span class="'+(s<=(r.rating||0)?"":"off")+'">★</span>';
+   return '<article class="tb-testi"><div class="tb-stars">'+stars+"</div>"+
+    (msg.length>=20?"<p>“"+esc(msg)+"”</p>":"<p>Memberi penilaian bintang untuk skill ini.</p>")+
+    "<small>"+esc(r.skill_title||"Skill ARV")+
+    (r.buyer_name&&r.buyer_name!=="Pembeli"?" · "+esc(r.buyer_name):"")+
+    " · Pembeli terverifikasi ✓</small></article>";}).join("");
+ }).catch(function(){});
+ rpc("visitor_total",{}).then(function(total){
+  if(typeof total!=="number"||!isFinite(total))return;
+  var pill=document.getElementById("tb-visitor");
+  pill.querySelector("b").textContent=total.toLocaleString("id-ID");
+  pill.hidden=false;
+ }).catch(function(){});
+ /* countdown + stok flash sale dari endpoint live */
+ function stokFlash(sel,url){
+  var kartu=document.querySelector(sel);if(!kartu)return;
+  var count=document.createElement("span");count.className="tb-count";
+  var stok=document.createElement("span");stok.className="tb-stok";
+  kartu.appendChild(count);kartu.appendChild(stok);
+  fetch(SB+url,{headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
+  .then(function(r){return r.json();}).then(function(d){
+   if(!d||typeof d.remaining!=="number")return;
+   stok.textContent="Sisa "+d.remaining+"/"+d.limit;
+   var target=new Date(d.open?d.window_close_at:d.next_open_at).getTime();
+   function tick(){
+    var sisa=Math.max(0,target-Date.now());
+    var j=Math.floor(sisa/3600000),m=Math.floor(sisa%3600000/60000),dt=Math.floor(sisa%60000/1000);
+    count.textContent=(d.open?"Berakhir dalam ":"Dibuka lagi dalam ")+
+     String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(dt).padStart(2,"0");
+   }
+   tick();setInterval(tick,1000);
+  }).catch(function(){});
+ }
+ stokFlash('.flash[href$="spesial-pagi"]',"/functions/v1/bundle-stock?product=spesial-pagi");
+ stokFlash('.flash[href$="spesial-minggu"]',"/functions/v1/bundle-stock");
+ /* lompat kategori dari bar halaman lain */
+ try{var kat=sessionStorage.getItem("tb-kat");
+  if(kat){sessionStorage.removeItem("tb-kat");
+   setTimeout(function(){var sec=document.querySelector('.panel[data-cat="'+kat+'"]');
+    if(sec)sec.scrollIntoView({behavior:"smooth"});},600);}}catch(e){}
+}
+})();
+/* hook bukti tangkapan: ?tb=peti|masukan|chat|bantuan|loading */
+(function(){var q=new URLSearchParams(location.search);var t=q.get("tb");
+ if(t==="loading"){var l=document.getElementById("tb-loading");
+  if(l){l.classList.remove("tb-pergi");}return;}
+ if(t&&document.getElementById("tb-btn-"+t))
+  setTimeout(function(){document.getElementById("tb-btn-"+t).click();},700);})();
