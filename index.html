@@ -21,7 +21,7 @@ main,header,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
  padding:12px 16px;background:rgba(10,14,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-weight:900;letter-spacing:.04em;font-size:18px}
+.logo{display:flex;align-items:center}.logo img{height:30px;width:auto;display:block}
 .logo em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas);font-weight:700}
 nav{display:flex;gap:16px;font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.12em}
 nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
@@ -114,6 +114,21 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 16px 90px;text-align:center;color:var(--redup);font-size:13px;line-height:2}
 footer .flinks{display:flex;gap:18px;justify-content:center;font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.1em}
 footer a:hover{color:var(--teks)}
+
+/* bar bawah kategori */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bar-bawah{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+ display:flex;gap:2px;padding:6px;border-radius:20px;background:rgba(17,24,22,.92);
+ border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.5);
+ max-width:640px;margin:0 auto}
+.bar-bawah button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--redup);cursor:pointer;
+ font-family:Archivo,sans-serif;font-weight:800;font-size:10px;line-height:1.15;padding:8px 2px 7px;
+ border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .25s ease,color .25s ease}
+.bar-bawah button .titik{width:5px;height:5px;border-radius:50%;background:transparent;transition:background .25s ease}
+.bar-bawah button.aktif{background:rgba(61,220,151,.14);color:var(--teks)}
+.bar-bawah button.aktif .titik{background:var(--emas)}
+.bar-bawah button:active{transform:scale(.96)}
+.panel{scroll-margin-top:64px}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
@@ -123,7 +138,7 @@ footer a:hover{color:var(--teks)}
 </head>
 <body>
 <header>
- <a class="logo" href="./">ARV <em>Supply</em></a>
+ <a class="logo" href="./" aria-label="ARV Supply"><img src="arv-v1-horizontal.webp" alt="ARV Supply" width="844" height="215"></a>
  <nav><a href="#katalog">KATALOG</a><a href="panduan">BANTUAN</a></nav>
 </header>
 <div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
@@ -167,6 +182,14 @@ footer a:hover{color:var(--teks)}
  <div class="flinks"><a href="tentang">TENTANG</a><a href="kontak">KONTAK</a><a href="panduan">PANDUAN</a><a href="https://www.tiktok.com/@arvsupply">TIKTOK</a></div>
  ARV Supply — skill video lirik siap pakai di Gemini HP.
 </footer>
+<nav class="bar-bawah" aria-label="Kategori">
+ <button type="button" data-bar="semua" class="aktif"><span>Semua</span><span class="titik"></span></button>
+ <button type="button" data-bar="video-lirik"><span>Video Lirik</span><span class="titik"></span></button>
+ <button type="button" data-bar="mixed-media"><span>Mixed Media</span><span class="titik"></span></button>
+ <button type="button" data-bar="starter-kreator"><span>Starter Kreator</span><span class="titik"></span></button>
+ <button type="button" data-bar="iklan-produk"><span>Iklan Produk</span><span class="titik"></span></button>
+ <button type="button" data-bar="gratis"><span>Gratis</span><span class="titik"></span></button>
+</nav>
 <script>
 (function(){
 "use strict";
@@ -290,7 +313,7 @@ function bangun(rows){
    return item(r,!r.is_paid?"GRATIS":(Number(r.stock_limit)>0?"LIMITED":""));
   }),{mulai:0});
  });
- amati();
+ amati();barSpy();
 }
 function amati(){
  var io=new IntersectionObserver(function(es){
@@ -300,6 +323,25 @@ function amati(){
  setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){
   var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.15)el.classList.add("tampil");});},700);
 }
+
+/* bar bawah: lompat ke panel + indikator aktif mengikuti scroll */
+var barBtns=[].slice.call(document.querySelectorAll(".bar-bawah button"));
+function barAktif(cat){barBtns.forEach(function(b){b.classList.toggle("aktif",b.dataset.bar===cat);});}
+barBtns.forEach(function(b){b.addEventListener("click",function(){
+ var cat=b.dataset.bar;barAktif(cat);
+ if(cat==="semua"){window.scrollTo({top:0,behavior:"smooth"});return;}
+ var sec=document.querySelector('.panel[data-cat="'+cat+'"]');
+ if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+});});
+var barIO=null;
+function barSpy(){
+ if(barIO)barIO.disconnect();
+ barIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)barAktif(e.target.dataset.cat);});
+ },{rootMargin:"-30% 0px -55% 0px"});
+ document.querySelectorAll(".panel").forEach(function(sec){barIO.observe(sec);});
+}
+window.addEventListener("scroll",function(){if(window.scrollY<240)barAktif("semua");},{passive:true});
 /* strip keunggulan */
 var kata="<span><b>SEMUA SKILL JALAN DI HP</b></span><span>GEMINI GRATIS CUKUP</span><span>TANPA LAPTOP</span><span>TANPA LANGGANAN</span><span>BAYAR QRIS</span><span>LANGSUNG UNDUH</span>";
 document.getElementById("strip").innerHTML=kata+kata;
