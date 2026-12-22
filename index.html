@@ -182,7 +182,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb12">
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb13">
 <style id="flat-navy-crimson">
 /* FLAT Navy Crimson (varian B pilihan bos): dongker #1a2a4f, off-white #f5f5f6,
    crimson #af1b32 aksen hemat. Tanpa gradasi/glow generik. */
@@ -395,42 +395,70 @@ function slider(wadah,items,opts){
   var nm=document.createElement("div");nm.className="cardname";nm.textContent=d.name;el.appendChild(nm);
   track.appendChild(el);return el;
  });
- var cur=opts.mulai||0,timer=null,pauseUntil=0;
- function posClass(i){
-  var d=(i-cur+cards.length)%cards.length;
-  if(d===0)return"is-active";if(d===1)return"pos-r1";if(d===2)return"pos-r2";
-  if(d===cards.length-1)return"pos-l1";if(d===cards.length-2)return"pos-l2";return"pos-far";
+ var n=cards.length;
+ var target=opts.mulai||0,pos=target,vel=0,raf=null,lastT=0;
+ var info=wadah.querySelector(".info");
+ var infoIdx=-1,geserTerakhir=0;
+ var LANGKAH=150; /* px jari per satu kartu: kartu aktif mengikuti jari 1:1 */
+ function mod(i){return ((i%n)+n)%n;}
+ /* posisi slot dari jarak kontinu d (pola posClass hero-slider.js live,
+    tapi diinterpolasi: d=0 aktif besar, |d|=1 nyempil belakang, |d|=2
+    lebih dalam; tidak ada teleport wrap-around karena pos kontinu) */
+ function slot(d){
+  var a=Math.abs(d),s=d<0?-1:1;
+  var x,y,sk,cerah;
+  if(a<=1){x=s*150*a;sk=1-.07*a;cerah=1-.38*a;}
+  else if(a<=2){var t=a-1;x=s*(150+48*t);sk=.93-.06*t;cerah=.62-.17*t;}
+  else{x=s*(198+30*Math.min(a-2,1));sk=.87-.05*Math.min(a-2,1);cerah=.45;}
+  var op=a<=2?1:Math.max(0,1-(a-2)/.45);
+  return {x:x,sk:sk,cerah:cerah,op:op,z:Math.round(20-a*4)};
  }
- var infoTimer=null,infoToken=0,renderPertama=true;
- function render(){
-  cards.forEach(function(c,i){c.className="card "+posClass(i);});
-  wadah.dataset.cur=cur;renderDots();
-  /* Satu sumber kebenaran: label diisi sinkron dari items[cur] pada frame
-     yang sama dengan perubahan kartu aktif, lalu disembunyikan selama
-     transisi kartu (340ms) dan dimunculkan lagi oleh token terakhir saja.
-     Tidak ada transitionend yang bisa hilang, label tidak pernah basi,
-     tidak pernah tumpang tindih, dan tidak hilang selamanya. */
-  isiInfo(items[cur]);
-  var info=wadah.querySelector(".info");
-  if(renderPertama){renderPertama=false;info.style.opacity="1";return;}
-  var token=++infoToken;clearTimeout(infoTimer);
-  info.style.transition="opacity .12s ease";info.style.opacity="0";
-  infoTimer=setTimeout(function(){
-   if(token!==infoToken)return;
-   info.style.transition="opacity .2s ease";info.style.opacity="1";
-  },340);
+ function gambar(){
+  for(var i=0;i<n;i++){
+   var d=i-pos;
+   d=((d%n)+n*1.5)%n-n/2; /* jarak terpendek melingkar */
+   var sl=slot(d),c=cards[i];
+   c.style.setProperty("transform","translateX("+sl.x.toFixed(1)+"px) scale("+sl.sk.toFixed(3)+")","important");
+   c.style.setProperty("filter","brightness("+sl.cerah.toFixed(2)+") saturate("+(0.65+0.35*sl.cerah).toFixed(2)+")","important");
+   c.style.setProperty("z-index",sl.z,"important");
+   c.style.opacity=sl.op.toFixed(2);
+   c.style.pointerEvents=sl.op<.15?"none":"";
+   c.classList.toggle("is-active",Math.abs(d)<.5);
+  }
+  /* label overlay menempel pada kartu terdekat: bergerak bersamanya,
+     isi berganti tepat saat kartu terdekat berganti — selalu sinkron */
+  var dekat=Math.round(pos),idx=mod(dekat);
+  if(idx!==infoIdx){infoIdx=idx;isiInfo(items[idx]);
+   [].slice.call(dotsWrap.children).forEach(function(dot,i){dot.classList.toggle("is-on",i===idx);});
+   wadah.dataset.cur=idx;}
+  var slDekat=slot(dekat-pos);
+  info.style.setProperty("transform","translateX(calc(-50% + "+slDekat.x.toFixed(1)+"px)) scale("+slDekat.sk.toFixed(3)+")","important");
+  info.style.opacity="1";
  }
-var ratingMap={};
-function teksTerjual(d){
- if(d.sold==null||isNaN(d.sold))return "";
- var t=d.sold.toLocaleString("id-ID")+" terjual";
- var r=ratingMap[d.name];
- return r?("<b>★</b> "+r.toFixed(1).replace(".",",")+" · "+t):t;
-}
-function isiInfo(d){
+ function berhenti(){if(raf){cancelAnimationFrame(raf);raf=null;}}
+ function pegas(t){
+  raf=null;
+  var dt=Math.min(.032,(t-lastT)/1000||.016);lastT=t;
+  /* pegas kaku-teredam: snap halus, overshoot sangat kecil */
+  var k=190,c=27;
+  var a=(target-pos)*k-vel*c;
+  vel+=a*dt;pos+=vel*dt;
+  if(Math.abs(target-pos)<.001&&Math.abs(vel)<.01){pos=target;vel=0;gambar();return;}
+  gambar();
+  raf=requestAnimationFrame(pegas);
+ }
+ function jalan(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(pegas);}}
+ var ratingMap={};
+ function teksTerjual(d){
+  if(d.sold==null||isNaN(d.sold))return "";
+  var t=d.sold.toLocaleString("id-ID")+" terjual";
+  var r=ratingMap[d.name];
+  return r?("<b>★</b> "+r.toFixed(1).replace(".",",")+" · "+t):t;
+ }
+ function isiInfo(d){
   wadah.querySelector(".nama").textContent=d.name;
   var tj=wadah.querySelector(".terjual");tj.innerHTML=teksTerjual(d);tj.style.display=d.sold==null?"none":"";
-  wadah.querySelector(".info").dataset.nama=d.name;wadah.querySelector(".info").dataset.sold=(d.sold==null?"":d.sold);
+  info.dataset.nama=d.name;info.dataset.sold=(d.sold==null?"":d.sold);
   var fl=wadah.querySelector(".flashline");
   fl.hidden=!d.flash;if(d.flash)fl.textContent=d.flashline||"";
   var st=wadah.querySelector(".strike");st.textContent=d.strike||"";st.style.display=d.strike?"":"none";
@@ -438,35 +466,46 @@ function isiInfo(d){
   var det=wadah.querySelector(".btn-detail"),beli=wadah.querySelector(".btn-beli");
   det.href=BASE+"/katalog/"+d.id;beli.href=BASE+"/katalog/"+d.id;beli.textContent=d.beli;
  }
- function renderDots(){[].slice.call(dotsWrap.children).forEach(function(dot,i){dot.classList.toggle("is-on",i===cur);});}
- var autoTimer=null,geserTerakhir=0;
+ var autoTimer=null;
  function jadwalAuto(jeda){
-  if(!opts.auto||cards.length<2)return;
+  if(!opts.auto||n<2)return;
   clearTimeout(autoTimer);
   autoTimer=setTimeout(function(){
    if(document.hidden){jadwalAuto(2000);return;}
-   go(cur+1);jadwalAuto(4000);
+   go(target+1);jadwalAuto(4000);
   },jeda);
  }
- function go(i){cur=(i+cards.length)%cards.length;
-  track.querySelectorAll("video").forEach(function(v){v.dataset.niat="0";v.pause();});render();}
- function manual(i){go(i);jadwalAuto(9000);} /* geser manual: timer diatur ulang, auto lanjut 9 dtk dari posisi manual */
- function poke(ms){jadwalAuto(ms);}
+ function go(i){
+  target=i;
+  track.querySelectorAll("video").forEach(function(v){v.dataset.niat="0";v.pause();});
+  jalan();
+ }
+ function manual(i){go(i);jadwalAuto(9000);}
+ function targetKe(i){
+  /* target terdekat yang setara indeks i (tidak melompat jauh) */
+  var dasar=Math.round(pos),delta=((i-mod(dasar))%n+n*1.5)%n-n/2;
+  return dasar+Math.round(delta);
+ }
  cards.forEach(function(c,i){
-  c.addEventListener("click",function(){if(Date.now()-geserTerakhir<450)return;if(i===cur){location.href=BASE+"/katalog/"+items[i].id;}else{manual(i);}});
+  c.addEventListener("click",function(){
+   if(Date.now()-geserTerakhir<450)return;
+   if(i===mod(Math.round(pos))){location.href=BASE+"/katalog/"+items[i].id;}
+   else manual(targetKe(i));
+  });
  });
  items.forEach(function(_,i){
   var b=document.createElement("button");b.className="dot";b.type="button";b.setAttribute("aria-label","Produk "+(i+1));
-  b.addEventListener("click",function(){manual(i);});dotsWrap.appendChild(b);
+  b.addEventListener("click",function(){manual(targetKe(i));});dotsWrap.appendChild(b);
  });
- wadah.querySelector(".next").addEventListener("click",function(){manual(cur+1);});
- wadah.querySelector(".prev").addEventListener("click",function(){manual(cur-1);});
- /* Bos 14:26: geser gampang di jari — ambang rendah, kartu mengikuti jari
-    real-time, snap pegas, flick cepat diterima, gulir vertikal tetap jalan. */
+ wadah.querySelector(".next").addEventListener("click",function(){manual(Math.round(pos)+1);});
+ wadah.querySelector(".prev").addEventListener("click",function(){manual(Math.round(pos)-1);});
+ /* Geser jari: pos mengikuti jari kontinu, lepas = pegas ke kartu
+    terdekat (flick menambah satu langkah), gulir vertikal tetap jalan. */
  var stage=wadah.querySelector(".stage"),drag=null;
  stage.addEventListener("pointerdown",function(e){
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:0,aktif:false,
+  berhenti();vel=0;
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,posAwal:pos,aktif:false,
         t0:performance.now(),lx:e.clientX,lt:performance.now(),vx:0};
   clearTimeout(autoTimer);
  });
@@ -474,36 +513,34 @@ function isiInfo(d){
   if(!drag||e.pointerId!==drag.id)return;
   var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   if(!drag.aktif){
-   if(Math.abs(dx)<6)return;
-   if(Math.abs(dy)>Math.abs(dx)*1.4){drag=null;jadwalAuto(9000);return;}
-   drag.aktif=true;stage.classList.add("sedang-geser");
+   if(Math.abs(dx)<5)return;
+   if(Math.abs(dy)>Math.abs(dx)*1.3){drag=null;jadwalAuto(9000);jalan();return;}
+   drag.aktif=true;
    try{stage.setPointerCapture(e.pointerId);}catch(_){}
   }
   e.preventDefault();
   var now=performance.now();
   if(now>drag.lt){drag.vx=(e.clientX-drag.lx)/(now-drag.lt);drag.lx=e.clientX;drag.lt=now;}
-  drag.dx=dx;
-  stage.style.setProperty("--drag",(dx*.88)+"px");
+  pos=drag.posAwal-dx/LANGKAH;
+  gambar();
  },{passive:false});
  function lepasDrag(e,batal){
   if(!drag||e.pointerId!==drag.id)return;
   var d=drag;drag=null;
-  stage.classList.remove("sedang-geser");
-  stage.style.setProperty("--drag","0px");
-  if(d.aktif&&Math.abs(d.dx)>8)geserTerakhir=Date.now();
-  var dur=performance.now()-d.t0,vxAll=dur>0?d.dx/dur:0;
-  var flick=(Math.abs(d.vx)>.18||Math.abs(vxAll)>.22)&&Math.abs(d.dx)>8;
-  if(!batal&&d.aktif&&(Math.abs(d.dx)>16||flick)){
-   var arah=(d.dx<0?1:-1);
-   manual(cur+arah);
+  if(d.aktif){
+   geserTerakhir=Date.now();
+   var tujuan=Math.round(pos);
+   if(!batal&&Math.abs(d.vx)>.45)tujuan+=d.vx<0?1:-1;
+   vel=-d.vx*1000/LANGKAH*.55; /* kecepatan jari diteruskan ke pegas */
+   manual(tujuan);
   }else jadwalAuto(9000);
  }
  stage.addEventListener("pointerup",function(e){lepasDrag(e,false);});
  stage.addEventListener("pointercancel",function(e){lepasDrag(e,true);});
  if(wadah._hancurkan)wadah._hancurkan();
- wadah._hancurkan=function(){clearTimeout(autoTimer);};
- render();jadwalAuto(4000);
- return {go:go,cur:function(){return cur;}};
+ wadah._hancurkan=function(){clearTimeout(autoTimer);berhenti();};
+ gambar();jadwalAuto(4000);
+ return {go:go,cur:function(){return mod(Math.round(pos));}};
 }
 function bangun(rows){document.getElementById("jumlah").textContent=rows.length?rows.length+" SKILL DI KATALOG":"";
  /* hero otomatis: aturan sama hero-slider.js live */
@@ -516,7 +553,7 @@ function bangun(rows){document.getElementById("jumlah").textContent=rows.length?
  ambil(bySold.filter(function(r){return !r.is_paid;})[0],"GRATIS");
  byNew.forEach(function(r){ambil(r,Number(r.stock_limit)>0?"LIMITED":"TERBARU");});
  var heroItems=[{id:"spesial-minggu",name:"Bundle Flash Sale",price:"Rp9.800",strike:"Rp22.500",
-   beli:"Beli — Rp9.800",chip:"FLASH SALE",flash:true,flashline:"Bundle malam · 18.00–22.00 WIB",
+   beli:"Beli — Rp9.800",chip:"FLASH SALE",flash:true,flashline:"Bundle malam · 18.00–22.00",
    collage:["/lirik-coding-preview-poster.jpg","/dynamic-island-wa-lirik-preview-poster.jpg","/3d-social-lirik-preview-poster.jpg?v=2"]}].concat(picks);
  var q=new URLSearchParams(location.search);
  slider(document.getElementById("hero-slider"),heroItems,{mulai:q.has("hero")?Number(q.get("hero")):1,auto:!q.has("noauto")});
@@ -609,5 +646,5 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
 }).catch(function(){});
 })();
 </script>
-<script src="/arv-preview/tema-bersih.js?v=tb12" defer></script></body>
+<script src="/arv-preview/tema-bersih.js?v=tb13" defer></script></body>
 </html>

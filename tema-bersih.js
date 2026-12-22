@@ -293,31 +293,36 @@ if(isHome){
   var count=document.createElement("span");count.className="tb-count";
   var stok=document.createElement("span");stok.className="tb-stok";
   kartu.appendChild(count);kartu.appendChild(stok);
-  var ivLokal=null;
-  function tulisCount(teks){if(count.textContent!==teks)count.textContent=teks;}
+  var ivLokal=null,terakhirCount="";
+  function tulisCount(label,waktu){
+   var kunci=label+"|"+waktu;if(kunci===terakhirCount)return;terakhirCount=kunci;
+   count.innerHTML="<small>"+label+"</small><b>"+waktu+"</b>";}
   (function(){var akhir=pagi?10:22,mulai=pagi?7:18;
    function tickLokal(){var w=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
     var jj=qjam!==null?parseFloat(qjam):w.getHours()+w.getMinutes()/60+w.getSeconds()/3600;
     var sisa=buka?(akhir-jj)*3600:((jj<mulai?mulai:mulai+24)-jj)*3600;
     sisa=Math.max(0,Math.floor(sisa));
-    tulisCount((buka?"Berakhir dalam ":"Dibuka lagi dalam ")+
+    tulisCount(buka?"Berakhir dalam":"Dibuka lagi dalam",
      String(Math.floor(sisa/3600)).padStart(2,"0")+":"+String(Math.floor(sisa%3600/60)).padStart(2,"0")+":"+String(sisa%60).padStart(2,"0"));}
    tickLokal();if(qjam===null)ivLokal=setInterval(tickLokal,1000);})();
+  var cobaStok=0;
+  (function ambilStok(){
   fetch(SB+url,{headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
   .then(function(r){return r.json();}).then(function(d){
    if(!d||typeof d.remaining!=="number")return;
-   stok.textContent="Sisa "+d.remaining+"/"+d.limit;
+   var pool=pagi?10:20;stok.textContent="Sisa "+Math.max(0,Math.min(d.remaining,pool))+"/"+pool;
    if(qjam===null){kartu.classList.toggle("is-on",!!d.open);kartu.classList.toggle("is-off",!d.open);}
    if(ivLokal){clearInterval(ivLokal);ivLokal=null;}
    var target=new Date(d.open?d.window_close_at:d.next_open_at).getTime();
    function tick(){
     var sisa=Math.max(0,target-Date.now());
     var j=Math.floor(sisa/3600000),m=Math.floor(sisa%3600000/60000),dt=Math.floor(sisa%60000/1000);
-    tulisCount((kartu.classList.contains("is-on")?"Berakhir dalam ":"Dibuka lagi dalam ")+
+    tulisCount(kartu.classList.contains("is-on")?"Berakhir dalam":"Dibuka lagi dalam",
      String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(dt).padStart(2,"0"));
    }
    tick();setInterval(tick,1000);
-  }).catch(function(){});
+  }).catch(function(){if(++cobaStok<3)setTimeout(ambilStok,3000);});
+  })();
  }
  stokFlash('.flash[href$="spesial-pagi"]',"/functions/v1/bundle-stock?product=spesial-pagi");
  stokFlash('.flash[href$="spesial-minggu"]',"/functions/v1/bundle-stock");
