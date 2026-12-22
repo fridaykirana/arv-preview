@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat A Dongker Krem Bata · ARV Supply — Skill Video Lirik Gemini Siap Pakai</title>
+<meta name="description" content="Skill video lirik siap pakai di Gemini HP. Semua skill jalan di HP, Gemini/Claude gratis cukup, tanpa laptop, tanpa langganan.">
+<link rel="icon" href="../favicon.png">
+<style>
+@font-face{font-family:Archivo;src:url(premium/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(premium/assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(premium/assets/fonts/roboto-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#10182e;--panel:#18223d;--line:#2e3a5c;--teks:#f3ead8;--redup:#b3ab97;--emas:#e8dcc0;--hijau:#d8c9a3;--merah:#b84a2b}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--teks);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(420px 300px at 85% -60px,transparent,transparent 70%),
+ radial-gradient(380px 280px at -80px 320px,transparent,transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:12px 16px;background:#10182e;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center}.logo img{height:30px;width:auto;display:block}
+.logo em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas);font-weight:700}
+nav{display:flex;gap:16px;font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.12em}
+nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
+.strip{overflow:hidden;border-bottom:1px solid var(--line);padding:8px 0;background:#131d36}
+.strip-track{display:flex;gap:28px;width:max-content;animation:jalan 26s linear infinite;
+ font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--redup);white-space:nowrap}
+.strip-track b{color:var(--hijau);font-weight:700}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.hero{padding:26px 0 8px;text-align:center;overflow:hidden}
+.kicker{font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--hijau)}
+.hero h1{font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.01em;padding:8px 20px 0}
+.hero h1 em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas);font-weight:700}
+.hero p.sub{color:var(--redup);font-size:14px;line-height:1.55;padding:10px 28px 0;max-width:520px;margin:0 auto}
+/* --- slider: pola persis hero-slider.css live (pos-l/r, rotateY, mengintip) --- */
+.stage{position:relative;height:308px;perspective:900px;margin-top:10px}
+.track{position:absolute;inset:0}
+/* bingkai kartu premium: gradasi emas-hijau, glow lembut, kilau halus */
+.card{position:absolute;left:50%;top:10px;width:188px;margin-left:-94px;border-radius:20px;padding:1.5px;
+ background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 40%,rgba(45,212,191,.25));
+ overflow:hidden;cursor:pointer;transition:transform .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform,filter;
+ box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.card img.poster,.card video.poster,.card .collage{border-radius:18px 18px 0 0}
+.card .cardname{background:linear-gradient(180deg,#ffffff,#f3f0e6);border-radius:0 0 18px 18px}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:3;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
+ transform:translateX(-120%);opacity:0}
+.card.is-active::after{animation:kilau-kartu 3.6s ease-in-out infinite}
+@keyframes kilau-kartu{0%,55%{transform:translateX(-120%);opacity:0}70%{opacity:1}90%,100%{transform:translateX(120%);opacity:0}}
+.card img.poster,.card video.poster{display:block;width:100%;height:216px;object-fit:cover;background:#16224a}
+.play-btn{position:absolute;right:9px;bottom:44px;z-index:5;width:38px;height:38px;border-radius:50%;cursor:pointer;
+ border:1px solid rgba(255,255,255,.65);background:rgba(10,14,13,.72);backdrop-filter:blur(6px);
+ box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+ display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease}
+.play-btn:active{transform:scale(.92)}
+.play-btn .ikon{width:0;height:0;margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.play-btn.berputar .ikon{width:11px;height:13px;margin-left:0;border:0;
+ background:linear-gradient(90deg,#fff 0 4px,transparent 4px 7px,#fff 7px 11px)}
+.collage{display:grid;grid-template-columns:1fr 1fr 1fr;height:216px}.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.card .cardname{padding:8px 10px 10px;font-weight:800;font-size:14px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.chip{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);color:#111;border-radius:999px;
+ background:linear-gradient(135deg,#f6dd9a,var(--emas) 55%,#c99a3f);
+ border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7);
+ font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;white-space:nowrap;overflow:hidden;z-index:4}
+.chip.flash{background:linear-gradient(135deg,#ff7a7e,var(--merah) 60%,#b92c31);color:#fff}
+.chip.gratis{background:linear-gradient(135deg,#8ff5c4,var(--hijau) 60%,#1d9e68)}
+.card.is-active{transform:translateX(0) scale(1.04);filter:brightness(1.05) saturate(1.1);padding:2px;
+ background:linear-gradient(155deg,#f6dd9a 0%,var(--emas) 28%,#8a6a24 52%,var(--hijau) 82%,#b9f4d6 100%);
+ box-shadow:0 0 0 1px rgba(246,221,154,.55),0 0 26px rgba(240,185,90,.38),0 0 52px transparent,0 22px 40px rgba(0,0,0,.6);
+ z-index:3;animation:melayang 3.2s ease-in-out infinite}
+.card.pos-l1{transform:translateX(-132px) rotateY(34deg) scale(.76);filter:brightness(.55) saturate(.7);z-index:2}
+.card.pos-r1{transform:translateX(132px) rotateY(-34deg) scale(.76);filter:brightness(.55) saturate(.7);z-index:2}
+.card.pos-l2{transform:translateX(-208px) rotateY(40deg) scale(.6);filter:brightness(.4) saturate(.55);z-index:1}
+.card.pos-r2{transform:translateX(208px) rotateY(-40deg) scale(.6);filter:brightness(.4) saturate(.55);z-index:1}
+.card.pos-far{transform:translateX(0) scale(.5);opacity:0;pointer-events:none;z-index:0}
+@keyframes melayang{0%,100%{margin-top:0}50%{margin-top:-5px}}
+.info{padding:2px 16px 0;text-align:center;min-height:122px}
+.info .nama{font-size:21px;font-weight:900;line-height:1.2}
+.info .terjual{color:var(--redup);font-size:12px;margin-top:3px;font-weight:600}
+.info .terjual b{color:var(--emas);font-weight:800}
+.info .flashline{color:var(--emas);font-weight:700;font-size:13px;margin-top:3px;font-family:"Roboto Mono",monospace}
+.priceline{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.strike{color:var(--redup);text-decoration:line-through;font-size:14px}
+.harga{font-family:"Playfair Display",serif;font-style:italic;font-weight:800;font-size:22px;color:var(--emas)}
+.btn{display:inline-block;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;border:1px solid var(--line);
+ background:var(--panel);color:var(--teks);position:relative;overflow:hidden}
+.btn-beli{background:var(--merah);border-color:transparent;color:#fff}
+.btn-beli::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;transform:skewX(-20deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:kilau 2.8s ease-in-out infinite}
+@keyframes kilau{0%,55%{left:-80%}85%,100%{left:130%}}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:10px}
+.arrow{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--teks);
+ font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.arrow:active{transform:scale(.94)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:180px}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);border:0;cursor:pointer;padding:0}
+.dot.is-on{background:var(--emas);transform:scale(1.25)}
+/* flash sale */
+.flash-wrap{display:flex;gap:10px;padding:20px 16px 4px;max-width:560px;margin:0 auto}
+.flash{flex:1 1 0;min-width:0;border:1px solid #4a2b3d;background:linear-gradient(160deg,#2a1626,#160f2e);
+ border-radius:18px;padding:14px 12px;text-align:center}
+.flash .tag{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--merah);font-weight:700}
+.flash .judul{font-weight:900;font-size:15px;margin-top:4px}
+.flash .status{color:var(--redup);font-size:12px;margin-top:3px;line-height:1.45}
+.flash .harga{font-size:19px;margin-top:5px;display:block}
+.flash .isi{color:var(--redup);font-size:11px;margin-top:6px;line-height:1.5}
+/* pencarian */
+.cari{max-width:560px;margin:22px auto 0;padding:0 16px}
+.cari input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--teks);
+ padding:13px 16px;font-size:15px;font-family:Archivo,sans-serif;outline:none}
+.cari input:focus{border-color:var(--hijau)}
+.jumlah{color:var(--redup);font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;margin-top:8px;text-align:center}
+/* panel kategori */
+.panel{padding:30px 0 6px;overflow:hidden}
+.panel-head{display:flex;align-items:baseline;gap:10px;padding:0 16px;max-width:640px;margin:0 auto}
+.panel-head .num{font-family:"Roboto Mono",monospace;color:var(--hijau);font-size:12px}
+.panel-head h2{font-size:24px;font-weight:900;letter-spacing:-.01em}
+.panel-head h2 em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas);font-weight:700}
+.panel-head .count{color:var(--redup);font-size:12px;font-family:"Roboto Mono",monospace;margin-left:auto;white-space:nowrap}
+.panel .stage{height:292px}
+.panel .card{width:176px;margin-left:-88px}
+.panel .card img.poster,.panel .card video.poster{height:202px}
+.panel .info{min-height:96px}
+.panel .info .nama{font-size:18px}
+.kosong{display:none;text-align:center;color:var(--redup);padding:26px 16px;font-size:14px}
+/* cara beli */
+.carabeli{max-width:560px;margin:0 auto;padding:34px 16px 8px}
+.carabeli h2{font-size:24px;font-weight:900;text-align:center}
+.carabeli h2 em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas)}
+.langkah{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;align-items:flex-start}
+.langkah .n{background:var(--merah);color:#fff;border-radius:50%;width:28px;height:28px;flex:0 0 28px;
+ display:flex;align-items:center;justify-content:center;font-weight:900}
+.langkah strong{display:block;font-size:15px}
+.langkah p{color:var(--redup);font-size:13px;line-height:1.55;margin-top:2px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.tampil{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 16px 90px;text-align:center;color:var(--redup);font-size:13px;line-height:2}
+footer .flinks{display:flex;gap:18px;justify-content:center;font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.1em}
+footer a:hover{color:var(--teks)}
+
+
+.info-seksi{max-width:560px;margin:0 auto;padding:34px 16px 8px}
+.info-seksi h2{font-size:24px;font-weight:900;text-align:center}
+.info-seksi h2 em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas)}
+.kartu-info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.kartu-info strong{display:block;font-size:15px}
+.kartu-info p{color:var(--redup);font-size:13px;line-height:1.6;margin-top:4px}
+.kartu-info .tier{font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--emas);margin-top:8px}
+/* bar bawah kategori */
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.bar-bawah{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+ display:flex;gap:2px;padding:6px;border-radius:20px;background:rgba(17,24,22,.92);
+ border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.5);
+ max-width:640px;margin:0 auto}
+.bar-bawah button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--redup);cursor:pointer;
+ font-family:Archivo,sans-serif;font-weight:800;font-size:10px;line-height:1.15;padding:8px 2px 7px;
+ border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .25s ease,color .25s ease}
+.bar-bawah button .titik{width:5px;height:5px;border-radius:50%;background:transparent;transition:background .25s ease}
+.bar-bawah button.aktif{background:rgba(45,212,191,.14);color:var(--teks)}
+.bar-bawah button.aktif .titik{background:var(--emas)}
+.bar-bawah button:active{transform:scale(.96)}
+.panel{scroll-margin-top:64px}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb1">
+<style id="flat-ui">
+/* FLAT UI: dongker rata, tanpa gradasi/glow/bayangan berat; layout+animasi sama */
+*{box-shadow:none!important;text-shadow:none!important}
+body{background:#10182e!important}
+header,.marquee,.panel,.flash,.cari input,.info .btn,.chip,.dot,.bar-bawah,.bar-aksi,.kartu,.card{
+ background-image:none!important}
+header{background:#10182e!important;border-bottom:1px solid #2e3a5c}
+.flash{background:#18223d;border:1px solid #2e3a5c;border-radius:14px}
+.chip{background:#e8dcc0!important;color:#10182e!important;border-radius:999px}
+.chip.flash{background:#b84a2b!important;color:#fff7ea!important}
+.chip.gratis{background:#d8c9a3!important;color:#10182e!important}
+button,.btn{border-radius:12px!important}
+.btn-beli,.beli{background:#b84a2b!important;color:#fff7ea!important;background-image:none!important}
+.kartu,.card{border:1px solid #2e3a5c!important;border-radius:16px!important;background:#18223d!important}
+img{border-radius:12px}
+/* flash sale nyala vs mati */
+.flash{position:relative;transition:border-color .3s,background .3s}
+.flash .nyala{display:none;align-items:center;gap:6px;justify-content:center;font-family:"Roboto Mono",monospace;
+ font-size:11px;font-weight:700;letter-spacing:.08em;color:#d8c9a3;margin-top:6px}
+.flash .nyala i{width:8px;height:8px;border-radius:50%;background:#d8c9a3;animation:denyut 1.2s infinite}
+@keyframes denyut{0%,100%{opacity:1}50%{opacity:.25}}
+.flash .hitung{font-family:"Roboto Mono",monospace;font-size:17px;font-weight:700;color:#e8dcc0;margin-top:4px;display:none}
+.flash .stok{color:#b3ab97;font-size:11px;margin-top:3px;display:none}
+.flash .cta{display:none;margin-top:9px;background:#b84a2b;color:#fff7ea;font-weight:800;font-size:13px;
+ padding:9px 0;border-radius:10px}
+.flash.is-on{border:2px solid #d8c9a3;background:#18223d}
+.flash.is-on .nyala{display:flex}.flash.is-on .hitung,.flash.is-on .stok,.flash.is-on .cta{display:block}
+.flash.is-on .status{color:#f3ead8;font-weight:700}
+.flash.is-off{opacity:.82}
+@media (prefers-reduced-motion:reduce){.flash .nyala i{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="./" aria-label="ARV Supply"><img src="../arv-v1-horizontal.webp" alt="ARV Supply" width="844" height="215"></a>
+ <nav><a href="#katalog">KATALOG</a><a href="../panduan">BANTUAN</a></nav>
+</header>
+<div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+<main>
+ <section class="hero">
+  <div class="kicker">SKILL VIDEO LIRIK · GEMINI/CLAUDE HP</div>
+  <h1>Pilih <em>skill-mu</em></h1>
+  <p class="sub">Semua skill jalan di HP, Gemini/Claude gratis cukup. Tanpa laptop, tanpa langganan, tanpa aplikasi editing.</p>
+  <div id="hero-slider"></div>
+ </section>
+
+ <section class="flash-wrap" aria-label="Flash Sale">
+  <a class="flash" href="../katalog/spesial-pagi">
+   <div class="tag">FLASH SALE PAGI</div>
+   <div class="judul">Bundle Pagi</div>
+   <div class="nyala"><i></i>SEDANG DIBUKA</div><div class="hitung" data-hitung="pagi">--:--:--</div><div class="stok" data-stok="pagi"></div><div class="status" data-flash="pagi">Setiap hari 07.00–10.00 WIB</div><div class="isi">Phone UI · BloodRed · Keyglow</div>
+   <span class="harga">Rp9.800</span><span class="cta">Beli Sekarang</span>
+  </a>
+  <a class="flash" href="../katalog/spesial-minggu">
+   <div class="tag">FLASH SALE MALAM</div>
+   <div class="judul">Bundle Malam</div>
+   <div class="nyala"><i></i>SEDANG DIBUKA</div><div class="hitung" data-hitung="malam">--:--:--</div><div class="stok" data-stok="malam"></div><div class="status" data-flash="malam">Setiap hari 18.00–22.00 WIB</div><div class="isi">Lirik Coding · Dynamic Island · 3D Social</div>
+   <span class="harga">Rp9.800</span><span class="cta">Beli Sekarang</span>
+  </a>
+ </section>
+
+ <div class="cari" id="katalog">
+  <input id="cari" type="search" placeholder="Cari skill…" aria-label="Cari skill"><p class="jumlah" id="jumlah"></p>
+ </div>
+ <div id="panels"></div>
+ <p class="kosong" id="kosong">Tidak ada skill yang cocok. Coba kata lain.</p>
+
+ <section class="carabeli reveal">
+  <h2>Cara <em>beli</em></h2>
+  <div class="langkah"><div class="n">1</div><div><strong>Pilih skill</strong><p>Geser panel kategori, ketuk kartu buat lihat contoh dan detailnya.</p></div></div>
+  <div class="langkah"><div class="n">2</div><div><strong>Bayar QRIS</strong><p>Checkout langsung di toko ini, QR tampil, bayar dari e-wallet atau m-banking apa pun.</p></div></div>
+  <div class="langkah"><div class="n">3</div><div><strong>Unduh dan pakai</strong><p>Berkas skill langsung bisa diunduh dan dipasang di HP. Untuk skill dengan voice over, gunakan Gemini.</p></div></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Telur <em>Misteri</em></h2>
+  <div class="kartu-info"><strong>Berkesempatan dapat voucher skill</strong>
+  <p>Setiap pembelian berkesempatan membuka Telur Misteri dan mendapat voucher potongan untuk skill tertentu. Voucher yang kamu dapat muncul di Peti.</p>
+  <p class="tier">COMMON · RARE · EPIC · LEGENDARY</p></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Apa itu <em>ARV Supply?</em></h2>
+  <div class="kartu-info"><strong>Toko skill video lirik untuk Gemini</strong>
+  <p>Skill berupa berkas yang dipasang di Gemini. Sesudah terpasang, kirim lagu dan Gemini membuatkan video liriknya sampai jadi MP4. Ada skill gratis, harga berbayar mulai Rp3.000, bayar lewat QRIS.</p></div>
+  <div class="kartu-info"><strong>Ada skill gratis?</strong>
+  <p>Ada: Lirik Coding JJ dan Year-End Credits Recap 2026. Unduh gratis sesudah mengisi nama dan email serta follow TikTok @arvsupply dan X @Sayfuddd6.</p></div>
+  <div class="kartu-info"><strong>Skill dipakai di aplikasi apa?</strong>
+  <p>Di Gemini: unggah berkas skill ke chat Gemini, kirim perintah "Install skill ini", ketuk Allow kalau diminta, lalu kirim lagu atau bahanmu.</p></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Butuh skill <em>lain?</em></h2>
+  <div class="kartu-info"><strong>Request skill baru</strong>
+  <p>Punya ide skill yang mau dibagikan atau dibuatkan tutorialnya? DM langsung lewat TikTok <a href="https://www.tiktok.com/@arvsupply" style="color:var(--hijau);font-weight:800">@arvsupply</a>.</p></div>
+ </section>
+</main>
+<footer>
+ <div class="flinks"><a href="../tentang">TENTANG</a><a href="../kontak">KONTAK</a><a href="../panduan">PANDUAN</a><a href="https://www.tiktok.com/@arvsupply">TIKTOK</a></div>
+ ARV Supply — skill video lirik siap pakai di Gemini HP.
+</footer>
+<nav class="bar-bawah" aria-label="Kategori">
+ <button type="button" data-bar="semua" class="aktif"><span>Semua</span><span class="titik"></span></button>
+ <button type="button" data-bar="video-lirik"><span>Video Lirik</span><span class="titik"></span></button>
+ <button type="button" data-bar="mixed-media"><span>Mixed Media</span><span class="titik"></span></button>
+ <button type="button" data-bar="starter-kreator"><span>Starter Kreator</span><span class="titik"></span></button>
+ <button type="button" data-bar="iklan-produk"><span>Iklan Produk</span><span class="titik"></span></button>
+ <button type="button" data-bar="gratis"><span>Gratis</span><span class="titik"></span></button>
+</nav>
+<script>
+(function(){
+"use strict";
+var BASE = location.protocol==="file:" ? "https://fridaykirana.github.io/arv-preview"
+  : (location.pathname.indexOf("/arv-preview/")===0 ? "/arv-preview" : "");
+var FALLBACK = [{"id": "stickman-25d-story-v2", "title": "Stickman 2,5D story V2", "price": 14600, "strike_price": 84000, "sold_count": 0, "preview_path": "/stickman-25d-story-v2-preview.gif?v=20261222", "stock_limit": 20, "is_paid": true, "category": "starter-kreator", "created_at": "2026-12-21T21:19:06.027672+00:00"}, {"id": "stickman-25d-story", "title": "Stickman 2,5D Story", "price": 12600, "strike_price": 84000, "sold_count": 2, "preview_path": "/stickman-25d-story-preview.gif?v=20261220", "stock_limit": 20, "is_paid": true, "category": "starter-kreator", "created_at": "2026-12-20T08:00:12.570327+00:00"}, {"id": "tutorial-mograph-vo", "title": "Tutorial Mograph VO", "price": 9700, "strike_price": 56000, "sold_count": 4, "preview_path": "/tutorial-mograph-vo-preview.gif", "stock_limit": 20, "is_paid": true, "category": "starter-kreator", "created_at": "2026-12-18T00:41:42.353672+00:00"}, {"id": "phone-ui-lyric-video", "title": "Phone UI Lyric Video", "price": 7000, "strike_price": 60000, "sold_count": 2, "preview_path": "/phone-ui-lyric-video-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-17T23:55:21.743798+00:00"}, {"id": "bloodred-ncs-lyric-video", "title": "BloodRed NCS Lyric Video", "price": 6500, "strike_price": 56000, "sold_count": 1, "preview_path": "/bloodred-ncs-lyric-video-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-17T15:09:41.048674+00:00"}, {"id": "3d-blocky-story", "title": "3D Blocky Story", "price": 14600, "strike_price": 84000, "sold_count": 4, "preview_path": "/3d-blocky-story-preview.gif?v=20261216b", "stock_limit": 25, "is_paid": true, "category": "starter-kreator", "created_at": "2026-12-16T11:35:27.456977+00:00"}, {"id": "keyglow-lirik-media", "title": "Keyglow Lirik Media", "price": 7000, "strike_price": 60000, "sold_count": 0, "preview_path": "/keyglow-lirik-media-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-16T09:54:59.929702+00:00"}, {"id": "year-end-credits-recap", "title": "Year-End Credits Recap 2026", "price": null, "strike_price": null, "sold_count": 44, "preview_path": "/year-end-credits-recap-preview.gif", "stock_limit": null, "is_paid": false, "category": "mixed-media", "created_at": "2026-12-14T13:55:10.443112+00:00"}, {"id": "google-translate-macro-3d-lirik", "title": "Google Translate Macro 3D Lirik", "price": 4600, "strike_price": 35000, "sold_count": 30, "preview_path": "https://arvsupply.vercel.app/google-translate-macro-3d-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-12T12:54:17.515007+00:00"}, {"id": "editorial-zine-lirik", "title": "Editorial Zine Lirik", "price": 8500, "strike_price": 75000, "sold_count": 2, "preview_path": "https://arvsupply.vercel.app/editorial-zine-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-12T06:52:10.786606+00:00"}, {"id": "intro-iklan-produk", "title": "Intro Iklan Produk", "price": 9700, "strike_price": 17900, "sold_count": 1, "preview_path": "/intro-iklan-produk-preview.gif", "stock_limit": 20, "is_paid": true, "category": "iklan-produk", "created_at": "2026-12-11T17:48:35.181364+00:00"}, {"id": "zl5wiic6rlsg", "title": "Keyflow Kinetic Lyrics", "price": 7000, "strike_price": 60000, "sold_count": 5, "preview_path": "https://arvsupply.vercel.app/keyflow-kinetic-lyrics-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-10T13:16:29.855688+00:00"}, {"id": "b3f7dx682jmk", "title": "Meme Coding Emoji", "price": 6500, "strike_price": 55000, "sold_count": 7, "preview_path": "https://arvsupply.vercel.app/meme-coding-emoji-preview.gif", "stock_limit": null, "is_paid": true, "category": "mixed-media", "created_at": "2026-12-09T05:59:49.508348+00:00"}, {"id": "m82x5du3gbp3", "title": "3D Social Lirik", "price": 7000, "strike_price": 60000, "sold_count": 13, "preview_path": "https://arvsupply.vercel.app/3d-social-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-09T05:50:45.982734+00:00"}, {"id": "nwbfd6v4bx22", "title": "Dynamic Island WA Lirik", "price": 8500, "strike_price": 75000, "sold_count": 207, "preview_path": "https://arvsupply.vercel.app/dynamic-island-wa-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-08T07:12:37.865208+00:00"}, {"id": "3wrxv5ah7jvq", "title": "Retro Comic Zine style", "price": 8500, "strike_price": 75000, "sold_count": 99, "preview_path": "https://arvsupply.vercel.app/retro-comic-zine-preview.gif", "stock_limit": null, "is_paid": true, "category": "mixed-media", "created_at": "2026-12-08T07:05:14.568296+00:00"}, {"id": "x4p7xavanvi", "title": "Mixed Kinetik Media", "price": 8500, "strike_price": 75000, "sold_count": 181, "preview_path": "/mixed-kinetik-media-preview.gif", "stock_limit": null, "is_paid": true, "category": "mixed-media", "created_at": "2026-12-07T15:14:23.425854+00:00"}, {"id": "tvundsj6fzaa", "title": "Lirik Coding JJ", "price": null, "strike_price": null, "sold_count": 4926, "preview_path": "/lirik-coding-jj-preview.gif", "stock_limit": null, "is_paid": false, "category": "video-lirik", "created_at": "2026-12-07T06:55:56.584483+00:00"}, {"id": "t4trdawua38r", "title": "Dreamcore Poster Lirik", "price": 3000, "strike_price": 20000, "sold_count": 3395, "preview_path": "/dreamcore-poster-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-07T04:46:47.311161+00:00"}, {"id": "ui-lirik-skill", "title": "UI Lirik", "price": 7000, "strike_price": 60000, "sold_count": 188, "preview_path": "https://arvsupply.vercel.app/ui-lirik-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-06T22:59:02.746814+00:00"}, {"id": "lirik-coding-skill", "title": "Lirik Coding", "price": 3000, "strike_price": 20000, "sold_count": 3585, "preview_path": "https://arvsupply.vercel.app/lirik-coding-preview.gif", "stock_limit": null, "is_paid": true, "category": "video-lirik", "created_at": "2026-12-06T22:58:57.116036+00:00"}];
+var ORDER=["video-lirik","mixed-media","starter-kreator","iklan-produk"];
+var LABELS={"video-lirik":"Video <em>Lirik</em>","mixed-media":"Mixed <em>Media</em>","starter-kreator":"Starter <em>Kreator</em>","iklan-produk":"Iklan <em>Produk</em>","gratis":"<em>Gratis</em>"};
+function rp(n){return "Rp"+Number(n||0).toLocaleString("id-ID");}
+function poster(row){
+ var p=String(row.preview_path||"").replace(/^https?:\/\/(arvsupply\.vercel\.app|arv\.web\.id|arv-supply\.pages\.dev)(?=\/|$)/i,"");
+ if(/\.gif(?=[?#]|$)/i.test(p))p=p.replace(/\.gif(?=[?#]|$)/i,"-poster.jpg");
+ if(/-poster\.jpg\?/.test(p))p=p.split("?")[0];
+ if(p.charAt(0)==="/")p=BASE+p;
+ return p;
+}
+function videoSrc(row){
+ var p=String(row.preview_path||"").replace(/^https?:\/\/(arvsupply\.vercel\.app|arv\.web\.id|arv-supply\.pages\.dev)(?=\/|$)/i,"");
+ if(!/\.gif(?=[?#]|$)/i.test(p))return null;
+ var stem=p.replace(/\.gif(?=[?#]|$).*$/i,"");
+ if(stem.charAt(0)==="/")stem=BASE+stem;
+ return {ringan:stem+"-ringan.mp4",penuh:stem+".mp4"};
+}
+function item(row,chip){
+ var gratis=!row.is_paid;
+ return {id:row.id,name:row.title||row.id,poster:poster(row),video:videoSrc(row),chip:chip||"",
+  price:gratis?"GRATIS":rp(row.price),
+  strike:(!gratis&&row.strike_price)?rp(row.strike_price):"",
+  beli:gratis?"Ambil Gratis":"Beli — "+rp(row.price),free:gratis,sold:(row.sold_count==null?null:Number(row.sold_count))};
+}
+/* Slider generik: pola kode hero-slider.js live persis
+   (posClass is-active/pos-l1/pos-r1/pos-l2/pos-r2, dots, panah, geser sentuh) */
+function slider(wadah,items,opts){
+ opts=opts||{};
+ wadah.innerHTML=
+  '<div class="stage"><div class="track"></div></div>'+
+  '<div class="info"><div class="nama"></div><div class="terjual"></div><div class="flashline" hidden></div>'+
+  '<div class="priceline"><span class="strike"></span><span class="harga"></span>'+
+  '<a class="btn btn-detail">Lihat detail</a><a class="btn btn-beli"></a></div></div>'+
+  '<div class="controls"><button class="arrow prev" aria-label="Sebelumnya">‹</button>'+
+  '<div class="dots"></div><button class="arrow next" aria-label="Berikutnya">›</button></div>';
+ var track=wadah.querySelector(".track"),dotsWrap=wadah.querySelector(".dots");
+ var cards=items.map(function(d){
+  var el=document.createElement("article");el.className="card";el.tabIndex=0;
+  el.setAttribute("aria-label",d.name);
+  if(d.chip){var c=document.createElement("span");c.className="chip"+(d.flash?" flash":d.free?" gratis":"");c.textContent=d.chip;el.appendChild(c);}
+  if(d.collage){var cg=document.createElement("div");cg.className="collage";
+   d.collage.forEach(function(src){var im=document.createElement("img");im.src=BASE+src;im.alt="";im.loading="lazy";cg.appendChild(im);});
+   el.appendChild(cg);}
+  else if(d.video){var v=document.createElement("video");v.className="poster";v.src=d.video.ringan;
+   v.poster=d.poster;v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";
+   v.setAttribute("aria-label",d.name);el.appendChild(v);
+   var pb=document.createElement("button");pb.type="button";pb.className="play-btn";
+   pb.setAttribute("aria-label","Putar preview "+d.name);pb.setAttribute("aria-pressed","false");
+   pb.innerHTML='<span class="ikon" aria-hidden="true"></span>';el.appendChild(pb);
+   (function(vid,btn){
+    var cobaPenuh=false;
+    vid.addEventListener("error",function(){
+     if(!cobaPenuh){cobaPenuh=true;vid.src=d.video.penuh;vid.load();
+      if(vid.dataset.niat==="1")vid.play().catch(function(){});}
+     else{btn.remove();}
+    },true);
+    vid.addEventListener("play",function(){btn.classList.add("berputar");btn.setAttribute("aria-pressed","true");});
+    vid.addEventListener("pause",function(){btn.classList.remove("berputar");btn.setAttribute("aria-pressed","false");});
+    btn.addEventListener("click",function(e){
+     e.stopPropagation();
+     if(vid.paused){document.querySelectorAll(".card video").forEach(function(o){
+       if(o!==vid){o.dataset.niat="0";o.pause();}});
+      vid.dataset.niat="1";vid.play().catch(function(){});}
+     else{vid.dataset.niat="0";vid.pause();}
+    });
+   })(v,pb);}
+  else if(d.poster){var img=document.createElement("img");img.className="poster";img.src=d.poster;img.alt=d.name;img.loading="lazy";el.appendChild(img);}
+  var nm=document.createElement("div");nm.className="cardname";nm.textContent=d.name;el.appendChild(nm);
+  track.appendChild(el);return el;
+ });
+ var cur=opts.mulai||0,timer=null,pauseUntil=0;
+ function posClass(i){
+  var d=(i-cur+cards.length)%cards.length;
+  if(d===0)return"is-active";if(d===1)return"pos-r1";if(d===2)return"pos-r2";
+  if(d===cards.length-1)return"pos-l1";if(d===cards.length-2)return"pos-l2";return"pos-far";
+ }
+ var infoTimer=null;
+ function render(awal){
+  cards.forEach(function(c,i){c.className="card "+posClass(i);});
+  wadah.dataset.cur=cur;renderDots();
+  var d=items[cur];if(!d)return;
+  var info=wadah.querySelector(".info");
+  if(!awal){clearTimeout(infoTimer);
+   info.style.transition="none";info.style.opacity="0";info.style.visibility="hidden";
+   var tampil=function(){clearTimeout(infoTimer);isiInfo(d);
+    info.style.visibility="visible";info.style.transition="opacity .25s ease";
+    requestAnimationFrame(function(){info.style.opacity="1";});};
+   cards[cur].addEventListener("transitionend",function h(e){
+    if(e.propertyName!=="transform")return;
+    cards[cur].removeEventListener("transitionend",h);tampil();});
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)tampil();
+   return;}
+  isiInfo(d);
+ }
+ 
+var ratingMap={};
+function teksTerjual(d){
+ if(d.sold==null||isNaN(d.sold))return "";
+ var t=d.sold.toLocaleString("id-ID")+" terjual";
+ var r=ratingMap[d.name];
+ return r?("<b>★</b> "+r.toFixed(1).replace(".",",")+" · "+t):t;
+}
+function isiInfo(d){
+  wadah.querySelector(".nama").textContent=d.name;
+  var tj=wadah.querySelector(".terjual");tj.innerHTML=teksTerjual(d);tj.style.display=d.sold==null?"none":"";
+  wadah.querySelector(".info").dataset.nama=d.name;wadah.querySelector(".info").dataset.sold=(d.sold==null?"":d.sold);
+  var fl=wadah.querySelector(".flashline");
+  fl.hidden=!d.flash;if(d.flash)fl.textContent=d.flashline||"";
+  var st=wadah.querySelector(".strike");st.textContent=d.strike||"";st.style.display=d.strike?"":"none";
+  wadah.querySelector(".harga").textContent=d.price;
+  var det=wadah.querySelector(".btn-detail"),beli=wadah.querySelector(".btn-beli");
+  det.href=BASE+"/katalog/"+d.id;beli.href=BASE+"/katalog/"+d.id;beli.textContent=d.beli;
+ }
+ function renderDots(){[].slice.call(dotsWrap.children).forEach(function(dot,i){dot.classList.toggle("is-on",i===cur);});}
+ function go(i){cur=(i+cards.length)%cards.length;
+  track.querySelectorAll("video").forEach(function(v){v.dataset.niat="0";v.pause();});render();}
+ function poke(ms){pauseUntil=Date.now()+ms;}
+ cards.forEach(function(c,i){
+  c.addEventListener("click",function(){if(i===cur){location.href=BASE+"/katalog/"+items[i].id;}else{go(i);poke(9000);}});
+ });
+ items.forEach(function(_,i){
+  var b=document.createElement("button");b.className="dot";b.type="button";b.setAttribute("aria-label","Produk "+(i+1));
+  b.addEventListener("click",function(){go(i);poke(9000);});dotsWrap.appendChild(b);
+ });
+ wadah.querySelector(".next").addEventListener("click",function(){go(cur+1);poke(9000);});
+ wadah.querySelector(".prev").addEventListener("click",function(){go(cur-1);poke(9000);});
+ var stage=wadah.querySelector(".stage"),sx=null;
+ stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;poke(9000);},{passive:true});
+ stage.addEventListener("touchend",function(e){
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>36)go(cur+(dx<0?1:-1));sx=null;
+ },{passive:true});
+ if(opts.auto&&cards.length>1){
+  window.addEventListener("scroll",function(){poke(5000);},{passive:true});
+  timer=setInterval(function(){if(Date.now()>=pauseUntil)go(cur+1);},4000);
+ }
+ render(true);
+ return {go:go,cur:function(){return cur;}};
+}
+function bangun(rows){document.getElementById("jumlah").textContent=rows.length?rows.length+" SKILL DI KATALOG":"";
+ /* hero otomatis: aturan sama hero-slider.js live */
+ var byNew=rows.slice();
+ var bySold=rows.slice().sort(function(a,b){return (b.sold_count||0)-(a.sold_count||0);});
+ var picks=[],seen={};
+ function ambil(row,chip){if(!row||seen[row.id]||picks.length>=4)return;seen[row.id]=1;picks.push(item(row,chip));}
+ ambil(byNew[0],"TERBARU");
+ ambil(bySold.filter(function(r){return r.is_paid;})[0],"TERLARIS");
+ ambil(bySold.filter(function(r){return !r.is_paid;})[0],"GRATIS");
+ byNew.forEach(function(r){ambil(r,Number(r.stock_limit)>0?"LIMITED":"TERBARU");});
+ var heroItems=[{id:"spesial-minggu",name:"Bundle Flash Sale",price:"Rp9.800",strike:"Rp22.500",
+   beli:"Beli — Rp9.800",chip:"FLASH SALE",flash:true,flashline:"Bundle malam · 18.00–22.00 WIB",
+   collage:["/lirik-coding-preview-poster.jpg","/dynamic-island-wa-lirik-preview-poster.jpg","/3d-social-lirik-preview-poster.jpg?v=2"]}].concat(picks);
+ var q=new URLSearchParams(location.search);
+ slider(document.getElementById("hero-slider"),heroItems,{mulai:q.has("hero")?Number(q.get("hero")):1,auto:!q.has("noauto")});
+ /* panel slider per kategori */
+ var panels=document.getElementById("panels");panels.innerHTML="";
+ var cats=ORDER.concat(["gratis"]);
+ cats.forEach(function(cat,idx){
+  var isi=rows.filter(function(r){return cat==="gratis"?!r.is_paid:r.category===cat;});
+  if(!isi.length)return;
+  var sec=document.createElement("section");sec.className="panel reveal";sec.dataset.cat=cat;
+  sec.innerHTML='<div class="panel-head"><span class="num">'+String(idx+1).padStart(2,"0")+'</span>'+
+   '<h2>'+(LABELS[cat]||cat)+'</h2><span class="count">'+isi.length+' skill</span></div><div class="wadah"></div>';
+  panels.appendChild(sec);
+  slider(sec.querySelector(".wadah"),isi.map(function(r){
+   return item(r,!r.is_paid?"GRATIS":(Number(r.stock_limit)>0?"LIMITED":""));
+  }),{mulai:0});
+ });
+ amati();barSpy();
+}
+function amati(){
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("tampil");io.unobserve(e.target);}});
+ },{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+ setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){
+  var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.15)el.classList.add("tampil");});},700);
+}
+
+/* bar bawah: lompat ke panel + indikator aktif mengikuti scroll */
+var barBtns=[].slice.call(document.querySelectorAll(".bar-bawah button"));
+function barAktif(cat){barBtns.forEach(function(b){b.classList.toggle("aktif",b.dataset.bar===cat);});}
+barBtns.forEach(function(b){b.addEventListener("click",function(){
+ var cat=b.dataset.bar;barAktif(cat);
+ if(cat==="semua"){window.scrollTo({top:0,behavior:"smooth"});return;}
+ var sec=document.querySelector('.panel[data-cat="'+cat+'"]');
+ if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+});});
+var barIO=null;
+function barSpy(){
+ if(barIO)barIO.disconnect();
+ barIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)barAktif(e.target.dataset.cat);});
+ },{rootMargin:"-30% 0px -55% 0px"});
+ document.querySelectorAll(".panel").forEach(function(sec){barIO.observe(sec);});
+}
+window.addEventListener("scroll",function(){if(window.scrollY<240)barAktif("semua");},{passive:true});
+/* strip keunggulan */
+var kata="<span><b>SEMUA SKILL JALAN DI HP</b></span><span>GEMINI/CLAUDE GRATIS CUKUP</span><span>TANPA LAPTOP</span><span>TANPA LANGGANAN</span><span>BAYAR QRIS</span><span>LANGSUNG UNDUH</span>";
+document.getElementById("strip").innerHTML=kata+kata;
+/* status flash sale menurut jam WIB */
+function statusFlash(){
+ var wib=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+ var jam=wib.getHours()+wib.getMinutes()/60;
+ function teks(mulai,selesai,label){
+  if(jam>=mulai&&jam<selesai)return "Sedang dibuka · sampai "+label;
+  return "Setiap hari "+label+" WIB";
+ }
+ document.querySelector('[data-flash="pagi"]').textContent=teks(7,10,"07.00–10.00");
+ document.querySelector('[data-flash="malam"]').textContent=teks(18,22,"18.00–22.00");
+}
+statusFlash();setInterval(statusFlash,60000);
+/* pencarian: saring panel + kartu */
+var semuaRows=FALLBACK;
+document.getElementById("cari").addEventListener("input",function(e){
+ var q=e.target.value.trim().toLowerCase();
+ if(!q){bangun(semuaRows);document.getElementById("kosong").style.display="none";return;}
+ var hasil=semuaRows.filter(function(r){return (r.title||"").toLowerCase().indexOf(q)>-1;});
+ bangun(hasil.length?hasil:[]);
+ document.getElementById("kosong").style.display=hasil.length?"none":"block";
+});
+bangun(FALLBACK);
+/* segarkan dari katalog nyata */
+fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/shared_files?select=id,title,price,strike_price,created_at,sold_count,preview_path,stock_limit,is_paid,category&visible=eq.true&order=created_at.desc",
+ {headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE",Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE"}})
+.then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+.then(function(rows){if(rows&&rows.length){semuaRows=rows;if(!document.getElementById("cari").value)bangun(rows);}})
+.catch(function(){});
+
+/* rating nyata per skill dari ulasan pembeli (get_testimonials, sama dengan live) */
+fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
+ {method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE",Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE","Content-Type":"application/json"},body:"{}"})
+.then(function(r){return r.json();})
+.then(function(rows){if(!Array.isArray(rows))return;var agg={};
+ rows.forEach(function(r){if(!r.skill_title||!r.rating)return;
+  agg[r.skill_title]=agg[r.skill_title]||{s:0,n:0};agg[r.skill_title].s+=r.rating;agg[r.skill_title].n++;});
+ Object.keys(agg).forEach(function(k){ratingMap[k]=agg[k].s/agg[k].n;});
+ document.querySelectorAll(".info").forEach(function(info){
+  if(info.dataset.sold==="")return;
+  info.querySelector(".terjual").innerHTML=teksTerjual({name:info.dataset.nama,sold:Number(info.dataset.sold)});});
+}).catch(function(){});
+})();
+</script>
+<script src="/arv-preview/tema-bersih.js?v=tb1" defer></script>
+<script>
+/* status flash sale flat: nyala = teal + countdown + stok + CTA; mati = jadwal */
+(function(){
+ var q=new URLSearchParams(location.search);
+ function jamWIB(){
+  if(q.has('jam'))return parseFloat(q.get('jam')); /* hook bukti visual */
+  var w=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+  return w.getHours()+w.getMinutes()/60+w.getSeconds()/3600;
+ }
+ var stok={pagi:'Sisa 8/10',malam:'Sisa 17/20'};
+ function pad(n){return String(n).padStart(2,'0');}
+ function render(){
+  var jam=jamWIB();
+  [['pagi',7,10,'07.00–10.00'],['malam',18,22,'18.00–22.00']].forEach(function(c){
+   var key=c[0],mulai=c[1],selesai=c[2],label=c[3];
+   var kartu=document.querySelector('[data-flash="'+key+'"]').closest('.flash');
+   var status=kartu.querySelector('.status'),hitung=kartu.querySelector('.hitung'),st=kartu.querySelector('.stok');
+   var nyala=jam>=mulai&&jam<selesai;
+   kartu.classList.toggle('is-on',nyala);kartu.classList.toggle('is-off',!nyala);
+   if(nyala){
+    var sisa=Math.max(0,(selesai-jam)*3600);
+    hitung.textContent=pad(Math.floor(sisa/3600))+':'+pad(Math.floor(sisa%3600/60))+':'+pad(Math.floor(sisa%60));
+    status.textContent='Ditutup pukul '+pad(selesai)+'.00 WIB';
+    st.textContent=stok[key];
+   }else{
+    status.textContent='Setiap hari '+label+' WIB';
+   }
+  });
+ }
+ render();setInterval(render,1000);
+ /* stok nyata dari endpoint live yang sama */
+ var KEY=document.documentElement.innerHTML.match(/apikey:"([^"]+)"/);
+ if(KEY){
+  [['pagi','?product=spesial-pagi',10],['malam','',20]].forEach(function(c){
+   fetch('https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1/bundle-stock'+c[1],{headers:{apikey:KEY[1]}})
+    .then(function(r){return r.json();}).then(function(d){
+     if(typeof d.remaining==='number'){stok[c[0]]='Sisa '+d.remaining+'/'+c[2];render();}
+    }).catch(function(){});
+  });
+ }
+})();
+</script>
+<script>document.title='Flat A — Dongker Krem Bata';</script></body>
+</html>
