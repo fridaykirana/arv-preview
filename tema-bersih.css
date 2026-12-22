@@ -884,3 +884,5 @@ body.tb-tema .detail-points li{background:rgba(34,51,92,.80)!important;
 .tb-parallax .kota svg{height:80lvh}
 .tb-parallax .bukit-jauh svg{height:70lvh}
 @media (prefers-reduced-motion:reduce){.bar-bawah button,#tb-bar a,#tb-bar button{transition:none!important}}
+body.tb-tema #download-view{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body.tb-tema #dl-points li,body.tb-tema .skill-faq-item,body.tb-tema .egg-spoiler-detail,body.tb-tema .bundle-detail-extra,body.tb-tema .limited-detail-extra,body.tb-tema .bundle-install-guide,body.tb-tema .pay-summary,body.tb-tema .upload-form,body.tb-tema #download-view .btn-tutor,body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{background:rgba(34,51,92,.72)!important;backdrop-filter:blur(8px)}
