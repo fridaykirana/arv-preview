@@ -412,17 +412,17 @@ main{display:flex;flex-direction:column}
 .tb-chiprow button:active{transform:scale(.94)}
 .tb-chiprow button.aktif{background:#af1b32;border-color:#af1b32;color:#fff}
 .stage{height:288px!important}
-.card{width:196px!important;margin-left:-98px!important;border-radius:24px!important}
-.card img.poster,.card video.poster,.card .collage{height:224px!important;border-radius:24px!important}
+.card{width:220px!important;margin-left:-110px!important;border-radius:24px!important}
+.card img.poster,.card video.poster,.card .collage{height:252px!important;border-radius:24px!important}
 .card .cardname{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(22,36,66,.94)!important;
  color:#f5f5f6!important;padding:11px 14px!important;font-size:14.5px!important;border-radius:0 0 24px 24px}
-.card.pos-l1{transform:translateX(-166px) rotateY(34deg) scale(.72)!important}
-.card.pos-r1{transform:translateX(166px) rotateY(-34deg) scale(.72)!important}
+.card.pos-l1{transform:translateX(-184px) rotateY(34deg) scale(.72)!important}
+.card.pos-r1{transform:translateX(184px) rotateY(-34deg) scale(.72)!important}
 .card.pos-l2{transform:translateX(-238px) rotateY(40deg) scale(.56)!important}
 .card.pos-r2{transform:translateX(238px) rotateY(-40deg) scale(.56)!important}
 .panel .stage{height:292px!important}
-.panel .card{width:192px!important;margin-left:-96px!important}
-.panel .card img.poster,.panel .card video.poster{height:224px!important}
+.panel .card{width:216px!important;margin-left:-108px!important}
+.panel .card img.poster,.panel .card video.poster{height:252px!important}
 .play-btn{bottom:56px!important}
 .priceline{max-width:350px;margin-left:auto;margin-right:auto}
 .priceline .btn{border-radius:99px!important}
@@ -437,22 +437,23 @@ main{display:flex;flex-direction:column}
 .hero .cari{padding:0!important;margin-top:16px!important;max-width:none}
 .hero .jumlah{text-align:left}
 
-/* Overlay info di dasar poster (bos 13:22): nama, rating, terjual, harga,
-   Beli pill — lapisan gelap tipis supaya terbaca. Hero + panel kategori. */
+/* Overlay info di dasar poster (bos 13:22, koreksi 13:24): nama, rating,
+   terjual, harga, Beli pill — transparan total, bayangan teks halus saja,
+   tanpa panel navy/gradasi, video preview tidak terganggu. */
 .hero{box-sizing:border-box;width:100%}
 .tb-seksi-beranda{order:7}
 div:has(>.stage){position:relative}
-.stage{height:246px!important}
-.panel .stage{height:246px!important}
+.stage{height:274px!important}
+.panel .stage{height:274px!important}
 .card .cardname{display:none!important}
 .info{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;z-index:7;
- width:196px;box-sizing:border-box;min-height:0!important;text-align:left!important;
- background:rgba(22,36,66,.94);border:1px solid #36497a;border-top:0;
- border-radius:0 0 24px 24px;padding:10px 12px 12px!important}
-.panel .info{width:192px;min-height:0!important}
+ width:220px;box-sizing:border-box;min-height:0!important;text-align:left!important;
+ background:transparent;border:0;border-radius:0;padding:10px 12px 12px!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 7px rgba(0,0,0,.85),0 2px 16px rgba(0,0,0,.7)}
+.panel .info{width:216px;min-height:0!important}
 .info .nama{font-size:16px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .panel .info .nama{font-size:15px!important}
-.info .terjual{font-size:11px!important;margin-top:2px}
+.info .terjual{font-size:11px!important;margin-top:3px;color:#fff!important;font-weight:700}
 .info .flashline{font-size:11px!important}
 .priceline{justify-content:flex-start!important;gap:7px!important;margin-top:7px!important;max-width:none}
 .priceline .harga{font-size:17px!important}
@@ -460,4 +461,15 @@ div:has(>.stage){position:relative}
 .priceline .btn-detail{padding:7px 11px!important;font-size:12px!important}
 .priceline .btn-beli{padding:11px 14px!important;font-size:14px!important}
 .controls{margin-top:8px!important}
-.play-btn{bottom:auto!important;top:92px}
+.play-btn{bottom:auto!important;top:58px}
+
+/* Bos 13:24: tanpa outline kartu, kartu besar bersih tanpa garis tepi. */
+.card{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.card.is-active{border:0!important;box-shadow:none!important}
+.card::after{display:none!important}
+.card img.poster,.card video.poster,.card .collage{border:0!important;outline:0!important}
+.info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline{
+ -webkit-text-stroke:.4px rgba(0,0,0,.45);paint-order:stroke fill}
+.info .nama{padding-left:2px}
+.info .terjual{line-height:1.35}
+.priceline{margin-top:9px!important}
