@@ -329,7 +329,17 @@ function slider(wadah,items,opts){
   cards.forEach(function(c,i){c.className="card "+posClass(i);});
   wadah.dataset.cur=cur;renderDots();
   var d=items[cur];if(!d)return;
-  if(!awal){clearTimeout(infoTimer);infoTimer=setTimeout(function(){isiInfo(d);},460);return;}
+  var info=wadah.querySelector(".info");
+  if(!awal){clearTimeout(infoTimer);
+   info.style.transition="none";info.style.opacity="0";info.style.visibility="hidden";
+   var tampil=function(){clearTimeout(infoTimer);isiInfo(d);
+    info.style.visibility="visible";info.style.transition="opacity .25s ease";
+    requestAnimationFrame(function(){info.style.opacity="1";});};
+   cards[cur].addEventListener("transitionend",function h(e){
+    if(e.propertyName!=="transform")return;
+    cards[cur].removeEventListener("transitionend",h);tampil();});
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)tampil();
+   return;}
   isiInfo(d);
  }
  function isiInfo(d){
