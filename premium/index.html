@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARV Premium — Skill Video Lirik Coding untuk Gemini</title>
+<meta name="description" content="Ubah lagu favoritmu jadi video lirik coding 9:16 langsung dari HP lewat Gemini. Pasang sekali, kirim lagu, draft dulu sebelum final, dibantu sampai video pertama jadi.">
+<style>
+:root{--bg:#0a0a0c;--panel:#131317;--line:#232329;--txt:#f2f2f0;--mut:#a7a7ad;--acc:#7ee2a8;--acc2:#0e2418}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}.logo span{color:var(--acc)}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+h1{font-size:34px;line-height:1.18;letter-spacing:-.02em;margin:26px 0 12px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.badges span{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px}
+.hero{margin:22px 0}
+video{width:100%;border-radius:18px;border:1px solid var(--line);display:block;background:#000}
+.cap{color:var(--mut);font-size:13px;margin-top:8px;text-align:center}
+.price-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}
+.price{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:14px;color:var(--mut);font-weight:400}
+.price-card ul{list-style:none;margin:14px 0}
+.price-card li{padding:6px 0 6px 26px;position:relative;color:#d8d8dc}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.cta{display:block;text-align:center;background:var(--acc);color:#06210f;font-weight:700;font-size:17px;border-radius:14px;padding:16px;text-decoration:none}
+.cta-note{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:38px 0 14px}
+.steps{display:grid;gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:block;margin-bottom:4px}
+.step p{color:var(--mut);font-size:15px}
+.prompt{background:#0d1512;border:1px solid #1d3a2a;border-radius:16px;padding:18px;margin-top:12px}
+.prompt code{display:block;font:14px/1.6 ui-monospace,Menlo,monospace;color:#c9f2da;white-space:pre-wrap;word-break:break-word}
+.copy{margin-top:14px;width:100%;background:var(--acc);color:#06210f;border:0;font-weight:700;font-size:15px;border-radius:12px;padding:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.card h3{font-size:16px;margin:6px 0 4px;line-height:1.35}
+.card p{color:var(--mut);font-size:13px}
+.card .p{font-weight:700;margin-top:10px}
+.card.hide{display:none}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--mut);margin-top:8px;font-size:15px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:34px 0 10px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,12,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:50}
+.bottombar nav{max-width:680px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.bottombar nav::-webkit-scrollbar{display:none}
+.bottombar button{flex:1 0 auto;background:none;border:0;color:var(--mut);font:600 13px/1.2 inherit;padding:12px 14px 10px;cursor:pointer;border-top:2px solid transparent}
+.bottombar button.on{color:var(--acc);border-top-color:var(--acc)}
+.bottombar button small{display:block;font-size:16px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">ARV <span>PREMIUM</span></div><div class="tag">Lini Premium</div></header>
+
+<h1>Video lirik coding dari lagu favoritmu, <em>langsung dari HP.</em></h1>
+<p class="lead">Pasang skill-nya sekali di Gemini, kirim lagumu, dan biarkan AI merender video lirik 9:16 bergaya editor kode. Tanpa laptop, tanpa aplikasi editing.</p>
+<div class="badges"><span>Jalan di Gemini HP</span><span>Mode Tugas</span><span>Draft dulu, baru final</span><span>Dibantu sampai video pertama jadi</span></div>
+
+<div class="hero">
+<video src="assets/contoh-utama.mp4" poster="assets/poster-utama.jpg" controls playsinline preload="none"></video>
+<p class="cap">Hasil nyata dari skill ini — lagu Teh Hijau, dirender Gemini dari HP.</p>
+</div>
+
+<div class="price-card">
+<div class="price">Rp39.000 <small>sekali bayar, pakai tanpa batas</small></div>
+<ul>
+<li>Skill video lirik coding siap pasang di Gemini</li>
+<li>Panduan pasang bergambar, langkah demi langkah</li>
+<li>Prompt siap salin — tinggal tempel dan kirim lagu</li>
+<li>Draft storyboard dulu sebelum render final, jadi tidak menunggu lama untuk hasil yang salah arah</li>
+<li>Dibantu sampai video pertamamu jadi</li>
+</ul>
+<a class="cta" href="#katalog">Ambil Skill Premium</a>
+<p class="cta-note">Bayar QRIS. File dan panduan langsung bisa diunduh sesudah pembayaran terverifikasi.</p>
+</div>
+
+<h2>Cara kerjanya</h2>
+<div class="steps">
+<div class="step"><b>Pasang sekali di awal</b><p>Buka Gemini, masuk Customize, lalu Skills, Create, Upload. Unggah file ZIP-nya langsung, jangan diekstrak. Panduan bergambarnya kami sertakan.</p></div>
+<div class="step"><b>Kirim lagu dan prompt ini</b><p>Di mode Tugas, lampirkan lagu penuhmu dan tempel prompt di bawah. Gemini memotong bagian yang kamu minta dan menyusun draft-nya dulu untuk kamu setujui.</p></div>
+<div class="step"><b>Video jadi, siap upload</b><p>Render final 1080×1920 sekitar belasan menit. Hasilnya berkas MP4 yang tinggal kamu unduh dan upload ke TikTok, Reels, atau Shorts.</p></div>
+</div>
+<div class="prompt">
+<code id="prompt-text">Pakai skill @vscode-lyric-studio. Buatkan video lirik 9:16 dari lagu terlampir, ambil bagian reff pertama sampai 25 detik, potong sendiri bagian itu dari lagu penuhnya. Tampilkan draft storyboard dulu untuk kusetujui sebelum render final. Hasil akhir: berkas video MP4 yang bisa kuunduh.</code>
+<button class="copy" id="copy-btn" type="button">Salin Prompt</button>
+</div>
+
+<div class="hero">
+<video src="assets/contoh-reff.mp4" poster="assets/poster-reff.jpg" controls playsinline preload="none"></video>
+<p class="cap">Contoh lain: Gemini memotong sendiri reff pertama 25 detik dari lagu penuh.</p>
+</div>
+
+<h2 id="katalog">Katalog Premium</h2>
+<div class="grid" id="grid">
+<article class="card" data-cat="lirik"><div class="cat">Lirik Coding</div><h3>VS Code Lyric Studio</h3><p>Video lirik coding 3D dari lagu apa pun, langsung di Gemini HP.</p><div class="p">Rp39.000</div></article>
+<article class="card" data-cat="lirik"><div class="cat">Lirik Coding</div><h3>Lirik Coding</h3><p>Ketik per huruf sinkron vokal, gaya editor kode.</p><div class="p">Rp3.000</div></article>
+<article class="card" data-cat="story"><div class="cat">Story</div><h3>Stickman 2,5D Story V2</h3><p>Cerita stickman 2,5D sinematik dari prompt sederhana.</p><div class="p">Rp14.600</div></article>
+<article class="card" data-cat="story"><div class="cat">Story</div><h3>3D Blocky Story</h3><p>Video cerita blok 3D untuk TikTok dan Shorts.</p><div class="p">Rp14.600</div></article>
+<article class="card" data-cat="explainer"><div class="cat">Explainer</div><h3>UI Lirik</h3><p>Kinetic typography antarmuka aplikasi, gerak kamera 3D.</p><div class="p">Rp7.000</div></article>
+<article class="card" data-cat="explainer"><div class="cat">Explainer</div><h3>Dynamic Island WA Lirik</h3><p>Lirik tampil di Dynamic Island dan notifikasi WhatsApp.</p><div class="p">Rp8.500</div></article>
+<article class="card" data-cat="gratis"><div class="cat">Gratis</div><h3>Lirik Coding JJ</h3><p>Versi gratis untuk mencoba alurnya dulu.</p><div class="p">GRATIS</div></article>
+<article class="card" data-cat="gratis"><div class="cat">Gratis</div><h3>Year-End Credits Recap</h3><p>Rekap akhir tahun gaya credit film dari foto dan videomu.</p><div class="p">GRATIS</div></article>
+</div>
+
+<h2>Yang sering ditanya</h2>
+<div class="faq">
+<details><summary>Harus punya laptop?</summary><p>Tidak. Skill ini jalan di Gemini dari HP, mode Tugas. Laptop boleh, tapi tidak wajib.</p></details>
+<details><summary>Harus bisa coding?</summary><p>Tidak. Kamu cukup pasang skill sekali, kirim lagu, dan tempel prompt yang sudah kami siapkan. Bagian teknis dikerjakan Gemini.</p></details>
+<details><summary>Berapa lama videonya jadi?</summary><p>Draft storyboard tampil lebih dulu untuk kamu setujui. Render final sekitar belasan menit, tergantung panjang potongan lagu.</p></details>
+<details><summary>Kalau skill-nya tidak terpakai otomatis?</summary><p>Prompt bawaan kami memanggil skill-nya secara eksplisit, dan panduan menunjukkan cara memeriksa baris "Using skill" di rincian proses. Kalau masih mentok, kami bantu sampai video pertamamu jadi.</p></details>
+<details><summary>Hasilnya boleh untuk konten monetisasi?</summary><p>Boleh. Video hasil render sepenuhnya milikmu untuk konten pribadi, TikTok, Reels, Shorts, maupun proyek klien. Lagu yang kamu pakai tetap tanggung jawab hak ciptamu.</p></details>
+</div>
+
+<footer>ARV Supply — lini premium. Toko utama tetap di arv.web.id.</footer>
+</div>
+
+<div class="bottombar"><nav id="catbar" aria-label="Kategori produk">
+<button type="button" data-cat="semua" class="on"><small>▦</small>Semua</button>
+<button type="button" data-cat="lirik"><small>⌨</small>Lirik Coding</button>
+<button type="button" data-cat="story"><small>▶</small>Story</button>
+<button type="button" data-cat="explainer"><small>◐</small>Explainer</button>
+<button type="button" data-cat="gratis"><small>✦</small>Gratis</button>
+</nav></div>
+
+<script>
+document.getElementById('copy-btn').addEventListener('click',function(){
+  var t=document.getElementById('prompt-text').textContent,b=this;
+  function done(){b.textContent='Prompt Tersalin';setTimeout(function(){b.textContent='Salin Prompt'},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+});
+var bar=document.getElementById('catbar'),cards=document.querySelectorAll('#grid .card');
+bar.addEventListener('click',function(e){
+  var btn=e.target.closest('button');if(!btn)return;
+  bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn)});
+  var cat=btn.dataset.cat;
+  cards.forEach(function(c){c.classList.toggle('hide',cat!=='semua'&&c.dataset.cat!==cat)});
+  document.getElementById('katalog').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
