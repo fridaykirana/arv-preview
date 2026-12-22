@@ -141,14 +141,17 @@ header{backdrop-filter:none!important}
 .chip.gratis{background:#c9d2e4!important;color:#1a2a4f!important}
 .flash{background:#22335c!important;border:1px solid #36497a}
 .flash .tag{color:#fff;background:#af1b32;display:inline-block;align-self:center;padding:4px 10px;border-radius:999px;font-size:11px;letter-spacing:.14em;font-weight:800}
-.flash.is-on{border:2px solid #af1b32;background:#22335c}
+/* Flash sale kebuka: aksen kedip + outline hijau, hanya status ini (bos 22 Des 18:19) */
+.flash.is-on{border:2px solid #2ecc71;background:#22335c;box-shadow:0 0 0 2px rgba(46,204,113,.35),0 0 18px rgba(46,204,113,.45);animation:flashHijau 1.6s ease-in-out infinite}
+@keyframes flashHijau{0%,100%{box-shadow:0 0 0 2px rgba(46,204,113,.25),0 0 10px rgba(46,204,113,.3)}50%{box-shadow:0 0 0 3px rgba(46,204,113,.55),0 0 22px rgba(46,204,113,.6)}}
 .flash.is-on .tag{color:#fff}
 .flash.is-off{opacity:.78}
 .flash .tb-count{display:block;font-family:"Roboto Mono",monospace;font-size:14px;font-weight:700;color:#f5f5f6;margin-top:5px}
 .flash .tb-stok{display:block;color:#a7b0c4;font-size:11px;margin-top:2px}
 .flash .nyala{display:none;align-items:center;gap:6px;justify-content:center;font-family:"Roboto Mono",monospace;
  font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;margin-top:6px}
-.flash .nyala i{width:8px;height:8px;border-radius:50%;background:#af1b32;animation:denyut 1.2s infinite}
+.flash.is-on .nyala{color:#4ade80}
+.flash .nyala i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.9);animation:denyut 1.2s infinite}
 @keyframes denyut{0%,100%{opacity:1}50%{opacity:.25}}
 .flash.is-on .nyala{display:flex}
 .flash .cta{display:none;margin-top:9px;background:#af1b32;color:#fff;font-weight:800;font-size:13px;
@@ -167,7 +170,7 @@ header{backdrop-filter:none!important}
 .btn-beli::after{display:none!important}
 .dot.is-on{background:#af1b32!important}
 .info .flashline{color:#f5f5f6}
-@media (prefers-reduced-motion:reduce){.flash .nyala i{animation:none}}
+@media (prefers-reduced-motion:reduce){.flash .nyala i,.flash.is-on{animation:none}}
 
 /* Perbaikan 12:24: dua bar bertumpuk rapi, latar pekat */
 #tb-fabs{bottom:calc(90px + env(safe-area-inset-bottom))}
@@ -362,7 +365,9 @@ body.tb-tema .panel:active,body.tb-tema .skill-card:active{transform:scale(.985)
 }
 
 /* Rasa aplikasi HP (bos 22 Des 13:20): layar aplikasi, bukan halaman web kaku. */
-html{overflow-x:clip;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+/* pull-to-refresh bos 22 Des 18:22: overscroll y harus auto, contain mematikan tarik-refresh Chrome/PWA */
+html{overflow-x:clip;overscroll-behavior-y:auto;-webkit-tap-highlight-color:transparent}
+.tb-sheet{overscroll-behavior:contain}
 body{overflow-x:clip;touch-action:manipulation}
 button,a,.card,.panel,.skill-card{-webkit-tap-highlight-color:transparent}
 .bar-bawah,#tb-bar,#tb-fabs,#tb-expand,header,nav,.controls,.dots{
