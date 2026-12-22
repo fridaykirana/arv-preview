@@ -821,3 +821,34 @@ body.tb-tema #download-view button,body.tb-tema #download-view .btn{
  font-family:Archivo,system-ui,sans-serif!important}
 body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{
  color:#f5f5f6!important;background:#22335c!important;border:1px solid #36497a!important}
+/* Garis putih menyapu detail (bos 22 Des 16:42): lapisan salju header lama
+   (.site-header::after) jangkarnya lepas karena header tema tidak positioned,
+   jadi melayang menyapu isi halaman. Hilangkan total semua dekorasi salju
+   pseudo-element lama di tema Navy Crimson. */
+body.tb-tema .site-header::after,body.tb-tema .product-image-wrap::after,
+body.tb-tema .featured-grid .skill-card .product-image-wrap::before,
+body.tb-tema .natal-musik-btn::before,body.tb-tema .fb-fab::before,
+body.tb-tema .sd-fab::before,body.tb-tema .fs-home-capsule::before,
+body.tb-tema .fs-capsule::before{display:none!important;content:none!important}
+/* Latar papercut malam DOF parallax (bos 22 Des 16:45-16:47): langit,
+   bulan/bintang, awan berlapis, siluet bukit/kota bertingkat. Lapisan jauh
+   blur lembut, dekat lebih tajam, gerak beda kecepatan, kontras teks aman. */
+html{background:#101a36}
+body.tb-tema{background:transparent!important}
+.tb-parallax{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:linear-gradient(180deg,#101a36 0%,#16244a 46%,#1a2a4f 78%,#141f3d 100%)}
+.tb-parallax .lapis{position:absolute;left:-6%;right:-6%;bottom:-4vh;will-change:transform}
+.tb-parallax .langit{top:0;bottom:auto;height:52vh;filter:blur(1.6px);opacity:.9}
+.tb-parallax .awan-jauh{top:4vh;bottom:auto;filter:blur(7px);opacity:.5}
+.tb-parallax .awan-dekat{top:15vh;bottom:auto;filter:blur(3px);opacity:.42}
+.tb-parallax .bukit-jauh{filter:blur(4px);opacity:.75}
+.tb-parallax .kota{filter:blur(1.8px);opacity:.9}
+.tb-parallax .bukit-dekat{opacity:1}
+.tb-parallax svg{display:block;width:112%;height:auto}
+.tb-parallax .awan-jauh svg{animation:tbAwan 95s linear infinite alternate}
+.tb-parallax .awan-dekat svg{animation:tbAwan 60s linear infinite alternate-reverse}
+@keyframes tbAwan{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+@media (prefers-reduced-motion:reduce){
+ .tb-parallax .lapis{transform:none!important}
+ .tb-parallax .awan-jauh svg,.tb-parallax .awan-dekat svg{animation:none}
+}
