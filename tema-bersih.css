@@ -1,11 +1,12 @@
+/* Tema Navy Crimson ARV — sumber resmi di Astro (DESIGN.md). Dipindah dari lapisan tambal preview tb15, 22 Des 2026. */
 /* Tema bersih ARV — lapisan bersama semua halaman preview */
-@font-face{font-family:Archivo;src:url(premium/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(premium/assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
-@font-face{font-family:"Roboto Mono";src:url(premium/assets/fonts/roboto-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(/assets/fonts/roboto-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--tb-bg:#1a2a4f;--tb-panel:#22335c;--tb-line:#36497a;--tb-teks:#f5f5f6;--tb-redup:#a7b0c4;--tb-emas:#f5f5f6;--tb-hijau:#c9d2e4;--tb-merah:#af1b32}
 /* loading premium: sembunyikan kucing/Natal lama */
 .arv-loading,.arv-loading-cat,.natal-loading{display:none!important}
-#tb-loading{position:fixed;inset:0;z-index:999;background:radial-gradient(420px 300px at 85% -60px,transparent,transparent 70%),radial-gradient(380px 280px at -80px 320px,transparent,transparent 70%),var(--tb-bg);
+#tb-loading{position:fixed;inset:0;z-index:999;background:var(--tb-bg);
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease}
 #tb-loading.tb-pergi{opacity:0;pointer-events:none}
 #tb-loading img{height:42px;width:auto;animation:tb-naik .7s ease both}
@@ -393,7 +394,7 @@ header{padding-top:calc(12px + env(safe-area-inset-top))!important}
 .hero h1{padding:8px 70px 0 0!important;font-size:38px!important}
 .hero p.sub{padding:10px 40px 0 0!important;margin:0!important}
 .hero::after{content:"";position:absolute;top:22px;right:16px;width:56px;height:56px;border-radius:50%;
- background:#22335c url(arv-v1-horizontal.webp) center/78% no-repeat;border:1px solid #36497a}
+ background:#22335c url(/arv-v1-horizontal.webp) center/78% no-repeat;border:1px solid #36497a}
 main{display:flex;flex-direction:column}
 .hero{order:1}.cari{order:2;width:100%}.flash-wrap{order:3;width:100%}
 #panels{order:4}.carabeli{order:5}.info-seksi{order:6}
@@ -687,11 +688,94 @@ body.tb-tema #download-view{margin-bottom:132px!important;overflow:visible}
 body.tb-tema{padding-bottom:118px!important}
 html{scroll-padding-bottom:118px}
 
-/* Bos 15:46: Peti melayang di atas bar bawah kanan, terpisah jelas,
-   posisi sama semua halaman. */
+/* Bos 15:33: bar bawah + Peti rapi sebaris sama tinggi, isi bebas di bawahnya. */
+#tb-fabs{bottom:calc(10px + env(safe-area-inset-bottom))!important;height:70px!important}
+#tb-fabs button{height:70px!important;border-radius:26px!important}
+html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* Bos 15:34 referensi iOS Tab Bars, adaptasi Navy Crimson:
+   bar melayang pill gelap ikon saja, tab aktif pill crimson lebar
+   ikon+label, tab lain ikon muted, Peti pill crimson sendirian kanan
+   sebaris sama tinggi. Gerak pill aktif pegas halus. */
+.bar-bawah,#tb-bar{height:62px!important;min-height:62px!important;border-radius:999px!important;
+ background:#101c38!important;border:1px solid var(--tb-line)!important;padding:6px!important;
+ gap:2px!important;align-items:stretch!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important;
+ right:104px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+.bar-bawah button,#tb-bar a,#tb-bar button{flex:1 1 0!important;min-width:44px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;border-radius:999px!important;padding:0 6px!important;background:transparent!important;
+ color:#a7b0c4!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+ overflow:hidden!important;transition:flex-grow .42s cubic-bezier(.32,1.35,.36,1),background-color .3s ease,color .25s ease,transform .18s ease!important}
+.bar-bawah button span:not(.titik),#tb-bar a span,#tb-bar button span{
+ max-width:0;opacity:0;overflow:hidden;transition:max-width .42s cubic-bezier(.32,1.35,.36,1),opacity .25s ease}
+.bar-bawah button .titik{display:none!important}
+.bar-bawah button .ikon-svg,#tb-bar .ikon-svg{width:21px!important;height:21px!important;flex:0 0 auto;
+ margin:0!important;color:#a7b0c4!important;background:transparent!important}
+.bar-bawah button.aktif,#tb-bar a.aktif,#tb-bar button.terbuka,.bar-bawah button.terbuka{
+ flex:0 1 auto!important;width:max-content!important;max-width:150px!important;
+ padding:0 14px!important;background:#af1b32!important;color:#fff!important}
+.bar-bawah button.aktif span:not(.titik),#tb-bar a.aktif span,#tb-bar button.terbuka span,.bar-bawah button.terbuka span{
+ max-width:110px;opacity:1}
+.bar-bawah button.aktif .ikon-svg,#tb-bar a.aktif .ikon-svg,
+#tb-bar button.terbuka .ikon-svg,.bar-bawah button.terbuka .ikon-svg{color:#fff!important;transform:none!important}
+#tb-fabs{height:62px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+#tb-fabs button{height:62px!important;border-radius:999px!important;background:#af1b32!important;
+ color:#fff!important;border:1px solid transparent!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important}
+html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){
+ .bar-bawah button,#tb-bar a,#tb-bar button,.bar-bawah button span,#tb-bar span{transition:none!important}}
+
+#tb-fabs{width:86px!important}
+#tb-fabs button{width:86px!important}
+.bar-bawah button.aktif span:not(.titik){font-size:11px;letter-spacing:-.01em}
+.bar-bawah button.aktif,#tb-bar a.aktif,#tb-bar button.terbuka,.bar-bawah button.terbuka{
+ box-shadow:inset 0 0 0 999px #af1b32!important;transform:translateZ(0)}
+
+/* Bos 22 Des tangkapan bar iOS: lingkaran logo kanan kosong karena
+   background url absolut /arv-v1-horizontal.webp 404 di subpath preview.
+   Logo kini <img> relatif di komponen HeroUnggulan; ::after dimatikan. */
+.hero::after{display:none!important}
+.hero-logo{position:absolute;top:12px;right:16px;width:56px;height:56px;border-radius:50%;
+ background:#22335c;border:1px solid #36497a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-logo img{width:78%;height:auto;display:block}
+/* Bar+Peti melayang tidak boleh menimpa tombol Beli kartu hero:
+   tinggi stage dibatasi dvh layar pendek, ruang bawah hero bebas bar. */
+.hero{padding-bottom:104px!important}
+.hero .stage{height:min(398px,35dvh)!important}
+.hero .card img.poster,.hero .card video.poster,.hero .card .collage{height:min(374px,calc(35dvh - 24px))!important}
+.panel .stage{height:min(386px,54dvh)!important}
+.panel .card img.poster,.panel .card video.poster{height:min(362px,calc(54dvh - 24px))!important}
+
+/* Bos 15:46: Peti melayang DI ATAS bar bawah kanan, terpisah jelas.
+   Bar iOS full-width; Peti bottom = 10 + 62 bar + 12 celah. */
 .bar-bawah,#tb-bar{right:10px!important;max-width:none!important}
 #tb-fabs{right:10px!important;width:86px!important;height:48px!important;
  bottom:calc(84px + env(safe-area-inset-bottom))!important}
-#tb-fabs button{width:86px!important;height:48px!important;border-radius:999px!important;box-sizing:border-box!important}
+#tb-fabs button{width:86px!important;height:48px!important;border-radius:999px!important;
+ box-sizing:border-box!important}
 html{scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 body{padding-bottom:calc(148px + env(safe-area-inset-bottom))!important}
+
+/* Bos: penomoran section 01 02 03 dihapus, tidak ada fungsinya. */
+.panel-head .num{display:none!important}
+@media (max-width:640px){.strip{display:none!important}.hero{padding-top:10px!important}}
+
+/* Bos 15:58: hero gepeng karena stage dibatasi 35dvh. Tinggi penuh lagi,
+   poster proporsional object-fit cover tidak tertarik. */
+.hero .stage{height:398px!important}
+.hero .card img.poster,.hero .card video.poster,.hero .card .collage{height:374px!important;object-fit:cover!important}
+.panel .stage{height:386px!important}
+.panel .card img.poster,.panel .card video.poster{height:362px!important;object-fit:cover!important}
+/* Header tidak menimpa cari: header tidak sticky di beranda */
+header{position:static!important}
+/* Bar tidak menimpa harga: ruang bawah section cukup untuk bar+Peti */
+.flash-wrap{padding-bottom:24px!important}
+main section{scroll-margin-bottom:160px}
+/* Peti menyingkir saat Bundle terlihat supaya tidak menimpa kartu Bundle */
+#tb-fabs{transition:opacity .25s,transform .25s}
+#tb-fabs.sembunyi-bundle{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (max-width:640px){
+.hero{padding-top:6px!important;padding-bottom:120px!important}
+.hero h1{font-size:32px!important}
+.hero p.sub{font-size:13px!important;padding-top:6px!important}
+}
