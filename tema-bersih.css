@@ -779,3 +779,45 @@ main section{scroll-margin-bottom:160px}
 .hero h1{font-size:32px!important}
 .hero p.sub{font-size:13px!important;padding-top:6px!important}
 }
+
+/* Bos 16:20: halaman detail masih bermasalah padahal beranda sudah navy.
+   Akar: seksi Kata Pembeli shell lama (.fb-testi komik kuning/krem miring)
+   belum tertutup tema, dekorasi body::before menyapu poin, kilau gradien
+   tombol Beli, video detail terlalu tinggi mendorong meta ke zona Peti. */
+body.tb-tema::before,body.tb-tema::after,body.tb-tema .natal-lampu{display:none!important}
+body.tb-tema .btn-beli::before,body.tb-tema .btn-beli::after{display:none!important}
+body.tb-tema #download-view .detail-video-wrap{max-width:300px}
+body.tb-tema #download-view .detail-preview{max-height:400px}
+body.tb-tema .fb-testi-section{max-width:560px;margin:0 auto;padding:10px 16px 30px;box-sizing:border-box}
+body.tb-tema .fb-testi-head h2{background:transparent!important;color:#f5f5f6!important;
+ font-family:Archivo,system-ui,sans-serif!important;font-size:24px;font-weight:900;
+ padding:0!important;transform:none!important;box-shadow:none!important;clip-path:none!important}
+body.tb-tema .fb-testi-agg{background:transparent!important;color:#a7b0c4!important;
+ font-size:13px;font-weight:700;padding:0!important;transform:none!important;
+ box-shadow:none!important;clip-path:none!important}
+body.tb-tema .fb-testi-agg .fb-st{color:#f5f5f6!important}
+body.tb-tema .fb-testi-grid{grid-template-columns:1fr!important;gap:12px!important;margin-top:14px!important}
+body.tb-tema .fb-testi{background:#22335c!important;color:#f5f5f6!important;
+ border:1px solid #36497a!important;border-radius:18px!important;
+ padding:16px!important;transform:none!important;clip-path:none!important;filter:none!important}
+body.tb-tema .fb-stars{color:#f5f5f6!important;text-shadow:none!important;font-size:14px}
+body.tb-tema .fb-stars .off{color:#4a5b85!important}
+body.tb-tema .fb-testi .fb-quote,body.tb-tema .fb-mini-note{color:#e8ecf5!important;font-weight:600}
+body.tb-tema .fb-ava{background:#162442!important;color:#f5f5f6!important;
+ border:1px solid #36497a!important;box-shadow:none!important}
+body.tb-tema .fb-who b{color:#f5f5f6!important}
+body.tb-tema .fb-who small{color:#a7b0c4!important}
+body.tb-tema .fb-verified{background:transparent!important;color:#a7b0c4!important;
+ border:1px solid #36497a!important}
+body.tb-tema .fb-testi-empty{background:#22335c!important;color:#a7b0c4!important;
+ border:1px solid #36497a!important;border-radius:18px!important;clip-path:none!important}
+/* Checkout detail: form bayar flat navy, kontras terbaca, bebas bar+Peti */
+body.tb-tema .upload-form,body.tb-tema .pay-summary{max-width:560px;margin:14px auto;
+ box-sizing:border-box}
+body.tb-tema .upload-form label,body.tb-tema .pay-summary *{color:#e8ecf5!important}
+body.tb-tema .upload-form .muted,body.tb-tema .pay-summary .muted{color:#a7b0c4!important}
+body.tb-tema .fb-testi-head h2{text-transform:none!important}
+body.tb-tema #download-view button,body.tb-tema #download-view .btn{
+ font-family:Archivo,system-ui,sans-serif!important}
+body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{
+ color:#f5f5f6!important;background:#22335c!important;border:1px solid #36497a!important}
