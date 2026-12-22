@@ -1,0 +1,29 @@
+@font-face{font-family:"Archivo";src:url(/arv-preview/premium/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/arv-preview/premium/assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(/arv-preview/premium/assets/fonts/roboto-mono.woff2) format("woff2");font-weight:700;font-display:swap}
+body.tb{background:#0b0f0d!important;color:#eef3ee!important;font-family:Archivo,system-ui,sans-serif!important}
+body.tb .natal-lampu,body.tb .deco-burst,body.tb .fs-salju,body.tb #natal-musik-wrap{display:none!important}
+body.tb h1,body.tb h2,body.tb h3{font-family:Archivo,sans-serif;letter-spacing:-.02em}
+body.tb .site-header{background:rgba(11,15,13,.92)!important;backdrop-filter:blur(10px);border-bottom:1px solid #223028}
+.tb-strip{font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0b0f0d;background:linear-gradient(90deg,#7ee2a8,#e8c96a);padding:8px 14px;text-align:center}
+.tb-panel{padding:18px 0 6px}
+.tb-panel h2{margin:0 16px 4px;font-size:26px}
+.tb-panel h2 em{font-family:"Playfair Display",serif;font-style:italic;color:#7ee2a8}
+.tb-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 18px;scrollbar-width:none}
+.tb-rail::-webkit-scrollbar{display:none}
+.tb-cat{scroll-snap-align:start;flex:0 0 62%;max-width:260px;text-align:left;border:1px solid #2a3a30;border-radius:20px;padding:18px;background:linear-gradient(150deg,#16211a,#0e1511);color:#eef3ee;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),border-color .3s,box-shadow .3s;animation:tbIn .6s both}
+.tb-cat:nth-child(2){animation-delay:.07s}.tb-cat:nth-child(3){animation-delay:.14s}.tb-cat:nth-child(4){animation-delay:.21s}.tb-cat:nth-child(5){animation-delay:.28s}
+@keyframes tbIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.tb-cat:active{transform:scale(.97)}
+.tb-cat.on{border-color:#7ee2a8;box-shadow:0 12px 34px rgba(126,226,168,.22);background:linear-gradient(150deg,#1d3226,#101a13)}
+.tb-cat b{display:block;font-size:21px;line-height:1.15}
+.tb-cat span{font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9db8a6}
+.tb-cat i{display:block;height:4px;border-radius:99px;background:#223028;margin-top:16px;overflow:hidden}
+.tb-cat i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee2a8,#e8c96a);transition:width .45s}
+.tb-cat.on i::after{width:100%}
+body.tb .skill-card{border-radius:20px!important;border:1px solid #223028!important;background:#111915!important;transition:transform .35s,box-shadow .35s}
+body.tb .skill-card:active{transform:translateY(-4px) scale(.99);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+body.tb .btn.primary{background:linear-gradient(90deg,#57c785,#7ee2a8)!important;color:#08110b!important;border:none!important;border-radius:99px!important;font-weight:800}
+body.tb .pill{border-radius:99px}
+body.tb .cat-num{display:none}
+@media(prefers-reduced-motion:reduce){.tb-cat{animation:none}*{transition:none!important}}
