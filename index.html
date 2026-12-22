@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id">
-<head>
+<head><style id="tb-kritis">html{background:#1a2a4f}body{background:#1a2a4f;opacity:0;animation:tbSiap .01s linear 1.4s forwards}@keyframes tbSiap{to{opacity:1}}html.tb-siap body{opacity:1;animation:none}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARV Supply — Skill Video Lirik Gemini Siap Pakai</title>
@@ -182,7 +182,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb13">
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb14">
 <style id="flat-navy-crimson">
 /* FLAT Navy Crimson (varian B pilihan bos): dongker #1a2a4f, off-white #f5f5f6,
    crimson #af1b32 aksen hemat. Tanpa gradasi/glow generik. */
@@ -254,7 +254,6 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
 <main>
  <section class="hero">
-  <div class="kicker">SKILL VIDEO LIRIK · GEMINI/CLAUDE HP</div>
   <h1>Pilih <em>skill-mu</em></h1>
   <p class="sub">Semua skill jalan di HP, Gemini/Claude gratis cukup. Tanpa laptop, tanpa langganan, tanpa aplikasi editing.</p>
   <div id="hero-slider"></div>
@@ -520,8 +519,12 @@ function slider(wadah,items,opts){
   }
   e.preventDefault();
   var now=performance.now();
-  if(now>drag.lt){drag.vx=(e.clientX-drag.lx)/(now-drag.lt);drag.lx=e.clientX;drag.lt=now;}
-  pos=drag.posAwal-dx/LANGKAH;
+  if(now>drag.lt){var vxSesaat=(e.clientX-drag.lx)/(now-drag.lt);
+   drag.vx=drag.vx*.5+vxSesaat*.5;drag.lx=e.clientX;drag.lt=now;}
+  /* satu swipe maksimal satu kartu: lewat satu kartu ditahan karet */
+  var geser=-dx/LANGKAH,ag=Math.abs(geser);
+  if(ag>1)geser=(geser<0?-1:1)*(1+Math.min(.22,(ag-1)*.22));
+  pos=drag.posAwal+geser;
   gambar();
  },{passive:false});
  function lepasDrag(e,batal){
@@ -529,9 +532,13 @@ function slider(wadah,items,opts){
   var d=drag;drag=null;
   if(d.aktif){
    geserTerakhir=Date.now();
+   var awal=Math.round(d.posAwal);
    var tujuan=Math.round(pos);
-   if(!batal&&Math.abs(d.vx)>.45)tujuan+=d.vx<0?1:-1;
-   vel=-d.vx*1000/LANGKAH*.55; /* kecepatan jari diteruskan ke pegas */
+   /* flick hanya menambah langkah bila belum pindah kartu */
+   if(!batal&&tujuan===awal&&Math.abs(d.vx)>.22)tujuan+=d.vx<0?1:-1;
+   /* kunci: satu swipe tepat maksimal satu kartu dari awal */
+   tujuan=Math.max(awal-1,Math.min(awal+1,tujuan));
+   vel=Math.max(-2,Math.min(2,-d.vx*1000/LANGKAH*.3));
    manual(tujuan);
   }else jadwalAuto(9000);
  }
@@ -559,8 +566,14 @@ function bangun(rows){document.getElementById("jumlah").textContent=rows.length?
  slider(document.getElementById("hero-slider"),heroItems,{mulai:q.has("hero")?Number(q.get("hero")):1,auto:!q.has("noauto")});
  /* panel slider per kategori */
  var panels=document.getElementById("panels");panels.innerHTML="";
+ /* section pertama: Unggulan (pilihan hero), bukan kategori (bos 15:04) */
+ var secU=document.createElement("section");secU.className="panel reveal";secU.dataset.cat="unggulan";
+ secU.innerHTML='<div class="panel-head"><span class="num">01</span>'+
+  '<h2>Unggu<em>lan</em></h2><span class="count">'+heroItems.length+' pilihan</span></div><div class="wadah"></div>';
+ panels.appendChild(secU);
+ slider(secU.querySelector(".wadah"),heroItems,{mulai:1});
  var cats=ORDER.concat(["gratis"]);
- cats.forEach(function(cat,idx){
+ cats.forEach(function(cat,idx){idx=idx+1;
   var isi=rows.filter(function(r){return cat==="gratis"?!r.is_paid:r.category===cat;});
   if(!isi.length)return;
   var sec=document.createElement("section");sec.className="panel reveal";sec.dataset.cat=cat;
@@ -646,5 +659,5 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
 }).catch(function(){});
 })();
 </script>
-<script src="/arv-preview/tema-bersih.js?v=tb13" defer></script></body>
+<script src="/arv-preview/tema-bersih.js?v=tb14" defer></script></body>
 </html>

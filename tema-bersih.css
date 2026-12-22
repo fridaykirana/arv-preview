@@ -573,3 +573,100 @@ div:has(>.stage){position:relative}
  grid-template-rows:1fr;overflow:hidden}
 .card .collage img{width:100%!important;height:100%!important;min-height:0;
  object-fit:cover!important;object-position:center;display:block}
+
+/* Bos 14:58: halaman detail berantakan — aturan kartu slider beranda
+   (.card lebar 79vw margin negatif) menimpa kartu detail/checkout.
+   Detail dirapikan Navy Crimson app-like, fungsi tidak diubah. */
+body.tb-tema #download-view,body.tb-tema #admin-login,body.tb-tema #admin-rejected{
+ width:auto!important;max-width:560px;margin:14px auto 26px!important;
+ transform:none!important;filter:none!important;opacity:1!important;
+ background:#1e2c52!important;border:1px solid #36497a!important;
+ border-radius:26px!important;padding:18px 18px 22px!important;
+ box-sizing:border-box;color:#f5f5f6!important;position:relative;z-index:1}
+body.tb-tema #download-view.hidden,body.tb-tema #admin-login.hidden,
+body.tb-tema #admin-rejected.hidden{display:none!important}
+body.tb-tema #download-view>p:first-child{margin:0 0 14px}
+body.tb-tema #download-view>p:first-child a{color:#a7b0c4!important;text-decoration:none;
+ font-weight:800;font-size:13.5px}
+body.tb-tema .detail-video-wrap{position:relative;border-radius:22px;overflow:hidden;
+ background:#162442;margin:0 auto 18px;max-width:330px}
+body.tb-tema #download-view .detail-preview{width:100%!important;height:auto!important;
+ max-height:460px;object-fit:cover;display:block;border:0!important;border-radius:22px!important;
+ background:#162442!important}
+body.tb-tema #download-view .detail-play-btn{position:absolute;right:14px;bottom:14px;
+ width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+body.tb-tema #dl-fileicon{display:none!important}
+body.tb-tema #dl-name{font-size:27px!important;line-height:1.15;margin:0 0 6px!important;
+ color:#f5f5f6!important;text-transform:none!important}
+body.tb-tema #dl-meta{color:#a7b0c4!important;font-size:13px;line-height:1.55;margin:0 0 14px}
+body.tb-tema .tb-terjual{color:#c7d2ea!important;font-size:13.5px;font-weight:700;margin:0 0 14px!important}
+body.tb-tema #dl-desc{color:#c7d2ea!important;font-size:15px;line-height:1.65;margin:0 0 14px}
+body.tb-tema #dl-points{margin:0 0 18px;padding:0;list-style:none}
+body.tb-tema #dl-points li{color:#e8ecf5!important;font-size:14.5px;line-height:1.55;
+ padding:10px 12px 10px 34px;position:relative;background:#22335c;
+ border:1px solid #36497a;border-radius:14px;margin-bottom:8px}
+body.tb-tema #dl-points li::before{content:"✓";position:absolute;left:12px;top:10px;
+ color:#ff5b74;font-weight:900}
+body.tb-tema .skill-faq-detail{margin:0 0 18px}
+body.tb-tema .skill-faq-detail h3,body.tb-tema .skill-faq-detail h4{color:#f5f5f6!important;
+ font-size:18px;margin:0 0 10px}
+body.tb-tema .skill-faq-item{background:#22335c!important;border:1px solid #36497a!important;
+ border-radius:14px;padding:12px 14px;margin-bottom:8px;color:#c7d2ea!important}
+body.tb-tema .skill-faq-item *{color:#c7d2ea!important;background:transparent!important}
+body.tb-tema .skill-faq-item strong,body.tb-tema .skill-faq-item summary{color:#f5f5f6!important}
+body.tb-tema .egg-spoiler-detail{background:#22335c!important;border:1px solid #af1b32!important;
+ border-radius:16px;padding:14px 16px;margin:0 0 18px;color:#e8ecf5!important}
+body.tb-tema .egg-spoiler-title{color:#f5f5f6!important;font-weight:900;margin:0 0 4px}
+body.tb-tema .egg-spoiler-note{color:#c7d2ea!important;margin:0;line-height:1.55}
+body.tb-tema .detail-price{font-size:26px!important;font-weight:900;color:#f5f5f6!important;margin:0 0 12px}
+body.tb-tema .detail-price del,body.tb-tema .detail-price s{color:#a7b0c4!important;font-size:16px}
+body.tb-tema #download-view .btn-beli{display:block;width:100%;box-sizing:border-box;
+ background:#af1b32!important;color:#fff!important;border:0!important;border-radius:99px!important;
+ padding:16px 18px!important;font-size:16px!important;font-weight:900;text-align:center;cursor:pointer}
+body.tb-tema #download-view .btn-tutor{display:block;width:100%;box-sizing:border-box;
+ margin-top:10px;background:#22335c!important;color:#f5f5f6!important;
+ border:1px solid #36497a!important;border-radius:99px!important;padding:14px 18px!important;
+ font-size:14.5px!important;font-weight:800;text-align:center;text-decoration:none}
+body.tb-tema #paid-hint,body.tb-tema #paid-note{color:#a7b0c4!important;font-size:13px;line-height:1.55}
+body.tb-tema .bundle-detail-extra,body.tb-tema .limited-detail-extra{
+ background:#22335c!important;border:1px solid #36497a!important;border-radius:18px!important;
+ padding:16px!important;margin:0 0 18px;color:#f5f5f6!important;transform:none!important}
+body.tb-tema .bundle-skill-cards{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+body.tb-tema .bundle-install-guide{background:#22335c!important;border:1px solid #36497a!important;
+ border-radius:16px;padding:14px 16px;margin:0 0 18px;color:#c7d2ea!important}
+body.tb-tema .bundle-install-guide *{color:#c7d2ea!important}
+body.tb-tema .bundle-install-guide h3{color:#f5f5f6!important}
+body.tb-tema #download-view{text-align:left!important}
+body.tb-tema #dl-name,body.tb-tema #dl-meta,body.tb-tema #dl-desc,
+body.tb-tema .detail-price{text-align:left!important}
+body.tb-tema #download-view .disc-chip{position:absolute!important;top:14px!important;
+ right:14px!important;left:auto!important;transform:none!important;z-index:3}
+
+/* Bos 15:01: Peti sendirian melayang kanan sebaris bar bawah, stabil
+   di semua templat/scroll, tidak pindah-pindah, tidak menimpa Beli. */
+.bar-bawah,#tb-bar{height:70px!important;min-height:70px!important;box-sizing:border-box;
+ bottom:calc(10px + env(safe-area-inset-bottom))!important;left:10px!important;right:116px!important}
+#tb-fabs{position:fixed!important;left:auto!important;right:10px!important;width:98px!important;
+ bottom:calc(24px + env(safe-area-inset-bottom))!important;top:auto!important;
+ transform:none!important;opacity:1!important;pointer-events:auto!important;z-index:60!important}
+#tb-fabs button{width:98px!important;height:42px!important}
+
+/* Audit templat kelas sama: badge katalog rapi, tanpa starburst komik. */
+body.tb-tema .skill-card::before,body.tb-tema .skill-card::after,
+body.tb-tema .card-arrow{display:none!important}
+body.tb-tema .disc-chip{width:auto!important;height:auto!important;min-width:0!important;
+ border-radius:99px!important;padding:4px 9px!important;font-size:11px!important;
+ display:inline-flex!important;align-items:center;position:static!important;transform:none!important}
+body.tb-tema .product-desc{display:-webkit-box!important;-webkit-line-clamp:2;
+ -webkit-box-orient:vertical;overflow:hidden}
+body.tb-tema .custom-foto-badge{position:absolute!important;left:8px!important;bottom:8px!important;
+ top:auto!important;right:auto!important;transform:none!important;font-size:10.5px!important;padding:4px 9px!important}
+body.tb-tema .md-badge{font-size:10.5px!important;padding:4px 9px!important}
+body.tb-tema .disc-chip{line-height:1.25!important}
+body.tb-tema .disc-chip i{display:none!important}
+body.tb-tema .product-bottom{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Bos 15:09: eyebrow di atas Pilih skill-mu dihapus, hero dirapatkan. */
+.hero{padding-top:14px!important}
+.hero h1{padding-top:0!important}
+.hero::after{top:12px!important}

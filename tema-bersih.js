@@ -22,6 +22,7 @@ var loading=document.createElement("div");loading.id="tb-loading";loading.setAtt
 loading.innerHTML='<img src="'+BASE+'/arv-v1-horizontal.webp" alt="ARV Supply">'+
  '<div class="tb-bar"><i></i></div><div class="tb-teks">MEMUAT TOKO</div>';
 document.body.appendChild(loading);
+document.documentElement.classList.add("tb-siap");
 function loadingPergi(){loading.classList.add("tb-pergi");
  setTimeout(function(){loading.remove();},500);}
 var tbParam=new URLSearchParams(location.search).get("tb");
@@ -334,7 +335,9 @@ if(isHome){
 }
 })();
 /* hook bukti tangkapan: ?tb=peti|masukan|chat|bantuan|loading */
-(function(){var q=new URLSearchParams(location.search);var t=q.get("tb");
+(function(){var SB="https://ekqkzxsamvstdxmxqrsf.supabase.co";
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE";
+var q=new URLSearchParams(location.search);var t=q.get("tb");
  if(t==="loading"){var l=document.getElementById("tb-loading");
   if(l){l.classList.remove("tb-pergi");}return;}
  if(t&&document.getElementById("tb-btn-"+t))
@@ -346,7 +349,7 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
   {headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
  .then(function(r){return r.json();})
  .then(function(rows){if(!rows||!rows.length||rows[0].sold_count==null)return;
-  var h=document.querySelector("h1");if(!h||document.querySelector(".tb-terjual"))return;
+  var h=document.getElementById("dl-name")||document.querySelector("h1");if(!h||document.querySelector(".tb-terjual"))return;
   var el=document.createElement("p");el.className="tb-terjual";
   el.style.cssText="color:#a7b0c4;font-size:13px;font-weight:600;margin:4px 0 0";
   el.textContent=Number(rows[0].sold_count).toLocaleString("id-ID")+" terjual";
@@ -392,7 +395,7 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
  filter.type="button";filter.className="tb-filter";filter.setAttribute("aria-label","Filter kategori");
  filter.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>';
  wrap.appendChild(filter);
- var kats=[["video-lirik","Video Lirik"],["mixed-media","Mixed Media"],
+ var kats=[["unggulan","Unggulan"],["video-lirik","Video Lirik"],["mixed-media","Mixed Media"],
   ["starter-kreator","Starter Kreator"],["iklan-produk","Iklan Produk"],["gratis","Gratis"]];
  var row=document.createElement("div");row.className="tb-chiprow";
  kats.forEach(function(k,i){
