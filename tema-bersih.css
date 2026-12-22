@@ -670,3 +670,19 @@ body.tb-tema .product-bottom{display:flex!important;align-items:center;gap:8px;f
 .hero{padding-top:14px!important}
 .hero h1{padding-top:0!important}
 .hero::after{top:12px!important}
+
+/* Bos 15:10: detail berbayar masih cacat — terjual nyasar di atas header,
+   badge -85% terpotong, bar bawah menutup isi. Perbaikan akar:
+   terjual statis di dalam kartu detail, badge pill statis di samping harga
+   (tidak lagi melayang di tepi), ruang bawah cukup untuk bar+Peti. */
+body.tb-tema #download-view .tb-terjual{position:static!important;display:block!important;
+ transform:none!important;clear:both;margin:2px 0 10px!important;text-align:left!important}
+body.tb-tema .tb-terjual{position:static!important;transform:none!important}
+body.tb-tema #download-view .disc-chip{position:static!important;transform:none!important;
+ display:inline-flex!important;align-items:center;vertical-align:middle;
+ width:auto!important;height:auto!important;min-width:0!important;max-width:100%;
+ border-radius:99px!important;padding:4px 10px!important;margin-left:8px;
+ background:#af1b32!important;color:#fff!important;font-size:12px!important;font-weight:900}
+body.tb-tema #download-view{margin-bottom:132px!important;overflow:visible}
+body.tb-tema{padding-bottom:118px!important}
+html{scroll-padding-bottom:118px}

@@ -349,11 +349,14 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
   {headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
  .then(function(r){return r.json();})
  .then(function(rows){if(!rows||!rows.length||rows[0].sold_count==null)return;
-  var h=document.getElementById("dl-name")||document.querySelector("h1");if(!h||document.querySelector(".tb-terjual"))return;
+  document.querySelectorAll(".tb-terjual").forEach(function(x){x.remove();});
+  var meta=document.getElementById("dl-meta");
+  var name=document.getElementById("dl-name");
+  var anchor=(meta&&meta.parentNode)?meta:name;
+  if(!anchor||!anchor.parentNode||!anchor.closest("#download-view"))return;
   var el=document.createElement("p");el.className="tb-terjual";
-  el.style.cssText="color:#a7b0c4;font-size:13px;font-weight:600;margin:4px 0 0";
   el.textContent=Number(rows[0].sold_count).toLocaleString("id-ID")+" terjual";
-  h.insertAdjacentElement("afterend",el);
+  anchor.parentNode.insertBefore(el,anchor);
  }).catch(function(){});
 }
 })();
