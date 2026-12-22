@@ -3,8 +3,17 @@
   "use strict";
   var BASE = location.pathname.indexOf("/arv-preview/") === 0 ? "/arv-preview" : "";
   if ("serviceWorker" in navigator) {
+    /* Versi baru mengambil alih: muat ulang sekali supaya halaman lama
+       (cache/service worker lama) tidak tertahan di HP pembeli. */
+    var sudahMuatUlang = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (sudahMuatUlang) return;
+      sudahMuatUlang = true;
+      location.reload();
+    });
     window.addEventListener("load", function () {
       navigator.serviceWorker.register(BASE + "/sw.js", { scope: BASE + "/" })
+        .then(function (reg) { return reg.update(); })
         .catch(function () {});
     });
   }
