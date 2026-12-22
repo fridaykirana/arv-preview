@@ -167,3 +167,10 @@ header{backdrop-filter:none!important}
 .dot.is-on{background:#af1b32!important}
 .info .flashline{color:#f5f5f6}
 @media (prefers-reduced-motion:reduce){.flash .nyala i{animation:none}}
+
+/* Perbaikan 12:24: dua bar bertumpuk rapi, latar pekat */
+#tb-fabs{bottom:calc(90px + env(safe-area-inset-bottom))}
+#tb-fabs button{background:#22335c}
+#tb-bar{background:#162442;height:70px;padding:6px}
+#tb-bar a{font-size:9.5px;padding:6px 2px 5px}
+body.tb-ada-bar{padding-bottom:calc(178px + env(safe-area-inset-bottom))!important}

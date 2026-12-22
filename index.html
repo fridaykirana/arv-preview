@@ -169,7 +169,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb2">
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb3">
 <style id="flat-navy-crimson">
 /* FLAT Navy Crimson (varian B pilihan bos): dongker #1a2a4f, off-white #f5f5f6,
    crimson #af1b32 aksen hemat. Tanpa gradasi/glow generik. */
@@ -212,6 +212,25 @@ header{backdrop-filter:none!important}
 .dot.is-on{background:#af1b32!important}
 .info .flashline{color:#f5f5f6}
 @media (prefers-reduced-motion:reduce){.flash .nyala i{animation:none}}
+</style>
+<style id="perbaikan-1224">
+/* Perbaikan tangkapan bos 12:24: label hero, tetangga di belakang, bar pekat bertumpuk rapi */
+.stage{height:276px;margin-top:6px}
+.panel .stage{height:262px}
+.card{top:6px;transition:transform .32s ease,filter .32s ease}
+.card.is-active{z-index:6}
+.card.pos-l1{transform:translateX(-152px) rotateY(34deg) scale(.72);z-index:2}
+.card.pos-r1{transform:translateX(152px) rotateY(-34deg) scale(.72);z-index:2}
+.card.pos-l2{transform:translateX(-218px) rotateY(40deg) scale(.56);z-index:1}
+.card.pos-r2{transform:translateX(218px) rotateY(-40deg) scale(.56);z-index:1}
+.info{min-height:128px;padding-top:0}
+.panel .info{min-height:112px}
+.controls{margin-top:6px}
+.priceline{flex-wrap:wrap;gap:8px}.priceline .btn{padding:9px 12px;font-size:13px;white-space:nowrap}.priceline .harga{font-size:20px;white-space:nowrap}.priceline .strike{font-size:13px;white-space:nowrap}
+body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+.bar-bawah{background:#162442;height:70px;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom))}
+.bar-bawah button{font-size:9.5px;padding:6px 2px 5px;gap:2px}
+.bar-bawah button .ikon-svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -376,14 +395,16 @@ function slider(wadah,items,opts){
   wadah.dataset.cur=cur;renderDots();
   var d=items[cur];if(!d)return;
   var info=wadah.querySelector(".info");
-  if(!awal){clearTimeout(infoTimer);
-   info.style.transition="none";info.style.opacity="0";info.style.visibility="hidden";
-   var tampil=function(){clearTimeout(infoTimer);isiInfo(d);
-    info.style.visibility="visible";info.style.transition="opacity .25s ease";
+  if(!awal){clearTimeout(infoTimer);var token=(wadah._infoToken=(wadah._infoToken||0)+1);
+   info.style.transition="opacity .15s ease";info.style.opacity="0";
+   var sudah=false;
+   var tampil=function(){if(sudah||token!==wadah._infoToken)return;sudah=true;clearTimeout(infoTimer);isiInfo(items[cur]);
+    info.style.visibility="visible";info.style.transition="opacity .2s ease";
     requestAnimationFrame(function(){info.style.opacity="1";});};
    cards[cur].addEventListener("transitionend",function h(e){
     if(e.propertyName!=="transform")return;
     cards[cur].removeEventListener("transitionend",h);tampil();});
+   infoTimer=setTimeout(tampil,680);
    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)tampil();
    return;}
   isiInfo(d);
@@ -537,5 +558,5 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
 }).catch(function(){});
 })();
 </script>
-<script src="/arv-preview/tema-bersih.js?v=tb2" defer></script></body>
+<script src="/arv-preview/tema-bersih.js?v=tb3" defer></script></body>
 </html>
