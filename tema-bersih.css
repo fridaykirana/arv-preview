@@ -501,3 +501,8 @@ div:has(>.stage){position:relative}
 .info{text-shadow:0 1px 3px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.92),0 3px 22px rgba(0,0,0,.85),0 0 34px rgba(0,0,0,.6)!important}
 .info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline{
  -webkit-text-stroke:.55px rgba(0,0,0,.6);paint-order:stroke fill}
+
+/* Bos 22 Des: sisa tumpang tindih kartu besar — Peti menyingkir saat akan
+   menyentuh tombol Beli kartu, pill pasang di atas bar bawah kiri. */
+#tb-fabs{transition:transform .28s var(--pegas,ease),opacity .22s ease}
+#tb-fabs.menghindar{transform:translateY(72px);opacity:0;pointer-events:none}

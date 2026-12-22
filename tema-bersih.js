@@ -407,3 +407,23 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
   cari.focus({preventScroll:true});
  });
 })();
+
+/* Peti jangan menyentuh tombol Beli kartu besar: cek tumpang tindih nyata
+   tiap gulir/ubah ukuran, Peti menyingkir hanya saat akan bersentuhan. */
+(function(){
+ var fabs=document.getElementById("tb-fabs");if(!fabs)return;
+ var jadwal=false;
+ function cek(){
+  jadwal=false;
+  var r=fabs.getBoundingClientRect(),sentuh=false;
+  document.querySelectorAll(".btn-beli").forEach(function(b){
+   if(sentuh)return;var q=b.getBoundingClientRect();
+   if(q.width&&r.left<q.right+8&&r.right>q.left-8&&r.top<q.bottom+8&&r.bottom>q.top-8)sentuh=true;
+  });
+  fabs.classList.toggle("menghindar",sentuh);
+ }
+ function minta(){if(!jadwal){jadwal=true;requestAnimationFrame(cek);}}
+ addEventListener("scroll",minta,{passive:true});
+ addEventListener("resize",minta);
+ setInterval(minta,700);minta();
+})();
