@@ -30,6 +30,7 @@ else if(document.readyState==="complete")setTimeout(loadingPergi,350);
 else{window.addEventListener("load",function(){setTimeout(loadingPergi,250);});
  setTimeout(loadingPergi,3500);}
 
+var IKON_KAT={"semua": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"4.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13\" y=\"4.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4.5\" y=\"13\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "video-lirik": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18.5V6l10-2v11.5\"/><circle cx=\"6.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"15.5\" r=\"2.5\"/></svg>", "mixed-media": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M4.5 13L12 17l7.5-4\"/><path d=\"M4.5 16.5L12 20.5l7.5-4\"/></svg>", "starter-kreator": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15c4.5-1.8 6.5-6 6.8-11.2C13.6 4.2 9.4 6.4 7.6 11L5 10l1 4-2.6 2.6L7 15.6 8 19.6l2.6-2.6z\"/><circle cx=\"13.5\" cy=\"9.5\" r=\"1.8\"/></svg>", "iklan-produk": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10v4l3 .5V9.5z\"/><path d=\"M7 9.5L19 5v13l-12-3.5\"/><path d=\"M9.5 15l1.3 4.5h3L12.6 15.4\"/></svg>", "gratis": "<svg class=\"ikon-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8.5h16V20H4z\"/><path d=\"M3 5.5h18v3H3z\"/><path d=\"M12 5.5V20\"/><path d=\"M12 5.5c-2.8 0-4-1-4-2.2C8 2 9.3 1.5 10.3 2.2c1.2.9 1.7 3.3 1.7 3.3zm0 0c2.8 0 4-1 4-2.2 0-1.3-1.3-1.8-2.3-1.1-1.2.9-1.7 3.3-1.7 3.3z\"/></svg>"};
 /* ---------- tema halaman lama ---------- */
 if(!isHome){document.body.classList.add("tb-tema","tb-ada-bar");
  var bar=document.createElement("nav");bar.id="tb-bar";bar.setAttribute("aria-label","Kategori");
@@ -37,7 +38,7 @@ if(!isHome){document.body.classList.add("tb-tema","tb-ada-bar");
   ["Starter Kreator","starter-kreator"],["Iklan Produk","iklan-produk"],["Gratis","gratis"]]
  .forEach(function(k){
   var a=document.createElement("a");
-  a.href=BASE+"/#katalog";a.textContent=k[0];a.dataset.cat=k[1];
+  a.href=BASE+"/#katalog";a.dataset.cat=k[1];a.innerHTML=(IKON_KAT[k[1]||"semua"]||"")+"<span>"+k[0]+"</span>";
   a.addEventListener("click",function(){try{sessionStorage.setItem("tb-kat",k[1]);}catch(e){}});
   bar.appendChild(a);});
  document.body.appendChild(bar);
@@ -215,10 +216,10 @@ sheets.bantuan.querySelectorAll(".tb-faq button").forEach(function(b){
 /* ---------- tombol melayang ---------- */
 var fabs=document.createElement("div");fabs.id="tb-fabs";
 fabs.innerHTML=
- '<button type="button" id="tb-btn-peti"><span class="tb-ikon">🧰</span>Peti<span class="tb-lencana" id="tb-peti-badge"></span></button>'+
- '<button type="button" id="tb-btn-masukan"><span class="tb-ikon">★</span>Masukan</button>'+
- '<button type="button" id="tb-btn-chat"><span class="tb-ikon">💬</span>Chat<span class="tb-lencana" id="tb-chat-badge"></span></button>'+
- '<button type="button" id="tb-btn-bantuan"><span class="tb-ikon">?</span>Bantuan</button>';
+ '<button type="button" id="tb-btn-peti"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0v1H4z"/><path d="M4 11v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M4 14h16"/><circle cx="12" cy="14" r="1.6"/><path d="M12 15.6V18"/></svg></span>Peti<span class="tb-lencana" id="tb-peti-badge"></span></button>'+
+ '<button type="button" id="tb-btn-masukan"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></svg></span>Masukan</button>'+
+ '<button type="button" id="tb-btn-chat"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4.5 3.5V6A1 1 0 0 1 5 5z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span>Chat<span class="tb-lencana" id="tb-chat-badge"></span></button>'+
+ '<button type="button" id="tb-btn-bantuan"><span class="tb-ikon"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.4a2.3 2.3 0 1 1 3.4 2c-.7.35-1.2.8-1.2 1.7"/><path d="M12 16.6h.01"/></svg></span>Bantuan</button>';
 document.body.appendChild(fabs);
 function perbaruiLencana(){
  var n=voucherList().length+
@@ -268,18 +269,33 @@ if(isHome){
  /* countdown + stok flash sale dari endpoint live */
  function stokFlash(sel,url){
   var kartu=document.querySelector(sel);if(!kartu)return;
+  var pagi=sel.indexOf("pagi")>-1;
+  var qjam=new URLSearchParams(location.search).get("jam");
+  var wib=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+  var jam=qjam!==null?parseFloat(qjam):wib.getHours()+wib.getMinutes()/60;
+  var buka=jam>=(pagi?7:18)&&jam<(pagi?10:22);
+  kartu.classList.toggle("is-on",buka);kartu.classList.toggle("is-off",!buka);
   var count=document.createElement("span");count.className="tb-count";
   var stok=document.createElement("span");stok.className="tb-stok";
   kartu.appendChild(count);kartu.appendChild(stok);
+  (function(){var akhir=pagi?10:22,mulai=pagi?7:18;
+   function tickLokal(){var w=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+    var jj=qjam!==null?parseFloat(qjam):w.getHours()+w.getMinutes()/60+w.getSeconds()/3600;
+    var sisa=buka?(akhir-jj)*3600:((jj<mulai?mulai:mulai+24)-jj)*3600;
+    sisa=Math.max(0,Math.floor(sisa));
+    count.textContent=(buka?"Berakhir dalam ":"Dibuka lagi dalam ")+
+     String(Math.floor(sisa/3600)).padStart(2,"0")+":"+String(Math.floor(sisa%3600/60)).padStart(2,"0")+":"+String(sisa%60).padStart(2,"0");}
+   tickLokal();if(qjam===null)setInterval(tickLokal,1000);})();
   fetch(SB+url,{headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
   .then(function(r){return r.json();}).then(function(d){
    if(!d||typeof d.remaining!=="number")return;
    stok.textContent="Sisa "+d.remaining+"/"+d.limit;
+   if(qjam===null){kartu.classList.toggle("is-on",!!d.open);kartu.classList.toggle("is-off",!d.open);}
    var target=new Date(d.open?d.window_close_at:d.next_open_at).getTime();
    function tick(){
     var sisa=Math.max(0,target-Date.now());
     var j=Math.floor(sisa/3600000),m=Math.floor(sisa%3600000/60000),dt=Math.floor(sisa%60000/1000);
-    count.textContent=(d.open?"Berakhir dalam ":"Dibuka lagi dalam ")+
+    count.textContent=(kartu.classList.contains("is-on")?"Berakhir dalam ":"Dibuka lagi dalam ")+
      String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(dt).padStart(2,"0");
    }
    tick();setInterval(tick,1000);
@@ -309,7 +325,7 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
  .then(function(rows){if(!rows||!rows.length||rows[0].sold_count==null)return;
   var h=document.querySelector("h1");if(!h||document.querySelector(".tb-terjual"))return;
   var el=document.createElement("p");el.className="tb-terjual";
-  el.style.cssText="color:#9fb0d0;font-size:13px;font-weight:600;margin:4px 0 0";
+  el.style.cssText="color:#a7b0c4;font-size:13px;font-weight:600;margin:4px 0 0";
   el.textContent=Number(rows[0].sold_count).toLocaleString("id-ID")+" terjual";
   h.insertAdjacentElement("afterend",el);
  }).catch(function(){});
