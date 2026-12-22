@@ -686,3 +686,12 @@ body.tb-tema #download-view .disc-chip{position:static!important;transform:none!
 body.tb-tema #download-view{margin-bottom:132px!important;overflow:visible}
 body.tb-tema{padding-bottom:118px!important}
 html{scroll-padding-bottom:118px}
+
+/* Bos 15:46: Peti melayang di atas bar bawah kanan, terpisah jelas,
+   posisi sama semua halaman. */
+.bar-bawah,#tb-bar{right:10px!important;max-width:none!important}
+#tb-fabs{right:10px!important;width:86px!important;height:48px!important;
+ bottom:calc(84px + env(safe-area-inset-bottom))!important}
+#tb-fabs button{width:86px!important;height:48px!important;border-radius:999px!important;box-sizing:border-box!important}
+html{scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(148px + env(safe-area-inset-bottom))!important}
