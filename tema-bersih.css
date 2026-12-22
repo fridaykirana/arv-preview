@@ -920,4 +920,45 @@ body.tb-tema #download-view .btn-tutor,
 body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{
  background:rgba(34,51,92,.72)!important;backdrop-filter:blur(8px)}
 
+/* Searchbar: ikon kaca pembesar, jadi X saat mengetik (bos 22 Des 17:36) */
 .cari input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* Slider detail flash sale (bos 22 Des 17:50): isi bundle geser satu
+   kartu besar, tidak bertumpuk ke bawah. */
+body.tb-tema .tb-bundle-slider{margin:0 0 14px}
+body.tb-tema .tb-bundle-track{display:flex;gap:12px;overflow-x:auto;
+ scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+ scrollbar-width:none;padding:2px 2px 6px}
+body.tb-tema .tb-bundle-track::-webkit-scrollbar{display:none}
+body.tb-tema .tb-bundle-track .bundle-skill-card{flex:0 0 88%;scroll-snap-align:center;
+ margin:0!important;transform:none!important}
+body.tb-tema .tb-bundle-track .bundle-skill-art{position:relative;background:#0b152e}
+body.tb-tema .tb-bundle-video{width:100%;height:340px;object-fit:cover;
+ object-position:50% 25%;display:block;background:#0b152e}
+body.tb-tema .tb-bundle-play{position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
+ border:0;background:rgba(11,21,46,.72);color:#f5f5f6;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;
+ transition:opacity .25s ease,transform .25s ease}
+body.tb-tema .tb-bundle-play .ikon{width:0;height:0;margin-left:4px;
+ border-top:10px solid transparent;border-bottom:10px solid transparent;
+ border-left:16px solid currentColor}
+body.tb-tema .tb-bundle-play.berputar{opacity:0;pointer-events:none}
+body.tb-tema .tb-bundle-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+body.tb-tema .tb-bundle-arrow{width:38px;height:38px;border-radius:50%;border:0;
+ background:rgba(34,51,92,.85);color:#f5f5f6;font-size:22px;line-height:1;cursor:pointer}
+body.tb-tema .tb-bundle-dots{display:flex;gap:7px}
+body.tb-tema .tb-bundle-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;
+ background:rgba(245,245,246,.35);cursor:pointer;transition:all .25s ease}
+body.tb-tema .tb-bundle-dot.is-on{background:#af1b32;width:22px;border-radius:99px}
+/* Tombol mute video detail + bundle (bos 22 Des 17:50) */
+body.tb-tema .tb-mute-btn{position:absolute;right:10px;bottom:10px;z-index:5;
+ width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+ background:rgba(11,21,46,.72);color:#f5f5f6;
+ display:flex;align-items:center;justify-content:center}
+body.tb-tema .tb-mute-btn svg{width:20px;height:20px}
+body.tb-tema #dl-video-wrap{position:relative}
+@media (prefers-reduced-motion:reduce){
+ body.tb-tema .tb-bundle-track{scroll-behavior:auto}
+ body.tb-tema .tb-bundle-play,body.tb-tema .tb-bundle-dot{transition:none}
+}
