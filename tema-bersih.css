@@ -313,3 +313,49 @@ body.tb-tema .pd-crumb,body.tb-tema .pd-crumb a{color:#a7b0c4!important}
 body.tb-tema .pd-lead{color:#c7d2ea!important}
 body.tb-tema .pd-cta,body.tb-tema .pd-cta a{color:#fff!important}
 body.tb-tema .pd-card a{color:#f5f5f6!important;text-decoration-color:#af1b32}
+
+/* Detail gerak dari referensi bos (22 Des 13:18): fisika pegas halus,
+   satu fokus, bar melayang, satu aksi crimson. Flat, tanpa kaca/gradasi/flip. */
+:root{--pegas:cubic-bezier(.34,1.35,.64,1);--pegas-lembut:cubic-bezier(.22,1.15,.36,1)}
+.card{transition:transform .34s var(--pegas),filter .3s ease!important}
+.card.is-active{animation:none!important}
+.info{transition:opacity .2s ease}
+.btn,.btn-beli,.arrow,.dot,.play-btn,.flash .cta,.tb-btn,.tb-tutup,
+.bar-bawah button,#tb-bar a,#tb-bar button,#tb-fabs button,#tb-expand button,
+body.tb-tema .btn,body.tb-tema .panel,body.tb-tema .skill-card{
+ transition:transform .2s var(--pegas),background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn:active,.btn-beli:active,.tb-btn:active,.tb-tutup:active,
+body.tb-tema .btn:active{transform:scale(.96)}
+.arrow:active{transform:scale(.9)}
+.dot{transition:transform .25s var(--pegas),background-color .2s ease}
+.dot.is-on{transform:scale(1.35)}
+.bar-bawah button:active,#tb-bar a:active,#tb-bar button:active{transform:scale(.94)}
+.bar-bawah button .ikon-svg,#tb-bar .ikon-svg{transition:transform .25s var(--pegas)}
+.bar-bawah button.aktif .ikon-svg{transform:translateY(-1.5px) scale(1.08)}
+#tb-fabs button{transition:transform .22s var(--pegas)}
+#tb-fabs button:active{transform:scale(.94)}
+body.tb-tema .panel:active,body.tb-tema .skill-card:active{transform:scale(.985)}
+.tb-sheet{transition:transform .36s var(--pegas-lembut)}
+#tb-expand.on{animation:tb-naik .26s var(--pegas) both}
+.reveal{transition:opacity .45s ease,transform .45s var(--pegas-lembut)}
+/* judul hero kabur-ke-tajam sekali saat halaman dibuka */
+.hero .kicker{animation:tb-fokus .6s ease both}
+.hero h1{animation:tb-fokus .75s .06s ease both}
+.hero p.sub{animation:tb-fokus .7s .16s ease both}
+@keyframes tb-fokus{from{opacity:0;filter:blur(9px);transform:translateY(8px)}
+ to{opacity:1;filter:blur(0);transform:none}}
+/* angka bergulir: terjual + countdown */
+@keyframes tb-gulir{from{opacity:.15;transform:translateY(45%);filter:blur(2px)}
+ to{opacity:1;transform:none;filter:blur(0)}}
+.tb-gulir{display:inline-block;animation:tb-gulir .32s var(--pegas-lembut) both}
+.tb-count .tb-gulir{animation-duration:.2s}
+.info .terjual,.tb-terjual{font-variant-numeric:tabular-nums}
+.flash .tb-count{font-variant-numeric:tabular-nums}
+/* label nomor mono langkah/kategori */
+.langkah .n{font-family:"Roboto Mono",monospace!important;border-radius:10px!important;font-size:13px}
+.panel-head .num,.tb-seksi{font-family:"Roboto Mono",monospace}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1!important;transform:none!important}
+ .hero .kicker,.hero h1,.hero p.sub{opacity:1;filter:none;transform:none}
+}

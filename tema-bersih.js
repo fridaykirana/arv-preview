@@ -346,3 +346,30 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
  }).catch(function(){});
 }
 })();
+
+/* Angka bergulir halus (terjual + countdown), hormati reduced-motion. */
+(function(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ function gulir(el){
+  if(!el||el.dataset.tbGulirSibuk)return;
+  el.dataset.tbGulirSibuk="1";
+  el.classList.remove("tb-gulir");void el.offsetWidth;el.classList.add("tb-gulir");
+  setTimeout(function(){delete el.dataset.tbGulirSibuk;},360);
+ }
+ var target=".info .terjual,.tb-terjual,.flash .tb-count,.info .harga";
+ var obs=new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   var el=m.target.nodeType===1?m.target:m.target.parentElement;
+   if(el&&el.closest){var t=el.closest(target);if(t)gulir(t);}
+  });
+ });
+ function pasang(){
+  document.querySelectorAll(target).forEach(function(el){
+   if(el.dataset.tbGulir)return;el.dataset.tbGulir="1";
+   obs.observe(el,{childList:true,characterData:true,subtree:true});
+  });
+ }
+ pasang();
+ /* elemen countdown/terjual lahir belakangan (fetch katalog): pasang ulang berkala ringan */
+ var n=0,iv=setInterval(function(){pasang();if(++n>12)clearInterval(iv);},1000);
+})();
