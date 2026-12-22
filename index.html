@@ -38,17 +38,31 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 /* --- slider: pola persis hero-slider.css live (pos-l/r, rotateY, mengintip) --- */
 .stage{position:relative;height:308px;perspective:900px;margin-top:10px}
 .track{position:absolute;inset:0}
-.card{position:absolute;left:50%;top:10px;width:188px;margin-left:-94px;background:#fff;border-radius:18px;
- overflow:hidden;cursor:pointer;transition:transform .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform,filter}
+/* bingkai kartu premium: gradasi emas-hijau, glow lembut, kilau halus */
+.card{position:absolute;left:50%;top:10px;width:188px;margin-left:-94px;border-radius:20px;padding:1.5px;
+ background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 40%,rgba(61,220,151,.25));
+ overflow:hidden;cursor:pointer;transition:transform .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform,filter;
+ box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.card img.poster,.card .collage{border-radius:18px 18px 0 0}
+.card .cardname{background:linear-gradient(180deg,#ffffff,#f3f0e6);border-radius:0 0 18px 18px}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:3;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
+ transform:translateX(-120%);opacity:0}
+.card.is-active::after{animation:kilau-kartu 3.6s ease-in-out infinite}
+@keyframes kilau-kartu{0%,55%{transform:translateX(-120%);opacity:0}70%{opacity:1}90%,100%{transform:translateX(120%);opacity:0}}
 .card img.poster{display:block;width:100%;height:216px;object-fit:cover;background:#1a2420}
 .collage{display:grid;grid-template-columns:1fr 1fr 1fr;height:216px}.collage img{width:100%;height:100%;object-fit:cover;display:block}
 .card .cardname{padding:8px 10px 10px;font-weight:800;font-size:14px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
-.chip{position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);background:var(--emas);color:#111;border-radius:999px;
- font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;white-space:nowrap;overflow:hidden;z-index:2}
-.chip.flash{background:var(--merah);color:#fff}
-.chip.gratis{background:var(--hijau)}
-.card.is-active{transform:translateX(0) scale(1.04);filter:brightness(1.05) saturate(1.1);
- box-shadow:0 0 0 2px var(--emas),0 18px 34px rgba(0,0,0,.55);z-index:3;animation:melayang 3.2s ease-in-out infinite}
+.chip{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);color:#111;border-radius:999px;
+ background:linear-gradient(135deg,#f6dd9a,var(--emas) 55%,#c99a3f);
+ border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7);
+ font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;white-space:nowrap;overflow:hidden;z-index:4}
+.chip.flash{background:linear-gradient(135deg,#ff7a7e,var(--merah) 60%,#b92c31);color:#fff}
+.chip.gratis{background:linear-gradient(135deg,#8ff5c4,var(--hijau) 60%,#1d9e68)}
+.card.is-active{transform:translateX(0) scale(1.04);filter:brightness(1.05) saturate(1.1);padding:2px;
+ background:linear-gradient(155deg,#f6dd9a 0%,var(--emas) 28%,#8a6a24 52%,var(--hijau) 82%,#b9f4d6 100%);
+ box-shadow:0 0 0 1px rgba(246,221,154,.55),0 0 26px rgba(232,196,118,.38),0 0 52px rgba(61,220,151,.16),0 22px 40px rgba(0,0,0,.6);
+ z-index:3;animation:melayang 3.2s ease-in-out infinite}
 .card.pos-l1{transform:translateX(-132px) rotateY(34deg) scale(.76);filter:brightness(.55) saturate(.7);z-index:2}
 .card.pos-r1{transform:translateX(132px) rotateY(-34deg) scale(.76);filter:brightness(.55) saturate(.7);z-index:2}
 .card.pos-l2{transform:translateX(-208px) rotateY(40deg) scale(.6);filter:brightness(.4) saturate(.55);z-index:1}
