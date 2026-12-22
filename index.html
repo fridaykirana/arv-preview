@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARV Supply — Skill Video Lirik Gemini Siap Pakai</title>
-<meta name="description" content="Skill video lirik siap pakai di Gemini HP. Semua skill jalan di HP, Gemini gratis cukup, tanpa laptop, tanpa langganan.">
+<meta name="description" content="Skill video lirik siap pakai di Gemini HP. Semua skill jalan di HP, Gemini/Claude gratis cukup, tanpa laptop, tanpa langganan.">
 <link rel="icon" href="favicon.png">
 <style>
 @font-face{font-family:Archivo;src:url(premium/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -77,8 +77,10 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 .card.pos-r2{transform:translateX(208px) rotateY(-40deg) scale(.6);filter:brightness(.4) saturate(.55);z-index:1}
 .card.pos-far{transform:translateX(0) scale(.5);opacity:0;pointer-events:none;z-index:0}
 @keyframes melayang{0%,100%{margin-top:0}50%{margin-top:-5px}}
-.info{padding:2px 16px 0;text-align:center;min-height:104px}
+.info{padding:2px 16px 0;text-align:center;min-height:122px}
 .info .nama{font-size:21px;font-weight:900;line-height:1.2}
+.info .terjual{color:var(--redup);font-size:12px;margin-top:3px;font-weight:600}
+.info .terjual b{color:var(--emas);font-weight:800}
 .info .flashline{color:var(--emas);font-weight:700;font-size:13px;margin-top:3px;font-family:"Roboto Mono",monospace}
 .priceline{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .strike{color:var(--redup);text-decoration:line-through;font-size:14px}
@@ -176,9 +178,9 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
 <main>
  <section class="hero">
-  <div class="kicker">SKILL VIDEO LIRIK · GEMINI HP</div>
-  <h1>Pilih <em>skill-mu,</em><br>langsung jadi video</h1>
-  <p class="sub">Semua skill jalan di HP, Gemini gratis cukup. Tanpa laptop, tanpa langganan, tanpa aplikasi editing.</p>
+  <div class="kicker">SKILL VIDEO LIRIK · GEMINI/CLAUDE HP</div>
+  <h1>Pilih <em>skill-mu</em></h1>
+  <p class="sub">Semua skill jalan di HP, Gemini/Claude gratis cukup. Tanpa laptop, tanpa langganan, tanpa aplikasi editing. Skill VO khusus Gemini.</p>
   <div id="hero-slider"></div>
  </section>
 
@@ -270,7 +272,7 @@ function item(row,chip){
  return {id:row.id,name:row.title||row.id,poster:poster(row),video:videoSrc(row),chip:chip||"",
   price:gratis?"GRATIS":rp(row.price),
   strike:(!gratis&&row.strike_price)?rp(row.strike_price):"",
-  beli:gratis?"Ambil Gratis":"Beli — "+rp(row.price),free:gratis};
+  beli:gratis?"Ambil Gratis":"Beli — "+rp(row.price),free:gratis,sold:(row.sold_count==null?null:Number(row.sold_count))};
 }
 /* Slider generik: pola kode hero-slider.js live persis
    (posClass is-active/pos-l1/pos-r1/pos-l2/pos-r2, dots, panah, geser sentuh) */
@@ -278,7 +280,7 @@ function slider(wadah,items,opts){
  opts=opts||{};
  wadah.innerHTML=
   '<div class="stage"><div class="track"></div></div>'+
-  '<div class="info"><div class="nama"></div><div class="flashline" hidden></div>'+
+  '<div class="info"><div class="nama"></div><div class="terjual"></div><div class="flashline" hidden></div>'+
   '<div class="priceline"><span class="strike"></span><span class="harga"></span>'+
   '<a class="btn btn-detail">Lihat detail</a><a class="btn btn-beli"></a></div></div>'+
   '<div class="controls"><button class="arrow prev" aria-label="Sebelumnya">‹</button>'+
@@ -342,8 +344,18 @@ function slider(wadah,items,opts){
    return;}
   isiInfo(d);
  }
- function isiInfo(d){
+ 
+var ratingMap={};
+function teksTerjual(d){
+ if(d.sold==null||isNaN(d.sold))return "";
+ var t=d.sold.toLocaleString("id-ID")+" terjual";
+ var r=ratingMap[d.name];
+ return r?("<b>★</b> "+r.toFixed(1).replace(".",",")+" · "+t):t;
+}
+function isiInfo(d){
   wadah.querySelector(".nama").textContent=d.name;
+  var tj=wadah.querySelector(".terjual");tj.innerHTML=teksTerjual(d);tj.style.display=d.sold==null?"none":"";
+  wadah.querySelector(".info").dataset.nama=d.name;wadah.querySelector(".info").dataset.sold=(d.sold==null?"":d.sold);
   var fl=wadah.querySelector(".flashline");
   fl.hidden=!d.flash;if(d.flash)fl.textContent=d.flashline||"";
   var st=wadah.querySelector(".strike");st.textContent=d.strike||"";st.style.display=d.strike?"":"none";
@@ -436,7 +448,7 @@ function barSpy(){
 }
 window.addEventListener("scroll",function(){if(window.scrollY<240)barAktif("semua");},{passive:true});
 /* strip keunggulan */
-var kata="<span><b>SEMUA SKILL JALAN DI HP</b></span><span>GEMINI GRATIS CUKUP</span><span>TANPA LAPTOP</span><span>TANPA LANGGANAN</span><span>BAYAR QRIS</span><span>LANGSUNG UNDUH</span>";
+var kata="<span><b>SEMUA SKILL JALAN DI HP</b></span><span>GEMINI/CLAUDE GRATIS CUKUP</span><span>TANPA LAPTOP</span><span>TANPA LANGGANAN</span><span>BAYAR QRIS</span><span>LANGSUNG UNDUH</span>";
 document.getElementById("strip").innerHTML=kata+kata;
 /* status flash sale menurut jam WIB */
 function statusFlash(){
@@ -466,6 +478,19 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/shared_files?select=id,t
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
 .then(function(rows){if(rows&&rows.length){semuaRows=rows;if(!document.getElementById("cari").value)bangun(rows);}})
 .catch(function(){});
+
+/* rating nyata per skill dari ulasan pembeli (get_testimonials, sama dengan live) */
+fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
+ {method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE",Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE","Content-Type":"application/json"},body:"{}"})
+.then(function(r){return r.json();})
+.then(function(rows){if(!Array.isArray(rows))return;var agg={};
+ rows.forEach(function(r){if(!r.skill_title||!r.rating)return;
+  agg[r.skill_title]=agg[r.skill_title]||{s:0,n:0};agg[r.skill_title].s+=r.rating;agg[r.skill_title].n++;});
+ Object.keys(agg).forEach(function(k){ratingMap[k]=agg[k].s/agg[k].n;});
+ document.querySelectorAll(".info").forEach(function(info){
+  if(info.dataset.sold==="")return;
+  info.querySelector(".terjual").innerHTML=teksTerjual({name:info.dataset.nama,sold:Number(info.dataset.sold)});});
+}).catch(function(){});
 })();
 </script>
 <script src="/arv-preview/tema-bersih.js?v=tb1" defer></script></body>

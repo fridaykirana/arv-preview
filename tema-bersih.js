@@ -299,4 +299,19 @@ if(isHome){
  if(t==="loading"){var l=document.getElementById("tb-loading");
   if(l){l.classList.remove("tb-pergi");}return;}
  if(t&&document.getElementById("tb-btn-"+t))
-  setTimeout(function(){document.getElementById("tb-btn-"+t).click();},700);})();
+  setTimeout(function(){document.getElementById("tb-btn-"+t).click();},700);
+/* ---------- info terjual halaman detail ---------- */
+var mDetail=location.pathname.match(/\/katalog\/([^\/]+)\/?$/);
+if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
+ fetch(SB+"/rest/v1/shared_files?select=title,sold_count&id=eq."+encodeURIComponent(mDetail[1]),
+  {headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
+ .then(function(r){return r.json();})
+ .then(function(rows){if(!rows||!rows.length||rows[0].sold_count==null)return;
+  var h=document.querySelector("h1");if(!h||document.querySelector(".tb-terjual"))return;
+  var el=document.createElement("p");el.className="tb-terjual";
+  el.style.cssText="color:#9fb0d0;font-size:13px;font-weight:600;margin:4px 0 0";
+  el.textContent=Number(rows[0].sold_count).toLocaleString("id-ID")+" terjual";
+  h.insertAdjacentElement("afterend",el);
+ }).catch(function(){});
+}
+})();
