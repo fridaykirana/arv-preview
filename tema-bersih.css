@@ -877,3 +877,10 @@ body.tb-tema .detail-points li{background:rgba(34,51,92,.80)!important;
  .tb-parallax .lapis{transform:none!important}
  .tb-parallax .awan-jauh svg,.tb-parallax .awan-dekat svg{animation:none}
 }
+
+.bar-bawah button,#tb-bar a,#tb-bar button{flex:1 1 0!important;width:auto!important;max-width:none!important;padding:0 6px!important;transition:flex-grow .5s cubic-bezier(.34,1.3,.4,1),background-color .35s ease,color .3s ease,transform .18s ease!important}
+.bar-bawah button.aktif,#tb-bar a.aktif,#tb-bar button.terbuka,.bar-bawah button.terbuka{flex-grow:2.4!important;flex-shrink:1!important;flex-basis:0!important;width:auto!important;max-width:none!important;padding:0 6px!important}
+.bar-bawah button span:not(.titik),#tb-bar a span,#tb-bar button span{transition:max-width .5s cubic-bezier(.34,1.3,.4,1),opacity .3s ease!important}
+.tb-parallax .kota svg{height:80lvh}
+.tb-parallax .bukit-jauh svg{height:70lvh}
+@media (prefers-reduced-motion:reduce){.bar-bawah button,#tb-bar a,#tb-bar button{transition:none!important}}
