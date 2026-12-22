@@ -919,3 +919,5 @@ body.tb-tema .pay-summary,body.tb-tema .upload-form,
 body.tb-tema #download-view .btn-tutor,
 body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{
  background:rgba(34,51,92,.72)!important;backdrop-filter:blur(8px)}
+
+.cari input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
