@@ -43,14 +43,22 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
  background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 40%,rgba(61,220,151,.25));
  overflow:hidden;cursor:pointer;transition:transform .45s ease,filter .45s ease,box-shadow .45s ease;will-change:transform,filter;
  box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
-.card img.poster,.card .collage{border-radius:18px 18px 0 0}
+.card img.poster,.card video.poster,.card .collage{border-radius:18px 18px 0 0}
 .card .cardname{background:linear-gradient(180deg,#ffffff,#f3f0e6);border-radius:0 0 18px 18px}
 .card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:3;
  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
  transform:translateX(-120%);opacity:0}
 .card.is-active::after{animation:kilau-kartu 3.6s ease-in-out infinite}
 @keyframes kilau-kartu{0%,55%{transform:translateX(-120%);opacity:0}70%{opacity:1}90%,100%{transform:translateX(120%);opacity:0}}
-.card img.poster{display:block;width:100%;height:216px;object-fit:cover;background:#1a2420}
+.card img.poster,.card video.poster{display:block;width:100%;height:216px;object-fit:cover;background:#1a2420}
+.play-btn{position:absolute;right:9px;bottom:44px;z-index:5;width:38px;height:38px;border-radius:50%;cursor:pointer;
+ border:1px solid rgba(255,255,255,.65);background:rgba(10,14,13,.72);backdrop-filter:blur(6px);
+ box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+ display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease}
+.play-btn:active{transform:scale(.92)}
+.play-btn .ikon{width:0;height:0;margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.play-btn.berputar .ikon{width:11px;height:13px;margin-left:0;border:0;
+ background:linear-gradient(90deg,#fff 0 4px,transparent 4px 7px,#fff 7px 11px)}
 .collage{display:grid;grid-template-columns:1fr 1fr 1fr;height:216px}.collage img{width:100%;height:100%;object-fit:cover;display:block}
 .card .cardname{padding:8px 10px 10px;font-weight:800;font-size:14px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .chip{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);color:#111;border-radius:999px;
@@ -112,7 +120,7 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 .panel-head .count{color:var(--redup);font-size:12px;font-family:"Roboto Mono",monospace;margin-left:auto;white-space:nowrap}
 .panel .stage{height:292px}
 .panel .card{width:176px;margin-left:-88px}
-.panel .card img.poster{height:202px}
+.panel .card img.poster,.panel .card video.poster{height:202px}
 .panel .info{min-height:96px}
 .panel .info .nama{font-size:18px}
 .kosong{display:none;text-align:center;color:var(--redup);padding:26px 16px;font-size:14px}
@@ -250,9 +258,16 @@ function poster(row){
  if(p.charAt(0)==="/")p=BASE+p;
  return p;
 }
+function videoSrc(row){
+ var p=String(row.preview_path||"").replace(/^https?:\/\/(arvsupply\.vercel\.app|arv\.web\.id|arv-supply\.pages\.dev)(?=\/|$)/i,"");
+ if(!/\.gif(?=[?#]|$)/i.test(p))return null;
+ var stem=p.replace(/\.gif(?=[?#]|$).*$/i,"");
+ if(stem.charAt(0)==="/")stem=BASE+stem;
+ return {ringan:stem+"-ringan.mp4",penuh:stem+".mp4"};
+}
 function item(row,chip){
  var gratis=!row.is_paid;
- return {id:row.id,name:row.title||row.id,poster:poster(row),chip:chip||"",
+ return {id:row.id,name:row.title||row.id,poster:poster(row),video:videoSrc(row),chip:chip||"",
   price:gratis?"GRATIS":rp(row.price),
   strike:(!gratis&&row.strike_price)?rp(row.strike_price):"",
   beli:gratis?"Ambil Gratis":"Beli — "+rp(row.price),free:gratis};
@@ -276,6 +291,29 @@ function slider(wadah,items,opts){
   if(d.collage){var cg=document.createElement("div");cg.className="collage";
    d.collage.forEach(function(src){var im=document.createElement("img");im.src=BASE+src;im.alt="";im.loading="lazy";cg.appendChild(im);});
    el.appendChild(cg);}
+  else if(d.video){var v=document.createElement("video");v.className="poster";v.src=d.video.ringan;
+   v.poster=d.poster;v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";
+   v.setAttribute("aria-label",d.name);el.appendChild(v);
+   var pb=document.createElement("button");pb.type="button";pb.className="play-btn";
+   pb.setAttribute("aria-label","Putar preview "+d.name);pb.setAttribute("aria-pressed","false");
+   pb.innerHTML='<span class="ikon" aria-hidden="true"></span>';el.appendChild(pb);
+   (function(vid,btn){
+    var cobaPenuh=false;
+    vid.addEventListener("error",function(){
+     if(!cobaPenuh){cobaPenuh=true;vid.src=d.video.penuh;vid.load();
+      if(vid.dataset.niat==="1")vid.play().catch(function(){});}
+     else{btn.remove();}
+    },true);
+    vid.addEventListener("play",function(){btn.classList.add("berputar");btn.setAttribute("aria-pressed","true");});
+    vid.addEventListener("pause",function(){btn.classList.remove("berputar");btn.setAttribute("aria-pressed","false");});
+    btn.addEventListener("click",function(e){
+     e.stopPropagation();
+     if(vid.paused){document.querySelectorAll(".card video").forEach(function(o){
+       if(o!==vid){o.dataset.niat="0";o.pause();}});
+      vid.dataset.niat="1";vid.play().catch(function(){});}
+     else{vid.dataset.niat="0";vid.pause();}
+    });
+   })(v,pb);}
   else if(d.poster){var img=document.createElement("img");img.className="poster";img.src=d.poster;img.alt=d.name;img.loading="lazy";el.appendChild(img);}
   var nm=document.createElement("div");nm.className="cardname";nm.textContent=d.name;el.appendChild(nm);
   track.appendChild(el);return el;
@@ -304,7 +342,8 @@ function slider(wadah,items,opts){
   det.href=BASE+"/katalog/"+d.id;beli.href=BASE+"/katalog/"+d.id;beli.textContent=d.beli;
  }
  function renderDots(){[].slice.call(dotsWrap.children).forEach(function(dot,i){dot.classList.toggle("is-on",i===cur);});}
- function go(i){cur=(i+cards.length)%cards.length;render();}
+ function go(i){cur=(i+cards.length)%cards.length;
+  track.querySelectorAll("video").forEach(function(v){v.dataset.niat="0";v.pause();});render();}
  function poke(ms){pauseUntil=Date.now()+ms;}
  cards.forEach(function(c,i){
   c.addEventListener("click",function(){if(i===cur){location.href=BASE+"/katalog/"+items[i].id;}else{go(i);poke(9000);}});
