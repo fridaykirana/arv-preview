@@ -658,6 +658,29 @@
   });
 
   restoreVoucherChip();
+
+  /* Mode tes ?mock=1: telur beranda membuka overlay telur contoh.
+     Tanpa ini handler beranda hanya menulis "muncul sesudah pembelian"
+     karena tidak ada telur pending, jadi mock tidak bisa diketuk. */
+  if (new URLSearchParams(location.search).has("mock")) {
+    var bindMockEgg = function () {
+      var btn = document.getElementById("egg-beranda");
+      if (!btn || btn.dataset.eggMockBound) return;
+      btn.dataset.eggMockBound = "1";
+      btn.addEventListener("click", function (e) {
+        e.stopImmediatePropagation();
+        show({ kind: "paid", order_id: "mock", download_token: "mock" });
+      });
+      var st = document.getElementById("egg-beranda-status");
+      if (st) st.textContent = "Mode tes: ketuk telurnya";
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindMockEgg);
+    } else {
+      bindMockEgg();
+    }
+  }
+
   window.ARVMysteryEgg = {
     show: show, tap: onTap, close: close,
     hasPendingEgg: hasPendingEgg, openPending: openPending,

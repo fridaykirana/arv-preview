@@ -1,8 +1,8 @@
 # ARV Supply
 
-> ARV Supply adalah toko skill video lirik siap pakai untuk Gemini di https://arv.web.id. Skill-nya berupa file yang dipasang di Gemini; sesudah terpasang, pembeli mengirim lagu atau bahan lain dan Gemini membuatkan videonya sampai jadi MP4. Ada skill gratis, harga skill berbayar mulai Rp3.000, pembayaran lewat QRIS.
+> ARV Supply adalah toko skill video lirik siap pakai untuk Gemini dan Claude di https://arv.web.id. Skill-nya berupa file yang dipasang di Gemini; sesudah terpasang, pembeli mengirim lagu atau bahan lain dan Gemini membuatkan videonya sampai jadi MP4. Ada skill gratis, harga skill berbayar mulai Rp3.000, pembayaran lewat QRIS.
 
-Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pembayaran cocok, link download file skill langsung terbit. Skill gratis diunduh sesudah mengisi nama dan email serta follow TikTok @arvsupply dan X @Sayfuddd6. Cara memasang skill: unggah file skill ke chat Gemini, kirim perintah "Install skill ini", ketuk Allow kalau diminta.
+Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pembayaran cocok, link download file skill langsung terbit. Skill gratis diunduh sesudah mengisi nama dan email. Cara memasang skill: unggah file skill ke chat Gemini, kirim perintah "Install skill ini", ketuk Allow kalau diminta.
 
 ## Panduan
 - [Panduan Skill Video Lirik Gemini](https://arv.web.id/panduan): cara pakai skill di Gemini mode Tugas (tutorial 4 langkah), pilihan skill per kebutuhan, cara bayar QRIS dan unduh file, dan tanya-jawab pembeli.
