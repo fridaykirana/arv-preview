@@ -82,11 +82,13 @@ nav a{color:var(--redup)} nav a:hover{color:var(--teks)}
 .flash .judul{font-weight:900;font-size:15px;margin-top:4px}
 .flash .status{color:var(--redup);font-size:12px;margin-top:3px;line-height:1.45}
 .flash .harga{font-size:19px;margin-top:5px;display:block}
+.flash .isi{color:var(--redup);font-size:11px;margin-top:6px;line-height:1.5}
 /* pencarian */
 .cari{max-width:560px;margin:22px auto 0;padding:0 16px}
 .cari input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--teks);
  padding:13px 16px;font-size:15px;font-family:Archivo,sans-serif;outline:none}
 .cari input:focus{border-color:var(--hijau)}
+.jumlah{color:var(--redup);font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;margin-top:8px;text-align:center}
 /* panel kategori */
 .panel{padding:30px 0 6px;overflow:hidden}
 .panel-head{display:flex;align-items:baseline;gap:10px;padding:0 16px;max-width:640px;margin:0 auto}
@@ -115,6 +117,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 16px 90px;t
 footer .flinks{display:flex;gap:18px;justify-content:center;font-family:"Roboto Mono",monospace;font-size:12px;letter-spacing:.1em}
 footer a:hover{color:var(--teks)}
 
+
+.info-seksi{max-width:560px;margin:0 auto;padding:34px 16px 8px}
+.info-seksi h2{font-size:24px;font-weight:900;text-align:center}
+.info-seksi h2 em{font-family:"Playfair Display",serif;font-style:italic;color:var(--emas)}
+.kartu-info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.kartu-info strong{display:block;font-size:15px}
+.kartu-info p{color:var(--redup);font-size:13px;line-height:1.6;margin-top:4px}
+.kartu-info .tier{font-family:"Roboto Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--emas);margin-top:8px}
 /* bar bawah kategori */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .bar-bawah{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
@@ -154,19 +164,19 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <a class="flash" href="katalog/spesial-pagi">
    <div class="tag">FLASH SALE PAGI</div>
    <div class="judul">Bundle Pagi</div>
-   <div class="status" data-flash="pagi">Setiap hari 07.00–10.00 WIB</div>
+   <div class="status" data-flash="pagi">Setiap hari 07.00–10.00 WIB</div><div class="isi">Phone UI · BloodRed · Keyglow</div>
    <span class="harga">Rp9.800</span>
   </a>
   <a class="flash" href="katalog/spesial-minggu">
    <div class="tag">FLASH SALE MALAM</div>
    <div class="judul">Bundle Malam</div>
-   <div class="status" data-flash="malam">Setiap hari 18.00–22.00 WIB</div>
+   <div class="status" data-flash="malam">Setiap hari 18.00–22.00 WIB</div><div class="isi">Lirik Coding · Dynamic Island · 3D Social</div>
    <span class="harga">Rp9.800</span>
   </a>
  </section>
 
  <div class="cari" id="katalog">
-  <input id="cari" type="search" placeholder="Cari skill…" aria-label="Cari skill">
+  <input id="cari" type="search" placeholder="Cari skill…" aria-label="Cari skill"><p class="jumlah" id="jumlah"></p>
  </div>
  <div id="panels"></div>
  <p class="kosong" id="kosong">Tidak ada skill yang cocok. Coba kata lain.</p>
@@ -176,6 +186,26 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="langkah"><div class="n">1</div><div><strong>Pilih skill</strong><p>Geser panel kategori, ketuk kartu buat lihat contoh dan detailnya.</p></div></div>
   <div class="langkah"><div class="n">2</div><div><strong>Bayar QRIS</strong><p>Checkout langsung di toko ini, QR tampil, bayar dari e-wallet atau m-banking apa pun.</p></div></div>
   <div class="langkah"><div class="n">3</div><div><strong>Unduh dan pakai</strong><p>Berkas skill langsung bisa diunduh, pasang di Gemini HP, buat video pertamamu.</p></div></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Telur <em>Misteri</em></h2>
+  <div class="kartu-info"><strong>Berkesempatan dapat voucher skill</strong>
+  <p>Setiap pembelian berkesempatan membuka Telur Misteri dan mendapat voucher potongan untuk skill tertentu. Voucher yang kamu dapat muncul di Peti.</p>
+  <p class="tier">COMMON · RARE · EPIC · LEGENDARY</p></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Apa itu <em>ARV Supply?</em></h2>
+  <div class="kartu-info"><strong>Toko skill video lirik untuk Gemini</strong>
+  <p>Skill berupa berkas yang dipasang di Gemini. Sesudah terpasang, kirim lagu dan Gemini membuatkan video liriknya sampai jadi MP4. Ada skill gratis, harga berbayar mulai Rp3.000, bayar lewat QRIS.</p></div>
+  <div class="kartu-info"><strong>Ada skill gratis?</strong>
+  <p>Ada: Lirik Coding JJ dan Year-End Credits Recap 2026. Unduh gratis sesudah mengisi nama dan email serta follow TikTok @arvsupply dan X @Sayfuddd6.</p></div>
+  <div class="kartu-info"><strong>Skill dipakai di aplikasi apa?</strong>
+  <p>Di Gemini: unggah berkas skill ke chat Gemini, kirim perintah "Install skill ini", ketuk Allow kalau diminta, lalu kirim lagu atau bahanmu.</p></div>
+ </section>
+ <section class="info-seksi reveal">
+  <h2>Butuh skill <em>lain?</em></h2>
+  <div class="kartu-info"><strong>Request skill baru</strong>
+  <p>Punya ide skill yang mau dibagikan atau dibuatkan tutorialnya? DM langsung lewat TikTok <a href="https://www.tiktok.com/@arvsupply" style="color:var(--hijau);font-weight:800">@arvsupply</a>.</p></div>
  </section>
 </main>
 <footer>
@@ -284,7 +314,7 @@ function slider(wadah,items,opts){
  render(true);
  return {go:go,cur:function(){return cur;}};
 }
-function bangun(rows){
+function bangun(rows){document.getElementById("jumlah").textContent=rows.length?rows.length+" SKILL DI KATALOG":"";
  /* hero otomatis: aturan sama hero-slider.js live */
  var byNew=rows.slice();
  var bySold=rows.slice().sort(function(a,b){return (b.sold_count||0)-(a.sold_count||0);});
