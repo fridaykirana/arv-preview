@@ -182,7 +182,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb11">
+<link rel="stylesheet" href="/arv-preview/tema-bersih.css?v=tb12">
 <style id="flat-navy-crimson">
 /* FLAT Navy Crimson (varian B pilihan bos): dongker #1a2a4f, off-white #f5f5f6,
    crimson #af1b32 aksen hemat. Tanpa gradasi/glow generik. */
@@ -461,14 +461,45 @@ function isiInfo(d){
  });
  wadah.querySelector(".next").addEventListener("click",function(){manual(cur+1);});
  wadah.querySelector(".prev").addEventListener("click",function(){manual(cur-1);});
- var stage=wadah.querySelector(".stage"),sx=null;
- stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;clearTimeout(autoTimer);},{passive:true});
- stage.addEventListener("touchend",function(e){
-  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
-  if(Math.abs(dx)>36){geserTerakhir=Date.now();manual(cur+(dx<0?1:-1));}
-  else jadwalAuto(9000);
- },{passive:true});
- stage.addEventListener("touchcancel",function(){sx=null;jadwalAuto(9000);},{passive:true});
+ /* Bos 14:26: geser gampang di jari — ambang rendah, kartu mengikuti jari
+    real-time, snap pegas, flick cepat diterima, gulir vertikal tetap jalan. */
+ var stage=wadah.querySelector(".stage"),drag=null;
+ stage.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:0,aktif:false,
+        t0:performance.now(),lx:e.clientX,lt:performance.now(),vx:0};
+  clearTimeout(autoTimer);
+ });
+ stage.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.aktif){
+   if(Math.abs(dx)<6)return;
+   if(Math.abs(dy)>Math.abs(dx)*1.4){drag=null;jadwalAuto(9000);return;}
+   drag.aktif=true;stage.classList.add("sedang-geser");
+   try{stage.setPointerCapture(e.pointerId);}catch(_){}
+  }
+  e.preventDefault();
+  var now=performance.now();
+  if(now>drag.lt){drag.vx=(e.clientX-drag.lx)/(now-drag.lt);drag.lx=e.clientX;drag.lt=now;}
+  drag.dx=dx;
+  stage.style.setProperty("--drag",(dx*.88)+"px");
+ },{passive:false});
+ function lepasDrag(e,batal){
+  if(!drag||e.pointerId!==drag.id)return;
+  var d=drag;drag=null;
+  stage.classList.remove("sedang-geser");
+  stage.style.setProperty("--drag","0px");
+  if(d.aktif&&Math.abs(d.dx)>8)geserTerakhir=Date.now();
+  var dur=performance.now()-d.t0,vxAll=dur>0?d.dx/dur:0;
+  var flick=(Math.abs(d.vx)>.18||Math.abs(vxAll)>.22)&&Math.abs(d.dx)>8;
+  if(!batal&&d.aktif&&(Math.abs(d.dx)>16||flick)){
+   var arah=(d.dx<0?1:-1);
+   manual(cur+arah);
+  }else jadwalAuto(9000);
+ }
+ stage.addEventListener("pointerup",function(e){lepasDrag(e,false);});
+ stage.addEventListener("pointercancel",function(e){lepasDrag(e,true);});
  if(wadah._hancurkan)wadah._hancurkan();
  wadah._hancurkan=function(){clearTimeout(autoTimer);};
  render();jadwalAuto(4000);
@@ -578,5 +609,5 @@ fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/rest/v1/rpc/get_testimonials",
 }).catch(function(){});
 })();
 </script>
-<script src="/arv-preview/tema-bersih.js?v=tb11" defer></script></body>
+<script src="/arv-preview/tema-bersih.js?v=tb12" defer></script></body>
 </html>

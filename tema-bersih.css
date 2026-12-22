@@ -469,7 +469,7 @@ div:has(>.stage){position:relative}
 .card::after{display:none!important}
 .card img.poster,.card video.poster,.card .collage{border:0!important;outline:0!important}
 .info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline{
- -webkit-text-stroke:.4px rgba(0,0,0,.45);paint-order:stroke fill}
+ -webkit-text-stroke:0}
 .info .nama{padding-left:2px}
 .info .terjual{line-height:1.35}
 .priceline{margin-top:9px!important}
@@ -500,9 +500,49 @@ div:has(>.stage){position:relative}
    terbaca jelas di poster terang ramai, tetap tanpa panel navy. */
 .info{text-shadow:0 1px 3px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.92),0 3px 22px rgba(0,0,0,.85),0 0 34px rgba(0,0,0,.6)!important}
 .info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline{
- -webkit-text-stroke:.55px rgba(0,0,0,.6);paint-order:stroke fill}
+ -webkit-text-stroke:0}
 
 /* Bos 22 Des: sisa tumpang tindih kartu besar — Peti menyingkir saat akan
    menyentuh tombol Beli kartu, pill pasang di atas bar bawah kiri. */
 #tb-fabs{transition:transform .28s var(--pegas,ease),opacity .22s ease}
 #tb-fabs.menghindar{transform:translateY(72px);opacity:0;pointer-events:none}
+
+/* Bos 14:26: bayangan tulisan putih ditebalkan, terbaca di poster terang;
+   geser kartu gampang: mengikuti jari, area sentuh penuh. */
+.info{text-shadow:0 2px 18px rgba(0,0,0,.96),0 0 34px rgba(0,0,0,.92),0 8px 54px rgba(0,0,0,.88),0 1px 9px rgba(0,0,0,.92)!important;pointer-events:none}
+.info a{pointer-events:auto}
+.info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline{
+ -webkit-text-stroke:0;
+ filter:drop-shadow(0 5px 20px rgba(0,0,0,.88))}
+.stage{touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+.card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card img.poster,.card video.poster{-webkit-user-drag:none;pointer-events:none}
+.card.is-active{transform:translateX(var(--drag,0px)) scale(1)!important}
+.card.pos-l1{transform:translateX(calc(-56px + var(--drag,0px))) scale(.93)!important}
+.card.pos-r1{transform:translateX(calc(56px + var(--drag,0px))) scale(.93)!important}
+.card.pos-l2{transform:translateX(calc(-94px + var(--drag,0px))) scale(.87)!important}
+.card.pos-r2{transform:translateX(calc(94px + var(--drag,0px))) scale(.87)!important}
+.stage.sedang-geser .card{transition:none!important}
+
+/* Bos 14:28: Peti stabil sebaris bar bawah kanan, tidak hilang/menyingkir,
+   tidak menimpa Beli; bar dipersempit memberi ruang Peti. */
+.bar-bawah{right:116px!important}
+#tb-bar{right:116px!important}
+#tb-fabs{left:auto!important;right:10px!important;width:98px!important;
+ bottom:calc(24px + env(safe-area-inset-bottom))!important;opacity:1!important;
+ transform:none!important;pointer-events:auto!important}
+#tb-fabs button{width:98px;justify-content:center}
+/* Bos 14:28: tutup sheet = backdrop+blur hilang total, layar jernih.
+   backdrop-filter tetap bekerja walau opacity 0 di sebagian browser,
+   jadi visibility + backdrop-filter dimatikan saat tidak terbuka. */
+.tb-scrim{visibility:hidden;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ transition:opacity .3s ease,visibility 0s linear .3s!important}
+.tb-scrim.on{visibility:visible;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+ transition:opacity .3s ease!important}
+.tb-sheet{visibility:hidden;transition:transform .38s cubic-bezier(.32,.72,.24,1),visibility 0s linear .38s!important}
+.tb-sheet.on{visibility:visible;transition:transform .36s var(--pegas-lembut)!important}
+
+/* Bos 14:29: countdown stabil, lebar tetap tabular, tanpa animasi kedip. */
+.flash .tb-count{font-variant-numeric:tabular-nums!important;letter-spacing:0;
+ min-width:22ch;white-space:nowrap;animation:none!important;transition:none!important}

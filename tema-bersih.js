@@ -56,12 +56,12 @@ function buatSheet(id,html){
  s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
  s.innerHTML='<button type="button" class="tb-tutup" aria-label="Tutup">✕</button>'+html;
  document.body.appendChild(s);sheets[id]=s;
- s.querySelector(".tb-tutup").addEventListener("click",tutupSemua);
+ s.querySelector(".tb-tutup").addEventListener("click",function(){tutupSemua();});
  return s;
 }
 function buka(id){if(typeof tutupExpand==="function")tutupExpand();tutupSemua(true);scrim.classList.add("on");sheets[id].classList.add("on");}
 function tutupSemua(keepScrim){Object.keys(sheets).forEach(function(k){sheets[k].classList.remove("on");});
- if(!keepScrim)scrim.classList.remove("on");}
+ if(keepScrim!==true)scrim.classList.remove("on");}
 scrim.addEventListener("click",function(){tutupSemua();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")tutupSemua();});
 
@@ -293,25 +293,28 @@ if(isHome){
   var count=document.createElement("span");count.className="tb-count";
   var stok=document.createElement("span");stok.className="tb-stok";
   kartu.appendChild(count);kartu.appendChild(stok);
+  var ivLokal=null;
+  function tulisCount(teks){if(count.textContent!==teks)count.textContent=teks;}
   (function(){var akhir=pagi?10:22,mulai=pagi?7:18;
    function tickLokal(){var w=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
     var jj=qjam!==null?parseFloat(qjam):w.getHours()+w.getMinutes()/60+w.getSeconds()/3600;
     var sisa=buka?(akhir-jj)*3600:((jj<mulai?mulai:mulai+24)-jj)*3600;
     sisa=Math.max(0,Math.floor(sisa));
-    count.textContent=(buka?"Berakhir dalam ":"Dibuka lagi dalam ")+
-     String(Math.floor(sisa/3600)).padStart(2,"0")+":"+String(Math.floor(sisa%3600/60)).padStart(2,"0")+":"+String(sisa%60).padStart(2,"0");}
-   tickLokal();if(qjam===null)setInterval(tickLokal,1000);})();
+    tulisCount((buka?"Berakhir dalam ":"Dibuka lagi dalam ")+
+     String(Math.floor(sisa/3600)).padStart(2,"0")+":"+String(Math.floor(sisa%3600/60)).padStart(2,"0")+":"+String(sisa%60).padStart(2,"0"));}
+   tickLokal();if(qjam===null)ivLokal=setInterval(tickLokal,1000);})();
   fetch(SB+url,{headers:{apikey:ANON,Authorization:"Bearer "+ANON}})
   .then(function(r){return r.json();}).then(function(d){
    if(!d||typeof d.remaining!=="number")return;
    stok.textContent="Sisa "+d.remaining+"/"+d.limit;
    if(qjam===null){kartu.classList.toggle("is-on",!!d.open);kartu.classList.toggle("is-off",!d.open);}
+   if(ivLokal){clearInterval(ivLokal);ivLokal=null;}
    var target=new Date(d.open?d.window_close_at:d.next_open_at).getTime();
    function tick(){
     var sisa=Math.max(0,target-Date.now());
     var j=Math.floor(sisa/3600000),m=Math.floor(sisa%3600000/60000),dt=Math.floor(sisa%60000/1000);
-    count.textContent=(kartu.classList.contains("is-on")?"Berakhir dalam ":"Dibuka lagi dalam ")+
-     String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(dt).padStart(2,"0");
+    tulisCount((kartu.classList.contains("is-on")?"Berakhir dalam ":"Dibuka lagi dalam ")+
+     String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(dt).padStart(2,"0"));
    }
    tick();setInterval(tick,1000);
   }).catch(function(){});
@@ -356,7 +359,7 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
   el.classList.remove("tb-gulir");void el.offsetWidth;el.classList.add("tb-gulir");
   setTimeout(function(){delete el.dataset.tbGulirSibuk;},360);
  }
- var target=".info .terjual,.tb-terjual,.flash .tb-count,.info .harga";
+ var target=".info .terjual,.tb-terjual,.info .harga";
  var obs=new MutationObserver(function(muts){
   muts.forEach(function(m){
    var el=m.target.nodeType===1?m.target:m.target.parentElement;
@@ -406,24 +409,4 @@ if(mDetail&&mDetail[1]!=="spesial-minggu"&&mDetail[1]!=="spesial-pagi"){
   row.scrollIntoView({behavior:"smooth",block:"nearest"});
   cari.focus({preventScroll:true});
  });
-})();
-
-/* Peti jangan menyentuh tombol Beli kartu besar: cek tumpang tindih nyata
-   tiap gulir/ubah ukuran, Peti menyingkir hanya saat akan bersentuhan. */
-(function(){
- var fabs=document.getElementById("tb-fabs");if(!fabs)return;
- var jadwal=false;
- function cek(){
-  jadwal=false;
-  var r=fabs.getBoundingClientRect(),sentuh=false;
-  document.querySelectorAll(".btn-beli").forEach(function(b){
-   if(sentuh)return;var q=b.getBoundingClientRect();
-   if(q.width&&r.left<q.right+8&&r.right>q.left-8&&r.top<q.bottom+8&&r.bottom>q.top-8)sentuh=true;
-  });
-  fabs.classList.toggle("menghindar",sentuh);
- }
- function minta(){if(!jadwal){jadwal=true;requestAnimationFrame(cek);}}
- addEventListener("scroll",minta,{passive:true});
- addEventListener("resize",minta);
- setInterval(minta,700);minta();
 })();
