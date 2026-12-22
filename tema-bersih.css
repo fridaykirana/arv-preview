@@ -840,19 +840,19 @@ body,body.tb-tema{background:transparent!important}
 .tb-parallax{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
  background:radial-gradient(46% 30% at 82% 8%,rgba(245,240,220,.34),rgba(245,240,220,0) 70%),
   linear-gradient(180deg,#24376e 0%,#1d2f60 34%,#1a2a4f 62%,#131f40 100%)}
-.tb-parallax .lapis{position:absolute;left:-6%;right:-6%;bottom:-3vh;will-change:transform}
-.tb-parallax .langit{top:0;bottom:auto;height:62vh;filter:blur(.8px);opacity:1}
-.tb-parallax .awan-jauh{top:1vh;bottom:auto;filter:blur(5px);opacity:.80}
-.tb-parallax .awan-dekat{top:11vh;bottom:auto;filter:blur(2.5px);opacity:.62}
+.tb-parallax .lapis{position:absolute;left:-6%;right:-6%;bottom:-22lvh;will-change:transform}
+.tb-parallax .langit{top:0;bottom:auto;height:62lvh;filter:blur(.8px);opacity:1}
+.tb-parallax .awan-jauh{top:1lvh;bottom:auto;filter:blur(5px);opacity:.80}
+.tb-parallax .awan-dekat{top:11lvh;bottom:auto;filter:blur(2.5px);opacity:.62}
 .tb-parallax .bukit-jauh{filter:blur(3px);opacity:.96}
 .tb-parallax .kota{filter:blur(1.2px);opacity:1}
 .tb-parallax .bukit-dekat{opacity:1}
 .tb-parallax svg{display:block;width:112%;height:auto}
-.tb-parallax .awan-jauh svg{height:19vh}
-.tb-parallax .awan-dekat svg{height:17vh}
-.tb-parallax .bukit-jauh svg{height:38vh}
-.tb-parallax .kota svg{height:33vh}
-.tb-parallax .bukit-dekat svg{height:21vh}
+.tb-parallax .awan-jauh svg{height:19lvh}
+.tb-parallax .awan-dekat svg{height:17lvh}
+.tb-parallax .bukit-jauh svg{height:63lvh}
+.tb-parallax .kota svg{height:67lvh}
+.tb-parallax .bukit-dekat svg{height:43lvh}
 /* Papercut jangan ketutup kartu (bos 22 Des 16:57): panel/kartu semi
    transparan lembut + blur kaca tipis, latar terlihat di sela dan
    menembus kartu, teks tetap di atas panel gelap yang terbaca. */
