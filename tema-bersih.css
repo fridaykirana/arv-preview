@@ -976,3 +976,25 @@ body.tb-tema #dl-video-wrap{position:relative}
  
  body.tb-tema .tb-bundle-play,body.tb-tema .tb-bundle-dot{transition:none}
 }
+
+/* Bos 22 Des 18:09: poster putih Keyflow membuat nama+harga overlay
+   tidak kelihatan. Bayangan soft menyebar diperkuat berlapis-lapis
+   (blur besar, tanpa text-stroke/outline dan tanpa panel latar),
+   supaya teks putih terbaca di poster paling terang sekalipun. */
+.info,body.tb-tema .tb-bundle-info{
+ text-shadow:
+  0 0 5px rgba(4,9,26,.98),0 0 5px rgba(4,9,26,.98),
+  0 0 10px rgba(4,9,26,.97),0 0 10px rgba(4,9,26,.95),
+  0 0 18px rgba(4,9,26,.94),0 0 18px rgba(4,9,26,.9),
+  0 3px 28px rgba(4,9,26,.92),0 0 44px rgba(4,9,26,.86),
+  0 8px 64px rgba(4,9,26,.78)!important}
+.info .nama,.info .harga,.info .terjual,.info .strike,.info .flashline,
+body.tb-tema .tb-bundle-nama,body.tb-tema .tb-bundle-strike{
+ -webkit-text-stroke:0;
+ filter:drop-shadow(0 0 6px rgba(4,9,26,.96))
+        drop-shadow(0 2px 14px rgba(4,9,26,.94))
+        drop-shadow(0 4px 30px rgba(4,9,26,.88))}
+.info .nama,.info .harga,body.tb-tema .tb-bundle-nama{color:#fff!important}
+.info .strike,body.tb-tema .tb-bundle-strike{color:#eef2fb!important}
+.info .btn-beli,.info .btn-detail,body.tb-tema .tb-bundle-beli,
+body.tb-tema .tb-bundle-termasuk{text-shadow:none!important;filter:none}
