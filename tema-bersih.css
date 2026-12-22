@@ -923,27 +923,41 @@ body.tb-tema #download-view .voucher-row button,body.tb-tema #btn-voucher{
 /* Searchbar: ikon kaca pembesar, jadi X saat mengetik (bos 22 Des 17:36) */
 .cari input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 
-/* Slider detail flash sale (bos 22 Des 17:50): isi bundle geser satu
-   kartu besar, tidak bertumpuk ke bawah. */
-body.tb-tema .tb-bundle-slider{margin:0 0 14px}
-body.tb-tema .tb-bundle-track{display:flex;gap:12px;overflow-x:auto;
- scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
- scrollbar-width:none;padding:2px 2px 6px}
-body.tb-tema .tb-bundle-track::-webkit-scrollbar{display:none}
-body.tb-tema .tb-bundle-track .bundle-skill-card{flex:0 0 88%;scroll-snap-align:center;
- margin:0!important;transform:none!important}
-body.tb-tema .tb-bundle-track .bundle-skill-art{position:relative;background:#0b152e}
-body.tb-tema .tb-bundle-video{width:100%;height:340px;object-fit:cover;
- object-position:50% 25%;display:block;background:#0b152e}
-body.tb-tema .tb-bundle-play{position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
+/* Slider detail flash sale kayak halaman utama (bos 18:01): kartu
+   besar tengah min(79vw,330px), tetangga nyempil belakang, overlay
+   nama+harga+tombol di kartu, dots+panah sama beranda. Kartu aktif
+   utuh di dalam layar (margin kiri-kanan sisa), tidak kepotong tepi. */
+body.tb-tema .tb-bundle-slider{margin:0 0 14px;overflow:hidden}
+body.tb-tema .tb-bundle-stage{position:relative;height:398px;perspective:900px;touch-action:pan-y}
+body.tb-tema .tb-bundle-stage .bundle-skill-card{position:absolute;left:50%;top:10px;
+ width:min(79vw,330px);margin:0 0 0 calc(min(79vw,330px)/-2)!important;
+ border-radius:28px!important;padding:0!important;overflow:hidden;cursor:pointer;
+ background:#0b152e!important;box-shadow:0 18px 40px rgba(0,0,0,.5);will-change:transform,filter}
+body.tb-tema .tb-bundle-stage .bundle-skill-art{position:relative;background:#0b152e}
+body.tb-tema .tb-bundle-video{width:100%;height:374px;object-fit:cover;
+ object-position:50% 25%;display:block;background:#0b152e;border-radius:28px}
+body.tb-tema .tb-bundle-play{position:absolute;right:12px;top:12px;z-index:6;
+ width:44px;height:44px;border-radius:50%;
  border:0;background:rgba(11,21,46,.72);color:#f5f5f6;cursor:pointer;
  display:flex;align-items:center;justify-content:center;
  transition:opacity .25s ease,transform .25s ease}
-body.tb-tema .tb-bundle-play .ikon{width:0;height:0;margin-left:4px;
- border-top:10px solid transparent;border-bottom:10px solid transparent;
- border-left:16px solid currentColor}
+body.tb-tema .tb-bundle-play .ikon{width:0;height:0;margin-left:3px;
+ border-top:8px solid transparent;border-bottom:8px solid transparent;
+ border-left:13px solid currentColor}
 body.tb-tema .tb-bundle-play.berputar{opacity:0;pointer-events:none}
+body.tb-tema .tb-bundle-info{position:absolute;left:0;right:0;bottom:0;z-index:7;
+ padding:12px 16px 14px;color:#f5f5f6;pointer-events:none;
+ text-shadow:0 2px 18px rgba(0,0,0,.96),0 0 34px rgba(0,0,0,.92),0 8px 54px rgba(0,0,0,.88)}
+body.tb-tema .tb-bundle-nama{font-size:21px;font-weight:900;line-height:1.2}
+body.tb-tema .tb-bundle-priceline{display:flex;gap:10px;align-items:center;margin-top:4px}
+body.tb-tema .tb-bundle-strike{color:#d6deee;text-decoration:line-through;font-size:14px}
+body.tb-tema .tb-bundle-termasuk{background:#af1b32;color:#fff;font-weight:800;
+ font-size:12px;padding:3px 10px;border-radius:999px;text-shadow:none}
+body.tb-tema .tb-bundle-beli{pointer-events:auto;display:block;width:100%;margin-top:10px;
+ border:0;border-radius:999px;padding:13px 16px;background:#af1b32;color:#fff;
+ font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;cursor:pointer;
+ text-shadow:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+body.tb-tema .tb-bundle-beli:active{transform:scale(.98)}
 body.tb-tema .tb-bundle-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
 body.tb-tema .tb-bundle-arrow{width:38px;height:38px;border-radius:50%;border:0;
  background:rgba(34,51,92,.85);color:#f5f5f6;font-size:22px;line-height:1;cursor:pointer}
@@ -959,6 +973,6 @@ body.tb-tema .tb-mute-btn{position:absolute;right:10px;bottom:10px;z-index:5;
 body.tb-tema .tb-mute-btn svg{width:20px;height:20px}
 body.tb-tema #dl-video-wrap{position:relative}
 @media (prefers-reduced-motion:reduce){
- body.tb-tema .tb-bundle-track{scroll-behavior:auto}
+ 
  body.tb-tema .tb-bundle-play,body.tb-tema .tb-bundle-dot{transition:none}
 }
