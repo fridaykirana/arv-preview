@@ -833,18 +833,43 @@ body.tb-tema .fs-capsule::before{display:none!important;content:none!important}
 /* Latar papercut malam DOF parallax (bos 22 Des 16:45-16:47): langit,
    bulan/bintang, awan berlapis, siluet bukit/kota bertingkat. Lapisan jauh
    blur lembut, dekat lebih tajam, gerak beda kecepatan, kontras teks aman. */
-html{background:#101a36}
-body.tb-tema{background:transparent!important}
+html{background:#16244a}
+/* Body wajib transparan: latar opak body menutup .tb-parallax (z-index:-1)
+   total — itu sebab papercut tidak kelihatan sama sekali di HP bos. */
+body,body.tb-tema{background:transparent!important}
 .tb-parallax{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
- background:linear-gradient(180deg,#101a36 0%,#16244a 46%,#1a2a4f 78%,#141f3d 100%)}
-.tb-parallax .lapis{position:absolute;left:-6%;right:-6%;bottom:-4vh;will-change:transform}
-.tb-parallax .langit{top:0;bottom:auto;height:52vh;filter:blur(1.6px);opacity:.9}
-.tb-parallax .awan-jauh{top:4vh;bottom:auto;filter:blur(7px);opacity:.5}
-.tb-parallax .awan-dekat{top:15vh;bottom:auto;filter:blur(3px);opacity:.42}
-.tb-parallax .bukit-jauh{filter:blur(4px);opacity:.75}
-.tb-parallax .kota{filter:blur(1.8px);opacity:.9}
+ background:radial-gradient(46% 30% at 82% 8%,rgba(245,240,220,.34),rgba(245,240,220,0) 70%),
+  linear-gradient(180deg,#24376e 0%,#1d2f60 34%,#1a2a4f 62%,#131f40 100%)}
+.tb-parallax .lapis{position:absolute;left:-6%;right:-6%;bottom:-3vh;will-change:transform}
+.tb-parallax .langit{top:0;bottom:auto;height:62vh;filter:blur(.8px);opacity:1}
+.tb-parallax .awan-jauh{top:1vh;bottom:auto;filter:blur(5px);opacity:.80}
+.tb-parallax .awan-dekat{top:11vh;bottom:auto;filter:blur(2.5px);opacity:.62}
+.tb-parallax .bukit-jauh{filter:blur(3px);opacity:.96}
+.tb-parallax .kota{filter:blur(1.2px);opacity:1}
 .tb-parallax .bukit-dekat{opacity:1}
 .tb-parallax svg{display:block;width:112%;height:auto}
+.tb-parallax .awan-jauh svg{height:19vh}
+.tb-parallax .awan-dekat svg{height:17vh}
+.tb-parallax .bukit-jauh svg{height:38vh}
+.tb-parallax .kota svg{height:33vh}
+.tb-parallax .bukit-dekat svg{height:21vh}
+/* Papercut jangan ketutup kartu (bos 22 Des 16:57): panel/kartu semi
+   transparan lembut + blur kaca tipis, latar terlihat di sela dan
+   menembus kartu, teks tetap di atas panel gelap yang terbaca. */
+header{background:rgba(26,42,79,.84)!important;backdrop-filter:blur(10px)}
+.strip{background:rgba(22,36,66,.72)!important}
+/* Latar padat tiap section dihilangkan (bos 22 Des 16:57): papercut
+   terlihat menerus di seluruh halaman, hanya kartu yang semi transparan. */
+section,.hero,.panel,.panel[data-cat]{background:transparent!important;
+ backdrop-filter:none!important}
+.kartu-info,.langkah,.kp-kartu,.flash{backdrop-filter:blur(8px)}
+.kartu-info,.langkah,.kp-kartu{background:rgba(34,51,92,.80)!important}
+.flash{background:rgba(34,51,92,.82)!important}
+body.tb-tema section{background:transparent!important}
+body.tb-tema .bundle-card,body.tb-tema .bundle-detail-extra,
+body.tb-tema .contact-band,body.tb-tema .search-box,body.tb-tema .fb-testi,
+body.tb-tema .detail-points li{background:rgba(34,51,92,.80)!important;
+ backdrop-filter:blur(8px)}
 .tb-parallax .awan-jauh svg{animation:tbAwan 95s linear infinite alternate}
 .tb-parallax .awan-dekat svg{animation:tbAwan 60s linear infinite alternate-reverse}
 @keyframes tbAwan{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
