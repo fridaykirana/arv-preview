@@ -1882,3 +1882,20 @@ html.tema-siang #paid-note input{background:#fffef9!important;color:#0b1626!impo
 html.tema-siang #paid-note div[style*="color:#b3261e"]{color:#a8121b!important}
 #dl-countdown{color:#ff7488!important}
 html.tema-siang #dl-countdown{color:#a8121b!important}
+/* Kontras putaran 4: sheet Bantuan/Masukan/Chat navy teks krem di
+   kedua tema, panel telur, tiket foil lebih terang, ringkasan siang. */
+#tb-bantuan h3,#tb-masukan h3,#tb-chat h3{color:#f1efe8!important}
+#tb-bantuan .tb-tutup,#tb-masukan .tb-tutup,#tb-chat .tb-tutup{
+ color:#f1efe8!important;border-color:#f1efe8!important}
+#tb-bantuan .tb-sub,#tb-masukan .tb-sub,#tb-chat .tb-sub,
+#tb-rate-lbl,#tb-masukan .tb-label span{color:#c7d2ea!important}
+#tb-bantuan .tb-faq button,#tb-bantuan .tb-faq button span,
+#tb-bantuan .tb-btn{color:#f1efe8!important}
+#tb-bintang button{color:#c7d2ea!important}
+#tb-fb-msg::placeholder{color:#c7d2ea!important;opacity:1!important}
+.egg-panel h3,#egg-title{color:#f1efe8!important}
+#egg-ticket-in{background:linear-gradient(135deg,rgba(255,255,255,.80),
+ rgba(255,255,255,.64) 55%,rgba(255,255,255,.80))!important}
+.egg-tk-note,.egg-tk-exp{opacity:1!important}
+html.tema-siang #paid-note>div>b{color:#0b1626!important}
+html.tema-siang #paid-note div[style*="background:#13233a"] b{color:#f1efe8!important}
