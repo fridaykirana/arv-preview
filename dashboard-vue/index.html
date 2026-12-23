@@ -82,6 +82,56 @@ td{padding:10px 6px;border-bottom:1px solid rgba(245,245,246,.07);vertical-align
  table{font-size:12.5px}
  .hide-m{display:none}
 }
+
+/* kanan-kiri: bagian aktif lebar, tidak aktif satu tombol vertikal di sisinya */
+.switcher{display:flex;gap:10px;align-items:stretch;margin-top:14px}
+.bagian{flex:1 1 auto;min-width:0;border-radius:16px;padding:12px 10px;border:1px solid var(--line);animation:melebar .35s ease}
+@keyframes melebar{from{opacity:.35;transform:scaleX(.96)}to{opacity:1;transform:none}}
+.bagian.toko{background:linear-gradient(165deg,rgba(175,27,50,.34),rgba(34,51,92,.92) 62%);border-color:rgba(217,43,71,.55)}
+.bagian.pay{background:linear-gradient(165deg,rgba(47,191,113,.28),rgba(34,51,92,.92) 62%);border-color:rgba(47,191,113,.5)}
+.bagian h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px 9px;display:flex;align-items:center;gap:7px}
+.bagian h3 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bagian.toko h3{color:#ffb3c0}.bagian.toko h3 i{background:var(--crim2);box-shadow:0 0 0 4px rgba(217,43,71,.2)}
+.bagian.pay h3{color:#9df0c2}.bagian.pay h3 i{background:var(--ok);box-shadow:0 0 0 4px rgba(47,191,113,.2)}
+.bagian .nav button.on.toko{background:var(--crim);color:#fff}
+.bagian .nav button.on.pay{background:#177a45;color:#fff}
+.sisi{flex:0 0 54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 0;min-height:190px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sisi.toko{background:linear-gradient(180deg,#c2223e,#7d1224)}
+.sisi.pay{background:linear-gradient(180deg,#22a862,#0f5c33)}
+.sisi:active{filter:brightness(1.15)}
+.sisi .tegak{writing-mode:vertical-rl;letter-spacing:.2em;font-weight:800;text-transform:uppercase;font-size:13px}
+.sisi .panah{font-size:19px;line-height:1}
+.sisi .mini{font-size:10.5px;opacity:.85;writing-mode:vertical-rl;letter-spacing:.08em}
+.keluar{width:100%;margin-top:12px;text-align:left;padding:10px 12px;border-radius:10px;color:var(--mut);min-height:44px;border:1px solid var(--line)}
+/* ringkasan lebih hidup */
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--panel2)}
+.card.a-crim::before{background:linear-gradient(90deg,var(--crim),var(--crim2))}
+.card.a-ok::before{background:linear-gradient(90deg,#177a45,var(--ok))}
+.card.a-warn::before{background:linear-gradient(90deg,#c98a12,var(--warn))}
+.card.a-blue::before{background:linear-gradient(90deg,#2b5ea7,#5aa2f0)}
+.card.a-crim{background:linear-gradient(160deg,rgba(175,27,50,.22),var(--panel) 55%)}
+.card.a-ok{background:linear-gradient(160deg,rgba(47,191,113,.18),var(--panel) 55%)}
+.card.a-warn{background:linear-gradient(160deg,rgba(245,184,61,.16),var(--panel) 55%)}
+.card.a-blue{background:linear-gradient(160deg,rgba(90,162,240,.16),var(--panel) 55%)}
+.card .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ikon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto}
+.ikon svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a-crim .ikon{background:var(--crim)} .a-ok .ikon{background:#177a45}
+.a-warn .ikon{background:#c98a12} .a-blue .ikon{background:#2b5ea7}
+.a-crim .v{color:#ff8fa3}.a-ok .v{color:#6fe3a5}.a-warn .v{color:#ffd98a}.a-blue .v{color:#a8ccff}
+.perhatian td:first-child{border-left:4px solid var(--warn);padding-left:12px}
+.perhatian tr:nth-child(2) td:first-child{border-left-color:var(--crim2)}
+.perhatian tr:nth-child(3) td:first-child{border-left-color:var(--ok)}
+.crumb{display:inline-block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:11px!important;padding:3px 10px;border-radius:99px;margin-bottom:5px}
+.crumb.toko{background:rgba(217,43,71,.2);color:#ffb3c0}
+.crumb.pay{background:rgba(47,191,113,.18);color:#9df0c2}
+@media(max-width:760px){
+ .switcher{margin-top:10px}
+ .sisi{flex-basis:50px;min-height:170px}
+ .bagian .nav{display:grid;overflow:visible}
+ .bagian .nav button{white-space:normal;border:0}
+}
 </style>
 </head>
 <body>

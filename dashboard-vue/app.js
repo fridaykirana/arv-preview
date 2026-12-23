@@ -7,6 +7,10 @@ const App = {
   setup() {
     const masuk = ref(false);
     const panel = ref("ringkasan");
+    const bagian = ref("toko");           // bagian aktif: "toko" (kiri) atau "pay" (kanan)
+    const terakhir = { toko: "ringkasan", pay: "pay-merchant" };
+    const bukaBagian = b => { bagian.value = b; panel.value = terakhir[b]; };
+    const pilih = p => { panel.value = p; terakhir[bagian.value] = p; };
     const grup = computed(() => panel.value.startsWith("pay-") ? "ArviPay" : "Toko ARV");
 
     /* ---------- data contoh Toko ARV ---------- */
@@ -90,7 +94,7 @@ const App = {
     ];
     const judul = computed(() => [...navToko, ...navPay].find(n => n[0] === panel.value)[1]);
 
-    return { masuk, panel, grup, judul, navToko, navPay, rp,
+    return { masuk, panel, bagian, bukaBagian, pilih, grup, judul, navToko, navPay, rp,
       pesanan, filterPesanan, pesananTampil, takCocok, belumDibaca, tandaiSemua,
       telur, affiliator, katalog, cari, katalogTampil, flash, merchant, transaksi, listener };
   },
@@ -112,48 +116,60 @@ const App = {
     <aside class="side">
       <div class="logo">ARV <b>ADMIN</b></div>
       <div class="sub">Satu alamat, dua bagian</div>
-      <nav class="group">
-        <h3><i></i>Toko ARV</h3>
-        <div class="nav">
-          <button v-for="n in navToko" :key="n[0]" :class="{on: panel===n[0]}" @click="panel=n[0]">
-            <span>{{ n[1] }}</span>
-            <span v-if="n[0]==='takcocok' && belumDibaca" class="badge">{{ belumDibaca }}</span>
-          </button>
-        </div>
-      </nav>
-      <nav class="group pay">
-        <h3><i></i>ArviPay</h3>
-        <div class="nav">
-          <button v-for="n in navPay" :key="n[0]" :class="{on: panel===n[0]}" @click="panel=n[0]">
-            <span>{{ n[1] }}</span>
-            <span v-if="n[0]==='pay-listener'" class="badge ok">terhubung</span>
-          </button>
-        </div>
-      </nav>
-      <nav class="group"><div class="nav">
-        <button @click="masuk=false"><span>Keluar</span></button>
-      </div></nav>
+      <!-- kanan-kiri: aktif lebar + menu tampil, tidak aktif satu tombol vertikal di sisinya -->
+      <div class="switcher">
+        <nav v-if="bagian==='toko'" class="bagian toko" aria-label="Menu Toko ARV">
+          <h3><i></i>Toko ARV</h3>
+          <div class="nav">
+            <button v-for="n in navToko" :key="n[0]" class="toko" :class="{on: panel===n[0]}" @click="pilih(n[0])">
+              <span>{{ n[1] }}</span>
+              <span v-if="n[0]==='takcocok' && belumDibaca" class="badge">{{ belumDibaca }}</span>
+            </button>
+          </div>
+        </nav>
+        <button v-else class="sisi toko" @click="bukaBagian('toko')" aria-label="Buka menu Toko ARV">
+          <span class="panah">‹</span><span class="tegak">Toko ARV</span>
+          <span v-if="belumDibaca" class="badge">{{ belumDibaca }}</span>
+          <span class="mini">ketuk untuk buka</span>
+        </button>
+
+        <nav v-if="bagian==='pay'" class="bagian pay" aria-label="Menu ArviPay">
+          <h3><i></i>ArviPay</h3>
+          <div class="nav">
+            <button v-for="n in navPay" :key="n[0]" class="pay" :class="{on: panel===n[0]}" @click="pilih(n[0])">
+              <span>{{ n[1] }}</span>
+              <span v-if="n[0]==='pay-listener'" class="badge ok">terhubung</span>
+            </button>
+          </div>
+        </nav>
+        <button v-else class="sisi pay" @click="bukaBagian('pay')" aria-label="Buka menu ArviPay">
+          <span class="panah">›</span><span class="tegak">ArviPay</span>
+          <span class="dot"></span>
+          <span class="mini">ketuk untuk buka</span>
+        </button>
+      </div>
+      <button class="keluar" @click="masuk=false">Keluar</button>
     </aside>
 
     <main class="main">
       <div class="banner">DATA CONTOH — prototipe Vue, belum tersambung data live. Angka di sini contoh tampilan.</div>
       <div class="head">
-        <div><div class="crumb">{{ grup }}</div><h1>{{ judul }}</h1></div>
+        <div><div class="crumb" :class="bagian">{{ grup }}</div><h1>{{ judul }}</h1></div>
         <span class="pill mut">Rabu, 23 Des 2026</span>
       </div>
 
       <section v-if="panel==='ringkasan'">
         <div class="cards">
-          <div class="card"><div class="k">Pesanan lunas hari ini</div><div class="v">14</div><div class="d">contoh: {{ rp(109104) }}</div></div>
-          <div class="card"><div class="k">Download gratis</div><div class="v">32</div><div class="d">JJ 31 · Year-End 1</div></div>
-          <div class="card"><div class="k">Pembayaran tidak cocok</div><div class="v">{{ belumDibaca }}</div><div class="d">belum dibaca</div></div>
-          <div class="card"><div class="k">Listener ArviPay</div><div class="v"><span class="dot"></span> Hidup</div><div class="d">detak 12 detik lalu</div></div>
+          <div class="card a-crim"><div class="atas"><div class="k">Pesanan lunas hari ini</div><span class="ikon"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></span></div><div class="v">14</div><div class="d">contoh: {{ rp(109104) }}</div></div>
+          <div class="card a-blue"><div class="atas"><div class="k">Download gratis</div><span class="ikon"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span></div><div class="v">32</div><div class="d">JJ 31 · Year-End 1</div></div>
+          <div class="card a-warn"><div class="atas"><div class="k">Pembayaran tidak cocok</div><span class="ikon"><svg viewBox="0 0 24 24"><path d="M12 4 3 20h18z"/><path d="M12 10v5m0 3v.5"/></svg></span></div><div class="v">{{ belumDibaca }}</div><div class="d">belum dibaca, perlu keputusan bos</div></div>
+          <div class="card a-ok"><div class="atas"><div class="k">Listener ArviPay</div><span class="ikon"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 15.5a4 4 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg></span></div><div class="v"><span class="dot"></span> Hidup</div><div class="d">detak 12 detik lalu</div></div>
         </div>
         <div class="panel"><h2>Perlu perhatian bos</h2>
-          <table><tbody>
-            <tr><td>Pembayaran {{ rp(20000) }} tidak cocok (22 Des 20:06)</td><td><button class="btn small ghost" @click="panel='takcocok'">Lihat</button></td></tr>
-            <tr><td>Pesanan lunas belum diunduh: Stickman V2</td><td><button class="btn small ghost" @click="panel='pesanan'">Lihat</button></td></tr>
-            <tr><td>Flash Sale Pagi sedang buka, sisa 8/10</td><td><button class="btn small ghost" @click="panel='flash'">Lihat</button></td></tr>
+          <table class="perhatian"><tbody>
+            <tr><td>Pembayaran {{ rp(20000) }} tidak cocok (22 Des 20:06)</td><td><button class="btn small ghost" @click="pilih('takcocok')">Lihat</button></td></tr>
+            <tr><td>Pesanan lunas belum diunduh: Stickman V2</td><td><button class="btn small ghost" @click="pilih('pesanan')">Lihat</button></td></tr>
+            <tr><td>Flash Sale Pagi sedang buka, sisa 8/10</td><td><button class="btn small ghost" @click="pilih('flash')">Lihat</button></td></tr>
           </tbody></table>
         </div>
       </section>
