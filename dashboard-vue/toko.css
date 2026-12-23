@@ -115,3 +115,28 @@ body.admin-mode .site-footer,
 .toko-admin .upload-toggle-row{margin:14px 0}
 .toko-admin .upload-panel{animation:upload-masuk .25s ease}
 @keyframes upload-masuk{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* v6: admin toko dipadatkan (bos 23 Des 07:55 "masih terlalu boros").
+   Isi/fungsi/label sama, hanya kepadatan. Target ketuk tetap ±40px. */
+.toko-admin .admin-wrap{padding:14px 10px 36px}
+.toko-admin .admin-wrap h2{margin:2px 0 10px;font-size:32px;text-shadow:2px 2px 0 var(--ink)}
+.toko-admin .admin-wrap h3{margin:16px 0 6px;font-size:21px}
+.toko-admin .admin-wrap .card{margin-bottom:10px;padding:14px}
+.toko-admin .upload-toggle-row{margin:8px 0}
+.toko-admin .upload-toggle-row .btn.primary{font-size:17px;padding:6px 14px;min-height:40px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.toko-admin .upload-tabs{margin-bottom:10px;gap:6px}
+.toko-admin .upload-tab{padding:7px 10px;min-height:40px;font-size:14px}
+.toko-admin .upload-form{padding:12px;gap:9px;margin-bottom:12px;border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
+.toko-admin .upload-form h3{font-size:21px}
+.toko-admin .upload-form label{gap:3px;font-size:13.5px}
+.toko-admin .upload-form input[type="text"],.toko-admin .upload-form textarea,.toko-admin .upload-form select,.toko-admin .upload-form input[type="number"]{padding:8px 10px;font-size:14px;border-radius:8px}
+.toko-admin #admin-content > h3{padding:3px 10px;border-radius:9px;box-shadow:2px 2px 0 var(--ink)}
+.toko-admin #admin-count{padding:3px 9px;border-radius:8px;box-shadow:2px 2px 0 var(--ink);margin:0 0 8px 6px;font-size:.8rem}
+.toko-admin .admin-row{padding:8px 10px;margin-bottom:8px;border-radius:11px;box-shadow:2px 2px 0 var(--ink)}
+.toko-admin .admin-row-title{font-size:15px;gap:6px;line-height:1.25}
+.toko-admin .admin-num{min-width:27px;height:27px;font-size:16px;border-radius:8px;box-shadow:1px 1px 0 var(--ink)}
+.toko-admin .admin-row .muted.small{font-size:12px;line-height:1.35;margin-top:2px}
+.toko-admin .admin-row-actions{gap:6px;margin-top:7px;flex-wrap:nowrap}
+.toko-admin .admin-btn{flex:1 1 0;min-height:40px;padding:2px 3px;font-size:11.5px;line-height:1.15;border-radius:8px;box-shadow:1px 1px 0 var(--ink)}
+.toko-admin .admin-edit{margin-top:8px;padding:10px;gap:7px}
+.toko-admin #admin-content > p.muted.small.center{padding:5px 10px;border-radius:8px;box-shadow:2px 2px 0 var(--ink);font-size:.8rem}
