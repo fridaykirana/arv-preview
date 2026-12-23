@@ -1759,3 +1759,126 @@ html.tema-siang body.tb-tema #dl-desc,
 html.tema-siang body.tb-tema #dl-desc p{color:#33415c!important}
 html.tema-siang body.tb-tema header .brand-logo-img,
 html.tema-siang body.tb-tema .site-header .brand-logo-img{filter:brightness(0)}
+
+/* Kontras AA semua halaman (bos 23 Des 20:35 WIB): inspeksi terukur
+   Siang+Malam semua tab/detail/checkout/QR/download/kadaluarsa/Vault/
+   Lainnya/Panduan/chat. Teks kecil wajib >=4.5:1, besar >=3:1. */
+/* Flash sale di atas merah: teks redup malam tidak terbaca di merah. */
+.flash .tb-count small,.flash .isi{color:#ffffff!important}
+.flash .nyala{color:#eaffea!important}
+.flash .tb-count{color:#ffffff!important}
+/* Kill feed strip krem: MEMBELI dan tombol tutup digelapkan. */
+.kf-verb{color:#8f0f24!important}
+.kf-x{color:#3d4657!important}
+.kf-tier-C{background:#565e6d!important;color:#ffffff!important}
+.kf-tier-R{background:#1d4ed8!important;color:#ffffff!important}
+.kf-tier-L{background:#8a5a00!important;color:#ffffff!important}
+/* Tier voucher Vault: label tier kontras di kedua tema. */
+.vault-tiket .vt-tier{color:#ffffff!important}
+.vault-tiket.tier-C .vt-tier{background:#565e6d!important}
+.vault-tiket.tier-R .vt-tier{background:#1d4ed8!important}
+.vault-tiket.tier-E .vt-tier{background:#6d28d9!important}
+.vault-tiket.tier-L .vt-tier{background:#8a5a00!important}
+/* Placeholder terbaca, bukan pudar bawaan browser. */
+#cari::placeholder,.search-box input::placeholder{color:#3d4657!important;opacity:1!important}
+#tb-chat-msg::placeholder{color:#c7d2ea!important;opacity:1!important}
+#paid-note input::placeholder{color:#c7d2ea!important;opacity:1!important}
+html.tema-siang #paid-note input::placeholder{color:#46536a!important;opacity:1!important}
+/* Chat sheet tetap navy di kedua tema: judul/tutup/sub krem. */
+#tb-chat h3{color:#f1efe8!important}
+#tb-chat .tb-tutup{color:#f1efe8!important;border-color:#f1efe8!important}
+#tb-chat .tb-sub{color:#c7d2ea!important}
+/* Tombol aksi nonaktif tetap terbaca (Lanjutkan/Menunggu). */
+#btn-beli:disabled{opacity:1!important;background:#8f0f24!important;color:#ffffff!important}
+/* Aksen merah kecil di navy diganti merah muda terang; di krem merah tua. */
+#paid-note label>span{color:#ff7488!important}
+html.tema-siang #paid-note label>span{color:#a8121b!important}
+.dl-countdown-bar b{color:#ff7488!important}
+html.tema-siang .dl-countdown-bar b{color:#a8121b!important}
+/* Langkah cara beli: nomor putih di merah kedua tema. */
+.langkah .n{color:#ffffff!important}
+/* Hero slider teks di atas poster: bayangan gelap lebih tegas. */
+#hero-slider .info .nama,#hero-slider .info .terjual,
+#hero-slider .info .priceline .harga,#hero-slider .info .priceline .strike{
+ text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.85)!important}
+/* Panduan kedua tema: alert kuning teks navy, CTA kontras, badge gratis. */
+.pd-alert{background:#fff3c4!important;color:#33415c!important}
+.pd-alert p,.pd-alert strong{color:#33415c!important}
+.pd-alert a{color:#7a4a00!important;text-decoration:underline!important}
+.pd-cta{background:#b51b32!important;color:#ffffff!important}
+.pd-cta.alt{background:#ffffff!important;color:#0b1626!important;border:1.5px solid #0b1626!important}
+.pd-price.gratis{background:#14532d!important;color:#ffffff!important}
+.hsi-cb-step{opacity:1!important}
+.hsi-cb-num{background:#b51b32!important;color:#ffffff!important;opacity:1!important}
+html:not(.tema-siang) .hsi-cb-step strong{color:#f1efe8!important}
+html:not(.tema-siang) .hsi-cb-step p{color:#c7d2ea!important}
+html:not(.tema-siang) .pd-wrap .faq-item summary{color:#c7d2ea!important}
+/* Panduan siang: seluruh teks navy di krem/putih, bukan krem malam. */
+html.tema-siang .pd-wrap{color:#33415c!important}
+html.tema-siang .pd-wrap h1,html.tema-siang .pd-wrap h2,
+html.tema-siang .pd-wrap h3{color:#0b1626!important}
+html.tema-siang .pd-wrap p,html.tema-siang .pd-wrap li,
+html.tema-siang .pd-wrap .faq-item p{color:#33415c!important}
+html.tema-siang .pd-wrap strong{color:#0b1626!important}
+html.tema-siang .pd-lead,html.tema-siang .pd-foot-note,
+html.tema-siang .pd-crumb,html.tema-siang .pd-crumb a,
+html.tema-siang .pd-crumb span{color:#46536a!important}
+html.tema-siang .pd-wrap a{color:#a8121b!important}
+html.tema-siang .pd-cta{color:#ffffff!important}
+html.tema-siang .pd-cta.alt{color:#0b1626!important}
+html.tema-siang .pd-alert a{color:#7a4a00!important}
+html.tema-siang .hsi-cb-step strong{color:#0b1626!important}
+html.tema-siang .hsi-cb-step p{color:#33415c!important}
+html.tema-siang .pd-wrap .faq-item summary{color:#0b1626!important}
+/* Katalog siang: harga utama navy, coret abu navy terbaca. */
+html.tema-siang .kecil-harga b{color:#0b1626!important}
+html.tema-siang .kecil-harga s{color:#46536a!important}
+/* Vault siang: label seksi, catatan, kartu pembelian terbaca. */
+html.tema-siang .tb-seksi{color:#46536a!important}
+html.tema-siang .vt-catatan{color:#46536a!important}
+html.tema-siang #peti-layar-isi .tb-kartu strong{color:#0b1626!important}
+html.tema-siang #peti-layar-isi .tb-kartu p{color:#46536a!important}
+/* Detail/checkout siang: paid-note, QR, info harga, harga coret. */
+html.tema-siang #paid-note{color:#33415c!important}
+html.tema-siang #paid-note b,html.tema-siang #paid-note label b{color:#0b1626!important}
+html.tema-siang #paid-note .muted,html.tema-siang #pay-unique-note,
+html.tema-siang #paid-note .small{color:#46536a!important}
+html.tema-siang .info-harga-pop p{color:#33415c!important}
+html.tema-siang #detail-price s{color:#46536a!important}
+html.tema-siang #detail-price .kode-bayar{color:#46536a!important}
+html.tema-siang #arv-qr-check{background:#0b1626!important;color:#f1efe8!important;
+ border:1.5px solid #0b1626!important}
+html.tema-siang #arv-qr-cancel{color:#46536a!important}
+/* FAQ detail + FAQ beranda siang: kartu putih teks navy. */
+html.tema-siang .skill-faq-item,html.tema-siang .faqchat .faq-item{
+ background:#fffef9!important;border:1.5px solid #0b1626!important;
+ box-shadow:5px 5px 0 rgba(11,22,38,.85)!important}
+html.tema-siang .skill-faq-item summary,html.tema-siang .faqchat .faq-item summary{
+ color:#0b1626!important}
+html.tema-siang .skill-faq-item p,html.tema-siang .faqchat .faq-item p{
+ color:#33415c!important}
+/* Kata pembeli siang + band request skill. */
+html.tema-siang #fb-testi-section h2{color:#0b1626!important}
+html.tema-siang #fb-testi-agg{color:#46536a!important}
+html.tema-siang .fb-st{color:#a8121b!important}
+.contact-band h2{color:#f1efe8!important}
+/* Kontras putaran 2: menang atas aturan body.tb-tema lama. */
+html.tema-siang body.tb-tema .fb-testi-agg .fb-st{color:#a8121b!important}
+body.tb-tema .pd-alert p,body.tb-tema .pd-alert strong{color:#33415c!important}
+body.tb-tema .pd-alert a{color:#7a4a00!important}
+body.tb-tema .pd-cta.alt{color:#0b1626!important}
+html.tema-siang .pd-wrap a.pd-cta{color:#ffffff!important}
+html.tema-siang .pd-wrap a.pd-cta.alt{color:#0b1626!important}
+html.tema-siang .contact-band h2{color:#f1efe8!important}
+html.tema-siang .langkah .n{color:#ffffff!important}
+/* Kontras putaran 3: kotak navy di paid-note siang teks krem,
+   input siang putih, peringatan inline merah terang di malam. */
+html.tema-siang #paid-note .pay-summary *{color:#f1efe8!important}
+html.tema-siang #paid-note .pay-summary .muted{color:#c7d2ea!important}
+html.tema-siang #paid-note>div>b{color:#f1efe8!important}
+html.tema-siang #paid-note input{background:#fffef9!important;color:#0b1626!important;
+ border:1.5px solid #0b1626!important}
+#paid-note div[style*="color:#b3261e"]{color:#ff7488!important}
+html.tema-siang #paid-note div[style*="color:#b3261e"]{color:#a8121b!important}
+#dl-countdown{color:#ff7488!important}
+html.tema-siang #dl-countdown{color:#a8121b!important}
