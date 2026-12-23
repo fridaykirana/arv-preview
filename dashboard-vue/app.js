@@ -6,6 +6,7 @@ createApp({
       bagian: 'arvipay',
       modeUpload: 'free',
       formUploadTampil: false,
+      formTickerTampil: false,
       arahGeser: 'geser-kanan',
       halamanPay: 'order',
       halamanToko: 'pesanan',

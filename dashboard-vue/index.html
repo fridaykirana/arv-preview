@@ -6,8 +6,8 @@
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="styles.css?v=20261223d">
-<link rel="stylesheet" href="toko.css?v=20261223d">
+<link rel="stylesheet" href="styles.css?v=20261223e">
+<link rel="stylesheet" href="toko.css?v=20261223e">
 </head>
 <body>
 <main class="shell" id="app">
@@ -35,7 +35,7 @@
   </section>
 
   <section v-else>
-    <div class="sample-banner">DATA CONTOH — prototipe v4 (23 Des), belum tersambung live</div>
+    <div class="sample-banner">DATA CONTOH — prototipe v5 (23 Des), belum tersambung live</div>
 
     <!-- ================= ARVIPAY (mengikuti dashboard ArviPay sekarang) ================= -->
     <transition :name="arahGeser" mode="out-in">
@@ -243,7 +243,8 @@
       </div>
       <div id="upload-list"></div>
 
-      <form id="ticker-form" class="upload-form" @submit.prevent>
+      <p class="upload-toggle-row"><button type="button" class="btn primary" @click="formTickerTampil=!formTickerTampil">{{ formTickerTampil ? '✕ Tutup Tulisan berjalan' : '✏️ Tulisan berjalan' }}</button></p>
+      <form id="ticker-form" class="upload-form" v-show="formTickerTampil" @submit.prevent>
         <h3>Tulisan berjalan (ticker)</h3>
         <p class="muted small">Teks yang berjalan di pita atas beranda — 4 kolom, satu kolom per frasa. Tanda ❄ tampil otomatis di antara frasa, ditambah frasa 🎄 Edisi Natal selama edisi Natal. Kosongkan kolom kalau frasanya tidak dipakai. Tersimpan langsung, tanpa deploy.</p>
         <label>Frasa 1
@@ -283,6 +284,6 @@
   </section>
 </main>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=20261223d"></script>
+<script src="app.js?v=20261223e"></script>
 </body>
 </html>
