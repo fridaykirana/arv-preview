@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261223i">
-<link rel="stylesheet" href="styles.css?v=20261223i">
-<link rel="stylesheet" href="toko.css?v=20261223i">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261223i2">
+<link rel="stylesheet" href="styles.css?v=20261223i2">
+<link rel="stylesheet" href="toko.css?v=20261223i2">
 </head>
 <body>
 <main class="shell" id="app">
   <header class="top">
     <div class="brand-duo" aria-label="Pilih bagian admin, ketuk logo untuk beralih">
       <button type="button" class="logo-btn" :class="{active: bagian==='arvipay'}" :disabled="!masuk" :aria-pressed="bagian==='arvipay'" @click="beralihKe('arvipay')" aria-label="Logo ArviPay, ketuk untuk ke ArviPay">
-        <img class="logo-img logo-arvipay" src="logo.svg?v=20261223i" alt="ArviPay">
+        <img class="logo-img logo-arvipay" src="logo.svg?v=20261223i2" alt="ArviPay">
         <span class="logo-label">ArviPay</span>
       </button>
       <button type="button" class="logo-btn" :class="{active: bagian==='toko'}" :disabled="!masuk" :aria-pressed="bagian==='toko'" @click="beralihKe('toko')" aria-label="Logo ARV Supply, ketuk untuk ke Toko ARV">
-        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261223i" alt="ARV Supply">
+        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261223i2" alt="ARV Supply">
           <span v-if="masuk && belumDibaca" class="brand-badge" :title="belumDibaca + ' pembayaran tidak cocok'">{{ belumDibaca }}</span>
         </span>
         <span class="logo-label">Toko ARV</span>
@@ -304,7 +304,7 @@
     <div class="card" v-if="flashDetail.length">
       <div class="kv-row" v-for="f in flashDetail" :key="f.nama">
         <span><b>{{ f.nama }}</b><br><span class="muted small">{{ f.tampil }}</span></span>
-        <span class="kv-value">Rp{{ f.harga }} · limit {{ f.limit }} · terjual {{ f.terjual }}</span>
+        <span class="kv-value">Rp{{ f.harga }} · limit {{ f.limit }} · terjual {{ f.terjual }}<span v-if="f.sisa !== null"> · sisa pool {{ f.sisa }} · {{ f.buka ? 'sedang buka' : 'sedang tutup' }}</span></span>
       </div>
     </div>
     <div id="admin-content">
@@ -438,8 +438,8 @@
       </nav>
   </section>
 </main>
-<script src="supabase.js?v=20261223i"></script>
-<script src="vue.global.prod.js?v=20261223i"></script>
-<script src="app.js?v=20261223i"></script>
+<script src="supabase.js?v=20261223i2"></script>
+<script src="vue.global.prod.js?v=20261223i2"></script>
+<script src="app.js?v=20261223i2"></script>
 </body>
 </html>

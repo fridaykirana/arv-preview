@@ -268,9 +268,16 @@ createApp({
         this.kategori = [...new Set(rows.map(r => this.catLabel(r.category)))];
         for (const wajib of ['Video Lirik', 'Mixed Media']) if (!this.kategori.includes(wajib)) this.kategori.push(wajib);
         this.flashDetail = rows.filter(r => ['spesial-pagi','spesial-minggu'].includes(r.id)).map(r => ({
-          nama: r.id === 'spesial-pagi' ? 'Flash Sale Pagi' : 'Flash Sale Malam',
-          harga: this.fmt(r.price), limit: r.stock_limit || '—', terjual: r.sold_count ?? 0,
+          id: r.id, nama: r.id === 'spesial-pagi' ? 'Flash Sale Pagi' : 'Flash Sale Malam',
+          harga: this.fmt(r.price), limit: r.stock_limit || '—', terjual: r.sold_count ?? 0, sisa: null, buka: null,
           tampil: r.visible === false ? 'tersembunyi dari katalog (tampil lewat panel flash sale)' : 'tayang' }));
+        // Sisa pool flash sale dari endpoint publik yang sama dengan toko pembeli.
+        for (const f of this.flashDetail) {
+          try {
+            const br = await fetch(SUPABASE_URL + '/functions/v1/bundle-stock?product=' + encodeURIComponent(f.id));
+            if (br.ok) { const bd = await br.json(); f.sisa = bd.remaining; f.buka = !!bd.open; if (bd.limit) f.limit = bd.limit; }
+          } catch (e) { /* sisa tidak termuat, angka katalog tetap tampil */ }
+        }
         const ticker = (set.data && set.data.value) || 'MOTION GRAFIK ✦ VIDEO LIRIK ✦ INSTALL SKILL AI ✦ TUTORIAL ✦ ';
         const frasa = String(ticker).split('✦').map(s => s.trim()).filter(Boolean);
         this.tickerFrasa = [frasa[0] || '', frasa[1] || '', frasa[2] || '', frasa[3] || ''];
