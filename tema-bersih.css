@@ -1644,3 +1644,15 @@ html.tema-siang .dl-countdown-bar{background:#fffdf7!important;
 html.tema-siang .dl-countdown-bar span{color:#5a6472!important}
 html.tema-siang .bundle-dl-item{background:#fffdf7;color:#0b1626;border-color:#d8d2c2}
 html.tema-siang .bundle-dl-item.done{color:#5a6472}
+
+/* Pola judul divariasikan (bos 23 Des 20:02 WIB, dari komentar Claude):
+   kata terakhir judul bagian tidak lagi merah berulang. Mayoritas polos
+   krem/navy, aksen merah hanya Flash Sale dan Cara pakai, Telur dan
+   hero pakai garis bawah merah. Copy, harga, flash sale, FAQ utuh. */
+body h2 em,body h3 em{color:inherit!important}
+body .judul-katalog em,body .carabeli h2 em{color:#d7263d!important}
+body .hero h1 em{color:inherit!important}
+body .seksi-telur h2 em{color:inherit!important;
+ border-bottom:5px solid #d7263d}
+html.tema-siang body .judul-katalog em,
+html.tema-siang body .carabeli h2 em{color:#b51b32!important}
