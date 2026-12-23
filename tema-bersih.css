@@ -1341,7 +1341,23 @@ body.tb-tema .paid-note a.btn-download:active,body.tb-tema .paid-note button.btn
 #beli-bar #detail-price{margin:0 0 8px;font-size:20px;font-weight:900;color:#f1efe8}
 #beli-bar .btn-beli{display:block;width:100%;box-sizing:border-box;padding:16px;
  font-size:16px;font-weight:900}
-#beli-bar #paid-hint{margin:8px 0 0;font-size:12px;color:#b7bcc4}
+#beli-bar #paid-hint{display:none!important}
+#beli-bar #detail-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.harga-akhir{display:inline-flex;align-items:center;gap:6px}
+.kode-bayar{font-size:13px;font-weight:700;color:#b7bcc4}
+.btn-info-harga{width:22px;height:22px;flex:0 0 auto;border:1.5px solid #f1efe8;
+ background:transparent;color:#f1efe8;border-radius:50%;font:900 12px Archivo,sans-serif;
+ line-height:1;cursor:pointer;padding:0}
+.info-harga-pop{position:fixed;left:16px;right:16px;max-width:528px;margin:0 auto;
+ bottom:calc(190px + env(safe-area-inset-bottom));z-index:70;background:#13233a;
+ border:1px solid #2a3d57;color:#f1efe8;padding:16px;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.info-harga-pop[hidden]{display:none!important}
+.info-harga-pop b{font-size:15px;font-weight:900}
+.info-harga-pop p{margin:8px 0 12px;font-size:13.5px;line-height:1.6;color:#dedbd2}
+.info-harga-tutup{background:#b51b32;color:#f1efe8;border:0;padding:10px 18px;
+ font:900 13px Archivo,sans-serif;cursor:pointer;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
 body.tb-tema #download-view{padding-bottom:200px!important}
 
 /* Katalog kartu kecil dua kolom seperti live (bos 23 Des) */
@@ -1366,13 +1382,147 @@ body.tb-tema #download-view{padding-bottom:200px!important}
 .kecil-card .kecil-harga{margin-bottom:9px}
 
 /* Sortir per kategori di bawah search katalog (bos 23 Des):
-   klik menyaring in-place, layar tidak lompat. */
-.sortir-kategori{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;
- margin:16px auto 0;padding:0 16px}
+   klik menyaring in-place, layar tidak lompat. Tombol garis 3 di
+   kanan baris kategori membuka urutan termurah/terlaris/termahal/
+   terbaru/terlama (bos 23 Des 18:14). */
+.sortir-wrap{position:relative;display:flex;align-items:flex-start;gap:8px;
+ max-width:560px;margin:16px auto 0;padding:0 16px;box-sizing:border-box}
+.sortir-kategori{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0}
 .sortir-kategori button{background:#13233a;color:#f1efe8;
  border:1px solid #2a3d57;font-family:Archivo,sans-serif;
  font-weight:800;font-size:13px;padding:11px 14px;cursor:pointer;border-radius:0}
 .sortir-kategori button.aktif{background:#b51b32;border-color:#b51b32;color:#f1efe8}
+.urut-btn{flex:0 0 auto;width:46px;height:42px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:5px;background:#13233a;
+ border:1px solid #2a3d57;cursor:pointer;border-radius:0;padding:0}
+.urut-btn span{display:block;width:20px;height:2.5px;background:#f1efe8}
+.urut-btn.aktif,.urut-btn[aria-expanded="true"]{background:#b51b32;border-color:#b51b32}
+.urut-menu{position:absolute;top:50px;right:16px;z-index:60;width:196px;
+ background:#13233a;border:1px solid #2a3d57;padding:8px;
+ box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.urut-menu[hidden]{display:none!important}
+.urut-judul{margin:2px 6px 8px;color:#b7bcc4;font-family:Archivo,sans-serif;
+ font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.urut-menu button{display:flex;align-items:center;justify-content:space-between;
+ width:100%;box-sizing:border-box;background:transparent;color:#f1efe8;border:0;
+ font-family:Archivo,sans-serif;font-weight:800;font-size:14px;
+ padding:11px 8px;cursor:pointer;text-align:left;border-radius:0}
+.urut-menu button.aktif{background:#b51b32;color:#f1efe8}
+.urut-menu button.aktif::after{content:"✓";font-weight:900}
 
 #layar-katalog #panels{min-height:calc(100dvh - 68px)}
 body.tb-tema #paid-note{scroll-margin-bottom:190px}
+
+/* Audit gaya lama preview (bos 23 Des 18:15-18:16): kotak sesudah
+   download, sheet bintang, panel voucher Vault, gate, metode bayar.
+   Akar tombol gelap kosong: --cream/--maroon ditimpa navy di tema,
+   jadi teks tombol lama sama warnanya dengan latarnya. Semua jadi
+   navy panel, krem netral, merah awal; judul kontras terbaca. */
+.fb-invite{background:#13233a!important;border:1px solid #2a3d57!important;
+ border-left:5px solid #d7263d!important;border-radius:0!important;color:#f1efe8!important;
+ padding:16px!important;box-shadow:none!important;font-family:Archivo,sans-serif!important}
+.fb-invite b{color:#f1efe8!important;font-size:17px!important;font-weight:900!important}
+.fb-invite p{color:#dedbd2!important;font-size:13.5px!important;line-height:1.55!important}
+.fb-invite .fb-invite-btn{background:#b51b32!important;color:#f1efe8!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;font-family:Archivo,sans-serif!important;
+ font-weight:900!important;font-size:14px!important;padding:12px 18px!important;min-height:46px!important;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.fb-invite .fb-invite-skip{background:transparent!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;font-family:Archivo,sans-serif!important;
+ font-weight:800!important;font-size:14px!important;padding:12px 16px!important;min-height:46px!important;margin-left:8px!important}
+/* Sheet masukan bintang: dulu display:none di tema, tombol Kasih
+   Masukan tidak membuka apa-apa. Sekarang tampil navy, bintang jelas. */
+.fb-sheet{display:block!important;visibility:hidden;background:#0b1626!important;
+ color:#f1efe8!important;border-top:1px solid #2a3d57!important;border-radius:0!important;
+ font-family:Archivo,sans-serif!important}
+.fb-sheet.on{visibility:visible}
+.fb-grab{background:#f1efe8!important;opacity:.35!important;border-radius:0!important}
+.fb-sheet h3{color:#f1efe8!important;font-weight:900!important}
+.fb-hint{color:#b7bcc4!important}
+.fb-skill-chip{background:#13233a!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important}
+.fb-rate{gap:8px!important}
+.fb-rate button{background:#13233a!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;color:#5b6b85!important;width:50px!important;height:50px!important;font-size:30px!important}
+.fb-rate button.lit{background:#b51b32!important;border-color:#b51b32!important;color:#f1efe8!important}
+.fb-rate-lbl{color:#f1efe8!important}
+.fb-field label{color:#b7bcc4!important}
+.fb-field label span{color:#8b93a3!important}
+.fb-field input,.fb-field select,.fb-field textarea{
+ background:#13233a!important;color:#f1efe8!important;border:1px solid #2a3d57!important;border-radius:0!important}
+.fb-err{color:#d7263d!important}
+.fb-send{background:#b51b32!important;color:#f1efe8!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;font-family:Archivo,sans-serif!important;font-weight:900!important}
+.fb-cancel{background:transparent!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;font-family:Archivo,sans-serif!important;font-weight:800!important}
+.fb-thanks .fb-check{background:#b51b32!important;color:#f1efe8!important;
+ border:0!important;border-radius:0!important}
+.fb-thanks p{color:#dedbd2!important}
+/* Panel voucher Vault (sd-*): kartu hadiah/telur/pembelian/toast */
+.sd-hadiah-card,.sd-telur-card,.sd-card,
+.sd-seksi-kosong,.sd-toast{
+ background:#13233a!important;color:#f1efe8!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;box-shadow:none!important;font-family:Archivo,sans-serif!important}
+.sd-hadiah-judul,.sd-card-nama{color:#f1efe8!important}
+.sd-hadiah-kode,.sd-card-meta,.sd-sub,
+.sd-empty-sub{color:#b7bcc4!important}
+.sd-hadiah-kode b{background:#0b1626!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;padding:2px 8px!important}
+.sd-btn{background:#13233a!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;box-shadow:none!important;
+ font-family:Archivo,sans-serif!important;font-weight:900!important}
+.sd-btn-kuning,.sd-btn-hijau,.sd-file-link{
+ background:#b51b32!important;color:#f1efe8!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;font-family:Archivo,sans-serif!important}
+.sd-chip{background:#f1efe8!important;color:#0b1626!important;
+ border:0!important;border-radius:0!important}
+.sd-chip-belum{background:#b51b32!important;color:#f1efe8!important}
+.sd-card-note{color:#dedbd2!important}
+.sd-card-note a{color:#d7263d!important}
+.sd-thumb{border:1px solid #2a3d57!important;border-radius:0!important}
+.sd-empty-judul{color:#f1efe8!important}
+.sd-seksi-judul{color:#f1efe8!important}
+/* Gate follow gratis + metode bayar checkout */
+.entry-gate{background:rgba(7,16,29,.72)!important}
+.entry-gate-card{background:#0b1626!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;box-shadow:none!important;
+ font-family:Archivo,sans-serif!important}
+.entry-gate-card h2{color:#f1efe8!important}
+.entry-gate-card p{color:#dedbd2!important}
+.entry-gate-card .muted{color:#b7bcc4!important}
+.entry-gate-logo{background:#13233a!important;border:1px solid #2a3d57!important;border-radius:0!important}
+.gate-cancel{background:transparent!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important}
+.pay-method,.pay-method-new{
+ background:#13233a!important;color:#f1efe8!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;font-family:Archivo,sans-serif!important}
+.egg-spoiler-detail,.egg-spoiler-body{
+ font-family:Archivo,sans-serif!important}
+.egg-spoiler-body{background:#13233a!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;box-shadow:none!important}
+.egg-spoiler-toggle{color:#f1efe8!important;font-family:Archivo,sans-serif!important}
+.fb-face{background:#13233a!important;border:1px solid #2a3d57!important;border-radius:0!important}
+.fb-sheet[data-rating] .fb-face{background:#13233a!important}
+.fb-face .mata{background:#f1efe8!important;border-radius:0!important}
+.fb-face .mulut{border-color:#d7263d!important}
+.fb-face .pipi{background:#b51b32!important;border-radius:0!important}
+.fb-reset-rate{background:transparent!important;color:#f1efe8!important;
+ border:1px solid #2a3d57!important;border-radius:0!important;font-family:Archivo,sans-serif!important;font-weight:800!important}
+.tb-kartu{background:#13233a!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;color:#f1efe8!important}
+.tb-kartu strong{color:#f1efe8!important}
+.tb-kartu p{color:#b7bcc4!important}
+.tb-kosong{background:#13233a!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;color:#b7bcc4!important}
+.tb-btn-hijau{background:#b51b32!important;color:#f1efe8!important;border:0!important;border-radius:0!important}
+.tb-bintang button{background:#13233a!important;border:1px solid #2a3d57!important;
+ border-radius:0!important;color:#5b6b85!important;width:50px;height:50px;font-size:30px!important}
+.tb-bintang button.lit{background:#b51b32!important;border-color:#b51b32!important;color:#f1efe8!important}
+
+/* Checkout satu tombol + info harga (bos 23 Des 18:30-18:33 WIB) */
+#beli-bar #detail-price{flex-wrap:nowrap;font-size:18px;gap:6px;white-space:nowrap}
+#beli-bar #detail-price s{font-size:13px}
+.kode-bayar{font-size:12px}
+.pay-method-new{background:#f1efe8!important;padding:10px 12px!important;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.pay-method-new span{color:#0b1626!important;font-weight:800}
