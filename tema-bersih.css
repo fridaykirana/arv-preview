@@ -1037,3 +1037,9 @@ body.tb-tema .tb-bundle-termasuk{text-shadow:none!important;filter:none}
 .tb-ks-lihat{margin-left:auto;background:#af1b32;color:#fff;border-radius:999px;
  padding:4px 12px;font-weight:800;font-size:12px}
 @media (prefers-reduced-motion:reduce){.tb-mengetik i{animation:none}#tb-chat .tb-chip-pilihan{transition:none}}
+
+/* Audit permukaan A 23 Des: target ketuk HP minimal ~40px (header/footer/dot) */
+header nav a{display:inline-flex;align-items:center;min-height:40px;padding-top:8px;padding-bottom:8px}
+.site-footer a,footer nav a{display:inline-flex;align-items:center;min-height:40px;padding-top:8px;padding-bottom:8px}
+.dots button,.tb-bundle-dot{position:relative}
+.dots button::after,.tb-bundle-dot::after{content:"";position:absolute;inset:-9px}
