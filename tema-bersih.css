@@ -1565,3 +1565,42 @@ body.app-home header nav{display:flex;gap:14px;margin-left:auto}
 body.app-home .visitor-pill{margin-left:auto}
 body.app-home main{padding-bottom:110px}
 .kf-feed{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+
+/* Pengunjung dipin: transparan, 1 titik hijau napas (bos 23 Des 19:26) */
+.visitor-pill{position:fixed!important;top:calc(58px + env(safe-area-inset-top));
+ right:12px;z-index:45;background:transparent!important;border:0!important;
+ box-shadow:none!important;clip-path:none!important;padding:4px 2px!important;
+ color:#f1efe8!important;text-shadow:0 1px 6px rgba(0,0,0,.65);pointer-events:none}
+.visitor-dots i{width:7px;height:7px;animation:visitor-napas 2.2s ease-in-out infinite}
+@keyframes visitor-napas{0%,100%{opacity:.45;transform:scale(.8)}
+ 50%{opacity:1;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.visitor-dots i{animation:none}}
+
+/* Tema siang krem (bos 23 Des 19:26 WIB) */
+html.tema-siang{--bg:#f1efe8;--panel:#fffdf7;--line:#d8d2c2;--teks:#0b1626;
+ --redup:#5a6472;--tb-bg:#f1efe8;--tb-panel:#fffdf7;--tb-line:#d8d2c2;
+ --tb-teks:#0b1626;--tb-redup:#5a6472}
+html.tema-siang body{background:#f1efe8!important;color:#0b1626!important}
+html.tema-siang header{background:#f1efe8!important;border-bottom:1px solid #d8d2c2!important}
+html.tema-siang header nav a{color:#5a6472!important}
+html.tema-siang .strip{background:#e8e5dc!important;border-color:#d8d2c2!important}
+html.tema-siang .hero h1,html.tema-siang .layar-judul,html.tema-siang .judul-katalog,
+html.tema-siang h2,html.tema-siang h3{color:#0b1626!important}
+html.tema-siang .hero p.sub,html.tema-siang .layar-sub{color:#5a6472!important}
+html.tema-siang .kecil-card,html.tema-siang .tb-kartu,html.tema-siang .menu-lainnya>*,
+html.tema-siang .vault-tiket,html.tema-siang .info-harga-pop{
+ background:#fffdf7!important;border-color:#d8d2c2!important;color:#0b1626!important}
+html.tema-siang .kecil-nama,html.tema-siang .vt-kiri strong,html.tema-siang .vt-kode,
+html.tema-siang .menu-lainnya strong{color:#0b1626!important}
+html.tema-siang .kecil-terjual,html.tema-siang .vt-kiri small,html.tema-siang .vt-kanan small,
+html.tema-siang .menu-lainnya span{color:#5a6472!important}
+html.tema-siang .bar-bawah{background:#fffdf7!important;border-top:1px solid #d8d2c2!important}
+html.tema-siang .bar-bawah button{color:#5a6472!important}
+html.tema-siang .bar-bawah button.aktif{color:#b51b32!important}
+html.tema-siang #beli-bar{background:#fffdf7!important;border-top:1px solid #d8d2c2!important}
+html.tema-siang #beli-bar #detail-price{color:#0b1626!important}
+html.tema-siang .btn-info-harga{border-color:#0b1626;color:#0b1626}
+html.tema-siang .visitor-pill{color:#0b1626!important;text-shadow:0 1px 6px rgba(241,239,232,.8)}
+html.tema-siang .visitor-eye{color:#0b1626}
+html.tema-siang .visitor-pill strong{color:#0b1626}
+html.tema-siang header .logo img{filter:brightness(0)}
