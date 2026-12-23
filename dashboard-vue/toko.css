@@ -140,3 +140,59 @@ body.admin-mode .site-footer,
 .toko-admin .admin-btn{flex:1 1 0;min-height:40px;padding:2px 3px;font-size:11.5px;line-height:1.15;border-radius:8px;box-shadow:1px 1px 0 var(--ink)}
 .toko-admin .admin-edit{margin-top:8px;padding:10px;gap:7px}
 .toko-admin #admin-content > p.muted.small.center{padding:5px 10px;border-radius:8px;box-shadow:2px 2px 0 var(--ink);font-size:.8rem}
+
+/* v7: admin toko 1 tema ArviPay (bos 23 Des 08:01), layout padat v6 tetap.
+   Hitam minimalis aksen kuning #FFC61A, kartu radius besar, font sistem sama
+   ArviPay. Kontras: teks utama #fff, sekunder #bdbdc4 (di atas kartu #0d0d0f
+   rasio >9), placeholder #a7a7ae. Aksen tombol aksi dipertahankan beda-beda
+   (bos 08:02): Edit kuning, Jadikan Gratis/Berbayar hijau, Sembunyikan biru,
+   Hapus merah — teks hitam/putih dipilih yang kontrasnya lolos di aksen itu. */
+.toko-admin{background:#000;background-image:none;color:#fff;border-radius:0;overflow:visible;margin:0 0 90px;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.toko-admin h2,.toko-admin .admin-wrap h3,.toko-admin .upload-form h3{font-family:inherit;text-transform:none;letter-spacing:-.01em;color:#fff;text-shadow:none;font-weight:800}
+.toko-admin .muted{color:#bdbdc4}
+.toko-admin .card,.toko-admin .upload-form,.toko-admin .admin-row,.toko-admin .upload-item{
+background:#0d0d0f;border:1px solid #232326;border-radius:27px;box-shadow:none;color:#fff}
+.toko-admin .admin-row{border-radius:20px}
+.toko-admin .upload-form{border-radius:27px}
+.toko-admin .admin-edit{background:#141416;border:1px solid #232326;border-radius:18px;color:#fff}
+.toko-admin .btn{background:#141416;border:1px solid #2c2c30;color:#fff;border-radius:16px;box-shadow:none;font-family:inherit}
+.toko-admin .btn.primary{background:#FFC61A;border-color:#FFC61A;color:#000;font-family:inherit;font-weight:800;letter-spacing:0}
+.toko-admin .btn:hover{transform:none;box-shadow:none;filter:brightness(1.08)}
+.toko-admin .btn:active{transform:none;box-shadow:none;filter:brightness(.94)}
+.toko-admin .upload-form input[type="text"],.toko-admin .upload-form textarea,
+.toko-admin .upload-form select,.toko-admin .upload-form input[type="number"],
+.toko-admin .admin-edit input[type="text"],.toko-admin .admin-edit textarea,
+.toko-admin .admin-edit input[type="number"]{
+background:#141416;border:1px solid #2c2c30;color:#fff;border-radius:14px;font-weight:600}
+.toko-admin .upload-form input::placeholder,.toko-admin .upload-form textarea::placeholder,
+.toko-admin .admin-edit input::placeholder,.toko-admin .admin-edit textarea::placeholder{color:#a7a7ae;opacity:1}
+.toko-admin .upload-form input[type="file"],.toko-admin .admin-edit input[type="file"]{color:#bdbdc4}
+.toko-admin .upload-form input[type="checkbox"],.toko-admin .admin-edit input[type="checkbox"]{accent-color:#FFC61A}
+.toko-admin .upload-tab{background:#141416;border:1px solid #2c2c30;color:#fff;border-radius:999px;box-shadow:none}
+.toko-admin .upload-tab.active{background:#FFC61A;border-color:#FFC61A;color:#000}
+.toko-admin #admin-content > h3{background:none;border:0;box-shadow:none;transform:none;color:#fff;padding:3px 0}
+.toko-admin #admin-count{background:#141416;border:1px solid #2c2c30;color:#fff;box-shadow:none;border-radius:999px}
+.toko-admin #admin-content > p.muted.small.center{background:#0d0d0f;border:1px solid #232326;color:#bdbdc4;box-shadow:none;border-radius:16px}
+.toko-admin .admin-row-title{color:#fff}
+.toko-admin .admin-row-title a{color:#fff}
+.toko-admin .admin-row-title a:hover{color:#FFC61A}
+.toko-admin .admin-price{color:#FFC61A;font-weight:800}
+.toko-admin .admin-num{background:#FFC61A;color:#000;border:0;box-shadow:none;border-radius:9px;transform:none;font-family:inherit;font-weight:800}
+.toko-admin .admin-row:nth-child(3n+2) .admin-num{background:#ff5a5a;color:#000}
+.toko-admin .admin-row:nth-child(3n+3) .admin-num{background:#2ee06f;color:#000}
+.toko-admin .admin-tag{background:#FFC61A;color:#000;border:0;border-radius:999px;font-family:inherit;font-weight:800;letter-spacing:0}
+.toko-admin .admin-tag.hidden-tag{background:#2563eb;color:#fff}
+.toko-admin .admin-row.is-hidden{opacity:1;border-style:dashed;border-color:#3a3a40}
+.toko-admin .admin-row.is-hidden .admin-row-title,.toko-admin .admin-row.is-hidden .muted{color:#bdbdc4}
+.toko-admin .admin-btn{font-family:inherit;border:0;border-radius:12px;box-shadow:none;font-weight:800}
+.toko-admin .admin-btn:hover{transform:none;box-shadow:none;filter:brightness(1.1)}
+.toko-admin .admin-btn:active{transform:none;box-shadow:none;filter:brightness(.94)}
+.toko-admin .admin-btn.edit{background:#FFC61A;color:#000}
+.toko-admin .admin-btn.toggle{background:#2ee06f;color:#000}
+.toko-admin .admin-btn.vis{background:#2563eb;color:#fff}
+.toko-admin .admin-btn.del{background:#ff5a5a;color:#000}
+.toko-admin .admin-btn.del.armed{background:#c81f1e;color:#fff}
+.toko-admin .admin-edit-status{color:#bdbdc4}
+.toko-admin .admin-edit-status.err{color:#ff8a8a}
+.toko-admin .upload-item .status{color:#bdbdc4}
