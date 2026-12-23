@@ -4,6 +4,7 @@ createApp({
     return {
       masuk: false,
       bagian: 'arvipay',
+      modeUpload: 'free',
       halamanPay: 'order',
       halamanToko: 'pesanan',
       filterAktif: 'Semua',

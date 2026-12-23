@@ -1,0 +1,114 @@
+/* Admin toko live apa adanya: CSS disalin dari arv-astro-store/src/styles/styles.css,
+   di-scope .toko-admin supaya tidak mengubah bagian ArviPay. */
+@font-face{font-family:"Bangers";src:url("Bangers-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("ComicNeue-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("ComicNeue-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+.toko-admin{--cream:#E7E4C6;--maroon:#7A1226;--navy:#0B3325;--red:#C81F1E;--deep-red:#B11112;--mint:#7F9B81;--ink:#0D0D0D;--paper:#FAFAFA;--gold:#EBC34B;--text:#1d1d1a;--muted:#5c5648;
+font-family:"Comic Neue","Comic Sans MS",cursive,system-ui,sans-serif;color:var(--text);border-radius:20px;overflow:hidden;margin:0 -4px 90px;
+background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 2.2px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px),linear-gradient(180deg,var(--cream) 0%,var(--cream) 24%,var(--gold) 24%,var(--gold) 46%,var(--red) 46%,var(--red) 56%,var(--maroon) 56%,var(--maroon) 76%,var(--navy) 76%,var(--navy) 100%);
+background-size:90px 90px,53px 53px,auto}
+.toko-admin *{box-sizing:border-box}
+.toko-admin h2{font-family:"Bangers","Comic Neue",cursive;text-transform:uppercase;letter-spacing:.03em;color:var(--red);text-shadow:3px 3px 0 var(--ink)}
+.toko-admin .muted{color:var(--muted)} .toko-admin .small{font-size:.85rem} .toko-admin .center{text-align:center}
+.toko-admin .hidden{display:none!important}
+.toko-admin a{color:inherit}
+.toko-admin .upload-form select{background:#fffdf2;border:2px solid var(--ink);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;font-weight:700;width:100%}
+.toko-admin .upload-form input[type="number"]{background:#fffdf2;border:2px solid var(--ink);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;font-weight:700;width:100%;box-sizing:border-box}
+.toko-admin .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 24px; box-shadow: 4px 4px 0 var(--ink); }
+.toko-admin .btn {
+  display: inline-block; padding: 10px 20px; border-radius: 12px; border: 2px solid var(--ink);
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700;
+  cursor: pointer; text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+}
+.toko-admin .btn.primary { background: var(--gold); border-color: var(--ink); color: var(--ink); font-family: "Bangers", "Comic Neue", cursive; font-size: 20px; letter-spacing: .05em; }
+.toko-admin .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.toko-admin .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.toko-admin .btn.small { padding: 6px 14px; font-size: .85rem; }
+
+.toko-admin #upload-list { margin-top: 16px; }
+.toko-admin .upload-item { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 3px 3px 0 var(--ink); }
+.toko-admin .upload-item .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.toko-admin .upload-item .name { font-weight: 700; word-break: break-all; }
+.toko-admin .upload-item .status { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+/* Form upload admin (upload skill baru) */
+.toko-admin .upload-form { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 20px; display: grid; gap: 14px; max-width: 560px; margin: 0 auto 20px; box-shadow: 4px 4px 0 var(--ink); }
+.toko-admin .upload-form h3 { margin: 0; font-family: "Bangers", "Comic Neue", cursive; font-size: 26px; letter-spacing: .03em; }
+.toko-admin .upload-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 700; }
+.toko-admin .upload-form input[type="text"], .toko-admin .upload-form textarea { background: #fffdf2; border: 2px solid var(--ink); color: var(--text); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; font-weight: 700; width: 100%; box-sizing: border-box; }
+.toko-admin .upload-form input[type="file"] { font-size: 13px; color: var(--muted); }
+.toko-admin .upload-form textarea { resize: vertical; }
+/* Checkbox "Custom Foto" di form upload/edit admin: baris horizontal,
+   kotak centang besar gaya komik (bukan grid seperti label lainnya). */
+.toko-admin .upload-form label.check-row, .toko-admin .admin-edit label.check-row {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.toko-admin .upload-form input[type="checkbox"], .toko-admin .admin-edit input[type="checkbox"] {
+  width: 22px; height: 22px; flex: none; accent-color: var(--red); cursor: pointer;
+}
+/* Penanda "Custom Foto" di daftar admin: pill emas kecil di samping judul. */
+.toko-admin .admin-tag {
+  font-family: "Bangers", "Comic Neue", cursive; font-size: 12px; letter-spacing: .05em;
+  background: var(--gold); color: var(--ink);
+  padding: 2px 8px; border: 2px solid var(--ink); border-radius: 8px;
+  white-space: nowrap;
+}
+.toko-admin .upload-form .btn { justify-self: start; }
+
+/* Halaman admin (?admin) — terpisah dari beranda, tanpa hero/katalog */
+body.admin-mode .hero-wrap,
+body.admin-mode .hsi-hero,
+body.admin-mode .hsi-carabeli,
+body.admin-mode .ticker,
+body.admin-mode #showcase,
+body.admin-mode .contact-band,
+body.admin-mode .site-footer,
+.toko-admin body.admin-mode .main-nav { display: none; }
+.toko-admin .admin-wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.toko-admin .admin-wrap h2 { margin: 8px 0 20px; font-size: 48px; }
+.toko-admin .admin-wrap h3 { margin: 28px 0 8px; font-family: "Bangers", "Comic Neue", cursive; font-size: 26px; letter-spacing: .03em; }
+.toko-admin .admin-wrap .card { margin-bottom: 16px; }
+.toko-admin .admin-wrap .upload-form { margin-left: 0; margin-right: 0; max-width: 100%; }
+/* Daftar admin: tiap baris jadi kartu kertas supaya teks terbaca penuh
+   di atas gradasi komik yang gelap (merah/marun/navy). */
+.toko-admin .admin-row { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); padding: 14px 16px; margin-bottom: 14px; }
+.toko-admin .admin-row-title { font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toko-admin .admin-price { white-space: nowrap; }
+.toko-admin .admin-row-title a { color: var(--text); text-decoration: none; }
+.toko-admin .admin-row-title a:hover { text-decoration: underline; color: var(--red); }
+/* Nomor urut: lencana kotak menonjol, bukan teks kecil polos. */
+.toko-admin .admin-num { display: inline-grid; place-items: center; flex: none; min-width: 34px; height: 34px; padding: 0 6px; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); font-family: "Bangers", "Comic Neue", cursive; font-size: 20px; letter-spacing: .03em; transform: rotate(-2deg); }
+.toko-admin .admin-row:nth-child(3n+2) .admin-num { background: var(--red); color: var(--paper); }
+.toko-admin .admin-row:nth-child(3n+3) .admin-num { background: var(--mint); }
+/* Judul + hitungan daftar: stiker/kertas kontras supaya terbaca. */
+.toko-admin #admin-content > h3 { display: inline-block; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1deg); }
+.toko-admin #admin-count { display: inline-block; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 12px; box-shadow: 2px 2px 0 var(--ink); font-weight: 700; margin-bottom: 14px; }
+.toko-admin #admin-content > p.muted.small.center { display: table; margin: 4px auto 0; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 14px; box-shadow: 2px 2px 0 var(--ink); font-weight: 700; }
+/* Tombol aksi per baris (Edit / Hapus / Jadikan Berbayar / Jadikan Gratis). */
+.toko-admin .admin-row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.toko-admin .admin-btn { font-family: "Comic Neue", "Comic Sans MS", cursive; font-size: 13px; font-weight: 700; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.toko-admin .admin-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.toko-admin .admin-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.toko-admin .admin-btn.edit { background: var(--gold); }
+.toko-admin .admin-btn.toggle { background: var(--mint); }
+.toko-admin .admin-btn.del { background: var(--red); color: var(--paper); }
+.toko-admin .admin-btn.del.armed { background: var(--deep-red); }
+.toko-admin .admin-btn.vis { background: var(--navy); color: var(--paper); }
+/* Baris skill yang disembunyikan: redup + tag gelap, tetap ada di admin. */
+.toko-admin .admin-row.is-hidden { opacity: .72; }
+.toko-admin .admin-tag.hidden-tag { background: var(--navy); color: var(--paper); }
+.toko-admin .admin-btn:disabled { opacity: .55; cursor: wait; }
+/* Form edit inline di bawah baris (juga dipakai form mini pindah berbayar/gratis). */
+.toko-admin .admin-edit { margin-top: 12px; background: #fffdf2; border: 2px solid var(--ink); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.toko-admin .admin-edit label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; }
+.toko-admin .admin-edit input[type="text"], .toko-admin .admin-edit textarea, .toko-admin .admin-edit input[type="number"] { background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; font-weight: 700; width: 100%; box-sizing: border-box; color: var(--text); }
+.toko-admin .admin-edit input[type="file"] { font-size: 12px; color: var(--muted); }
+.toko-admin .admin-edit textarea { resize: vertical; }
+.toko-admin .admin-edit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.toko-admin .admin-edit-status { font-size: 13px; font-weight: 700; line-height: 1.5; }
+.toko-admin .admin-edit-status.err { color: var(--red); }
+
+/* Tab Gratis / Berbayar di atas form upload admin */
+.toko-admin .upload-tabs { display: flex; gap: 8px; max-width: 560px; margin: 0 auto 16px; }
+.toko-admin .upload-tab { flex: 1; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.toko-admin .upload-tab.active { background: var(--maroon); color: var(--paper); border-color: var(--ink); }

@@ -6,14 +6,15 @@
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="styles.css?v=20261223b">
+<link rel="stylesheet" href="styles.css?v=20261223c">
+<link rel="stylesheet" href="toko.css?v=20261223c">
 </head>
 <body>
 <main class="shell" id="app">
   <header class="top">
     <div class="brand">
       <img class="brand-logo" src="logo.svg" alt="Logo ArviPay">
-      <span class="brand-name">Arvi<span class="brand-pay">Pay</span></span>
+      <span class="brand-name" v-if="bagian==='arvipay'">Arvi<span class="brand-pay">Pay</span></span><span class="brand-name" v-else>ARV <span class="brand-pay">Supply</span></span>
     </div>
     <span class="badge-live"><span class="dot dot-green"></span>LIVE</span>
   </header>
@@ -26,7 +27,7 @@
   </section>
 
   <section v-else>
-    <div class="sample-banner">DATA CONTOH — prototipe, belum tersambung live</div>
+    <div class="sample-banner">DATA CONTOH — prototipe v3 (23 Des), belum tersambung live</div>
 
     <!-- 2 tombol top bar buat beralih ArviPay <-> Toko -->
     <div class="switcher" role="tablist" aria-label="Pilih bagian admin">
@@ -150,101 +151,135 @@
       </nav>
     </div>
 
-    <!-- ================= TOKO ARV (mengikuti admin toko, gaya sama) ================= -->
-    <div v-else>
-      <div class="page" v-show="halamanToko==='pesanan'">
-        <p class="total-label">PENJUALAN HARI INI</p>
-        <p class="total-amount"><span class="rp-prefix">Rp</span>109.104</p>
-        <p class="muted small total-date">Hari ini, Rab, 23 Des 2026 WIB · 22 skill di katalog</p>
-        <div class="stat-cards">
-          <div class="stat"><div class="lbl">PESANAN LUNAS</div><div class="num">14</div><div class="rp">Rp109.104</div></div>
-          <div class="stat"><div class="lbl">DOWNLOAD GRATIS</div><div class="num">32</div><div class="rp">JJ 31 · Recap 1</div></div>
-          <div class="stat"><div class="lbl">TIDAK COCOK</div><div class="num">{{ belumDibaca }}</div><div class="rp">belum dibaca</div></div>
-        </div>
-        <div class="section-head"><h2>Pembelian terakhir</h2><button type="button" class="btn btn-refresh">↻ Refresh</button></div>
-        <div class="card card-flush">
-          <div class="tx-list">
-            <div class="tx" v-for="t in transaksi" :key="'toko'+t.id">
-              <div class="avatar">{{ t.nama[0] }}</div>
-              <div class="tx-main">
-                <div class="tx-name">{{ t.nama }}<span v-if="t.tier" class="egg-badge" :class="'egg-'+t.tier">{{ t.tier }}</span></div>
-                <div class="tx-sub">{{ t.produk }}</div>
-                <div class="tx-sub"><span class="tx-date">{{ t.tanggal }}</span> · {{ t.jam }} WIB</div>
-              </div>
-              <div class="tx-right"><div class="tx-amt">Rp{{ t.nominal }}</div><span class="pill" :class="t.kelas">{{ t.status }}</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- ================= TOKO ARV: halaman admin toko live (?admin) apa adanya ================= -->
+    <div v-else class="toko-admin">
+<section id="admin-view">
+  <div class="admin-wrap">
+    <p class="muted small"><a href="/">← Kembali ke beranda</a></p>
+    <h2>Admin — ARV Supply</h2>
 
-      <div class="page" v-show="halamanToko==='tidakcocok'">
-        <div class="section-head"><h2>Pembayaran Tidak Cocok</h2>
-          <button type="button" class="btn-tandai" v-if="belumDibaca" @click="tandaiSemua">Tandai semua dibaca</button></div>
-        <div class="card card-flush">
-          <div class="tx-list">
-            <div class="tx" v-for="u in tidakCocok" :key="'tc'+u.id" v-show="!u.dibaca">
-              <div class="avatar">!</div>
-              <div class="tx-main"><div class="tx-name">Rp{{ u.nominal }}</div>
-              <div class="tx-sub"><span class="tx-date">{{ u.tanggal }}</span> · {{ u.jam }} WIB · tanpa order cocok</div></div>
-              <div class="tx-right"><button type="button" class="btn-tandai" @click="u.dibaca=true">Sudah dibaca</button></div>
-            </div>
-            <p v-if="!belumDibaca" class="empty">Semua sudah dibaca.</p>
-          </div>
-        </div>
-      </div>
+    <div id="admin-login" class="card hidden">
+      <h3>Masuk sebagai admin</h3>
+      <p class="muted">Hanya email yang diizinkan bisa masuk: sayfuddd@gmail.com &amp; fridaykirana@gmail.com.</p>
+      <button id="admin-login-btn" class="btn primary" type="button">Masuk dengan Google</button>
+    </div>
 
-      <div class="page" v-show="halamanToko==='telur'">
-        <h2 class="page-title">Telur Misteri</h2>
-        <div class="stat-cards">
-          <div class="stat"><div class="lbl">VOUCHER AKTIF</div><div class="num">6</div><div class="rp">belum dipakai</div></div>
-          <div class="stat"><div class="lbl">TERPAKAI</div><div class="num">11</div><div class="rp">minggu ini</div></div>
-          <div class="stat"><div class="lbl">LEGENDARY</div><div class="num">1</div><div class="rp">100% keluar</div></div>
-        </div>
-        <div class="card card-flush" style="margin-top:14px">
-          <div class="kv-row"><span><span class="egg-badge egg-C">C</span> Common 10%</span><span class="kv-value">4 aktif</span></div>
-          <div class="kv-row"><span><span class="egg-badge egg-R">R</span> Rare 25%</span><span class="kv-value">1 aktif</span></div>
-          <div class="kv-row"><span><span class="egg-badge egg-E">E</span> Epic 50%</span><span class="kv-value">1 aktif</span></div>
-          <div class="kv-row"><span><span class="egg-badge egg-L">L</span> Legendary 100%</span><span class="kv-value">0 aktif</span></div>
-        </div>
-      </div>
+    <div id="admin-rejected" class="card hidden">
+      <h3>Email tidak diizinkan</h3>
+      <p class="muted">Email <strong id="admin-rejected-email"></strong> tidak ada di daftar admin, jadi loginnya ditolak.</p>
+      <p class="muted small"><a href="/">← Kembali ke beranda</a></p>
+    </div>
 
-      <div class="page" v-show="halamanToko==='katalog'">
-        <h2 class="page-title">Katalog &amp; Stok</h2>
-        <input class="search-input" v-model="cari" type="search" placeholder="Cari skill…">
-        <div class="card card-flush">
-          <div class="kv-row" v-for="k in katalogTampil" :key="k.nama">
-            <span><b>{{ k.nama }}</b><br><span class="muted small">{{ k.kategori }} · terjual {{ k.terjual }}</span></span>
-            <span class="kv-right"><span class="kv-value">Rp{{ k.harga }}</span><br><span class="muted small">{{ k.stok }}</span></span>
-          </div>
-          <p v-if="!katalogTampil.length" class="empty">Tidak ketemu.</p>
-        </div>
+    <div id="admin-content">
+      <p class="muted small">Masuk sebagai <strong id="admin-email">sayfuddd@gmail.com</strong></p>
+      <div class="upload-tabs" role="tablist" aria-label="Jenis skill">
+        <button type="button" class="upload-tab" :class="{active: modeUpload==='free'}" @click="modeUpload='free'">Skill Gratis</button>
+        <button type="button" class="upload-tab" :class="{active: modeUpload==='paid'}" @click="modeUpload='paid'">Skill Berbayar</button>
       </div>
+      <form id="upload-form" class="upload-form" v-show="modeUpload==='free'" @submit.prevent>
+        <h3>Upload skill gratis</h3>
+        <p class="muted small">Skill langsung muncul di katalog sebagai GRATIS — tanpa deploy.</p>
+        <label>File skill (.md / .zip) *
+          <input id="up-file" type="file" accept=".md,.zip">
+        </label>
+        <label>Gambar preview (GIF/JPG/PNG) — kirim dulu ke Friday buat dikompres
+          <input id="up-preview" type="file" accept="image/*">
+        </label>
+        <label>Nama skill *
+          <input id="up-title" type="text" maxlength="60" placeholder="cth: Lirik Coding">
+        </label>
+        <label>Deskripsi singkat (1 kalimat) *
+          <input id="up-desc" type="text" maxlength="140" placeholder="cth: Video lirik gaya VS Code 9:16 — typing sinkron vokal.">
+        </label>
+        <label>Kategori
+          <select id="up-cat">
+            <option value="Video Lirik">Video Lirik</option>
+            <option value="Mixed Media">Mixed Media</option>
+            <option value="Starter Kreator">Starter Kreator</option>
+            <option value="__new__">＋ Kategori baru…</option>
+          </select>
+          <input id="up-cat-custom" type="text" maxlength="30" placeholder="Tulis kategori baru" class="hidden" style="margin-top:6px">
+        </label>
+        <label class="check-row"><input id="up-custom-foto" type="checkbox"> Bisa custom pakai foto sendiri</label>
+        <label>Kelebihan skill (opsional — satu poin satu baris)
+          <textarea id="up-points" rows="4" maxlength="600" placeholder="Video lirik gaya VS Code&#10;Typing sinkron vokal&#10;Hasil 9:16 Full HD"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Upload skill Gratis</button>
+        <p class="muted small">File skill disimpan privat — pengunjung mengunduh lewat link sementara dari situs (bukan tautan publik). Maksimal 100 MB per file. Preview di atas 3 MB akan diberi peringatan.</p>
+      </form>
+      <form id="upload-form-paid" class="upload-form" v-show="modeUpload==='paid'" @submit.prevent>
+        <h3>Upload skill berbayar</h3>
+        <p class="muted small">Skill langsung muncul di katalog sebagai BERBAYAR — tanpa deploy. File disimpan privat, hanya bisa diunduh setelah bayar.</p>
+        <label>File skill (.md / .zip) *
+          <input id="up-file-paid" type="file" accept=".md,.zip">
+        </label>
+        <label>Gambar preview (GIF/JPG/PNG) — kirim dulu ke Friday buat dikompres
+          <input id="up-preview-paid" type="file" accept="image/*">
+        </label>
+        <label>Nama skill *
+          <input id="up-title-paid" type="text" maxlength="60" placeholder="cth: Lirik Coding">
+        </label>
+        <label>Deskripsi singkat (1 kalimat) *
+          <input id="up-desc-paid" type="text" maxlength="140" placeholder="cth: Video lirik gaya VS Code 9:16 — typing sinkron vokal.">
+        </label>
+        <label>Kategori
+          <select id="up-cat-paid">
+            <option value="Video Lirik">Video Lirik</option>
+            <option value="Mixed Media">Mixed Media</option>
+            <option value="Starter Kreator">Starter Kreator</option>
+            <option value="__new__">＋ Kategori baru…</option>
+          </select>
+          <input id="up-cat-paid-custom" type="text" maxlength="30" placeholder="Tulis kategori baru" class="hidden" style="margin-top:6px">
+        </label>
+        <label class="check-row"><input id="up-custom-foto-paid" type="checkbox"> Bisa custom pakai foto sendiri</label>
+        <label>Harga tayang (Rp) *
+          <input id="up-price" type="number" step="500" placeholder="cth: 5000">
+        </label>
+        <label>Harga normal (Rp) — opsional, kosongkan kalau tidak ada diskon
+          <input id="up-strike" type="number" step="500" placeholder="cth: 25000">
+        </label>
+        <label>Kelebihan skill (opsional — satu poin satu baris)
+          <textarea id="up-points-paid" rows="4" maxlength="600" placeholder="Video lirik gaya VS Code&#10;Typing sinkron vokal&#10;Hasil 9:16 Full HD"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Upload skill Berbayar</button>
+        <p class="muted small">Harga minimal Rp1.000. Pembeli bayar via QRIS, file dikirim otomatis setelah bayar. Maksimal 100 MB per file. Preview di atas 3 MB akan diberi peringatan.</p>
+      </form>
 
-      <div class="page" v-show="halamanToko==='lainnya'">
-        <h2 class="page-title">Affiliator</h2>
-        <div class="card card-flush">
-          <div class="kv-row" v-for="a in affiliator" :key="'aff'+a.kode">
-            <span><b>{{ a.nama }}</b><br><span class="muted small">{{ a.kode }} · 20%/25%</span></span>
-            <span class="kv-value">Rp{{ a.komisi }}</span>
-          </div>
-        </div>
-        <h2 class="page-title">Flash Sale</h2>
-        <div class="card">
-          <div class="kv-row"><span>Flash Sale Pagi<br><span class="muted small">07.00–10.00 WIB · Rp9.800</span></span><span class="kv-value">sisa 8/10</span></div>
-          <div class="kv-row"><span>Bundle Flash Sale Malam<br><span class="muted small">18.00–22.00 WIB · Rp9.800</span></span><span class="kv-value">sisa 17/20</span></div>
-        </div>
-      </div>
+      <div id="upload-list"></div>
 
-      <nav class="bottom-nav" aria-label="Navigasi Toko ARV">
-        <button v-for="n in navToko" :key="n.id" type="button" class="nav-item" :class="{active: halamanToko===n.id}" @click="halamanToko=n.id">
-          <span class="nav-ico"><span v-html="n.ico"></span><span v-if="n.id==='tidakcocok' && belumDibaca" class="nav-badge">{{ belumDibaca }}</span></span>
-          <span class="nav-label">{{ n.label }}</span>
-        </button>
-      </nav>
+      <form id="ticker-form" class="upload-form" @submit.prevent>
+        <h3>Tulisan berjalan (ticker)</h3>
+        <p class="muted small">Teks yang berjalan di pita atas beranda — 4 kolom, satu kolom per frasa. Tanda ❄ tampil otomatis di antara frasa, ditambah frasa 🎄 Edisi Natal selama edisi Natal. Kosongkan kolom kalau frasanya tidak dipakai. Tersimpan langsung, tanpa deploy.</p>
+        <label>Frasa 1
+          <input id="ticker-1" type="text" value="MOTION GRAFIK" maxlength="40" placeholder="cth: MOTION GRAFIK">
+        </label>
+        <label>Frasa 2
+          <input id="ticker-2" type="text" value="VIDEO LIRIK" maxlength="40" placeholder="cth: VIDEO LIRIK">
+        </label>
+        <label>Frasa 3
+          <input id="ticker-3" type="text" value="INSTALL SKILL AI" maxlength="40" placeholder="cth: INSTALL SKILL AI">
+        </label>
+        <label>Frasa 4
+          <input id="ticker-4" type="text" value="PANDUAN" maxlength="40" placeholder="cth: PANDUAN">
+        </label>
+        <p class="muted small">Pratinjau: <strong id="ticker-preview">MOTION GRAFIK ❄ VIDEO LIRIK ❄ INSTALL SKILL AI ❄ PANDUAN</strong></p>
+        <button class="btn primary" type="submit">💾 Simpan Tulisan Berjalan</button>
+        <button class="btn" type="button" id="ticker-reset">↩ Kembalikan ke bawaan</button>
+        <p id="ticker-status" class="muted small"></p>
+      </form>
+
+      <h3>Skill yang sudah tayang</h3>
+      <p id="admin-count" class="muted small">22 skill tayang (2 gratis + 20 berbayar) • 1 tersembunyi</p>
+      <div id="admin-list"><div class="admin-row"><div class="admin-row-title"><span class="admin-num">01</span> <a href="#" @click.prevent>Lirik Coding JJ</a> </div><div class="muted small">Video Lirik • 7,6 KB • Diunggah 2 Des 2026<br>ID: tvundsj6fzaa • File: lirik-coding-jj.zip</div><div class="admin-row-actions"><button type="button" class="admin-btn edit">✏️ Edit</button><button type="button" class="admin-btn toggle">Jadikan Berbayar</button><button type="button" class="admin-btn vis">🙈 Sembunyikan</button><button type="button" class="admin-btn del">🗑 Hapus</button></div><div class="admin-edit-slot"></div></div><div class="admin-row"><div class="admin-row-title"><span class="admin-num">02</span> <a href="#" @click.prevent>Lirik Coding</a> <span class="admin-price">Rp3.000 <s>Rp30.000</s></span></div><div class="muted small">Video Lirik • 1,2 MB • Diunggah 3 Des 2026<br>ID: lirik-coding • File: lirik-coding.zip</div><div class="admin-row-actions"><button type="button" class="admin-btn edit">✏️ Edit</button><button type="button" class="admin-btn toggle">Jadikan Gratis</button><button type="button" class="admin-btn vis">🙈 Sembunyikan</button><button type="button" class="admin-btn del">🗑 Hapus</button></div><div class="admin-edit-slot"></div></div><div class="admin-row"><div class="admin-row-title"><span class="admin-num">03</span> <a href="#" @click.prevent>Stickman 2.5D Story V2</a> <span class="admin-price">Rp14.600 <s>Rp84.000</s></span></div><div class="muted small">Starter Kreator • 2,4 MB • Diunggah 22 Des 2026<br>ID: stickman-25d-story-v2 • File: stickman-v2.zip</div><div class="admin-row-actions"><button type="button" class="admin-btn edit">✏️ Edit</button><button type="button" class="admin-btn toggle">Jadikan Gratis</button><button type="button" class="admin-btn vis">🙈 Sembunyikan</button><button type="button" class="admin-btn del">🗑 Hapus</button></div><div class="admin-edit-slot"></div></div><div class="admin-row"><div class="admin-row-title"><span class="admin-num">04</span> <a href="#" @click.prevent>Lirik coding v2</a> <span class="admin-price">Rp5.500 <s>Rp55.000</s></span></div><div class="muted small">Video Lirik • 78 KB • Diunggah 22 Des 2026<br>ID: lirik-coding-v2 • File: lirik-coding-v2.zip</div><div class="admin-row-actions"><button type="button" class="admin-btn edit">✏️ Edit</button><button type="button" class="admin-btn toggle">Jadikan Gratis</button><button type="button" class="admin-btn vis">🙈 Sembunyikan</button><button type="button" class="admin-btn del">🗑 Hapus</button></div><div class="admin-edit-slot"></div></div><div class="admin-row is-hidden"><div class="admin-row-title"><span class="admin-num">05</span> <a href="#" @click.prevent>Year-End Credits Recap</a> <span class="admin-tag hidden-tag">🔒 Tersembunyi</span></div><div class="muted small">Mixed Media • 900 KB • Diunggah 18 Des 2026<br>ID: year-end-recap • File: recap.zip</div><div class="admin-row-actions"><button type="button" class="admin-btn edit">✏️ Edit</button><button type="button" class="admin-btn toggle">Jadikan Berbayar</button><button type="button" class="admin-btn vis">👁 Tampilkan</button><button type="button" class="admin-btn del">🗑 Hapus</button></div><div class="admin-edit-slot"></div></div></div>
+
+      <p class="muted small center">File tersimpan aman &amp; tautan tidak kedaluwarsa.</p>
+    </div>
+  </div>
+</section>
     </div>
   </section>
 </main>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=20261223b"></script>
+<script src="app.js?v=20261223c"></script>
 </body>
 </html>
