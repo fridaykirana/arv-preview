@@ -196,3 +196,17 @@ background:#141416;border:1px solid #2c2c30;color:#fff;border-radius:14px;font-w
 .toko-admin .admin-edit-status{color:#bdbdc4}
 .toko-admin .admin-edit-status.err{color:#ff8a8a}
 .toko-admin .upload-item .status{color:#bdbdc4}
+
+/* === v9 audit toko: tombol mati tetap kontras, target form 40px === */
+.toko-admin .admin-btn:disabled{opacity:.9;cursor:not-allowed}
+.toko-admin .upload-form input[type="file"],.toko-admin .admin-edit input[type="file"]{min-height:40px;padding:8px 0}
+.toko-admin .upload-form input[type="text"],.toko-admin .upload-form textarea,.toko-admin .upload-form select,.toko-admin .upload-form input[type="number"],
+.toko-admin .admin-edit input[type="text"],.toko-admin .admin-edit textarea,.toko-admin .admin-edit input[type="number"]{min-height:42px}
+.toko-admin label.check-row{min-height:40px}
+.toko-admin .admin-edit .admin-btn{min-height:44px;flex:1 1 auto;padding:8px 12px;font-size:13px}
+.toko-admin .kv-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
+.toko-admin .chip{background:#141416;border:1px solid #2c2c30;color:#d6d6de}
+.toko-admin .chip.active{background:#FFC61A;border-color:#FFC61A;color:#000}
+.toko-admin .admin-row-title a{display:inline-block;padding:10px 2px;margin:-10px 0}
+.toko-admin .admin-edit select{background:#141416;border:1px solid #2c2c30;color:#fff;border-radius:14px;font-weight:600;min-height:42px;width:100%;padding:8px 10px;font:inherit}
+.toko-admin .upload-form input[type="checkbox"],.toko-admin .admin-edit input[type="checkbox"]{width:26px;height:26px}
