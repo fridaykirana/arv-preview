@@ -1264,6 +1264,26 @@ body.app-home .bar-bawah button.aktif .ikon-svg{background:transparent!important
 .menu-lainnya strong{display:block;font-size:17px;font-weight:900}
 .menu-lainnya span{display:block;color:#b7bcc4;font-size:13.5px;margin-top:5px;line-height:1.45}
 .menu-lainnya button:active,.menu-lainnya a:active{background:#b51b32}
+/* Saklar geser tema Siang|Malam di Lainnya (bos 23 Des 19:46 WIB) */
+.menu-lainnya #tema-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-lainnya #tema-toggle:active{background:#13233a}
+.menu-lainnya .tema-saklar-teks{margin:0}
+.menu-lainnya .tema-saklar-teks span{margin-top:3px}
+.menu-lainnya .tema-rel{position:relative;flex:0 0 auto;width:146px;height:46px;margin:0;
+ background:#0b1626;border:2px solid #2a3d57;border-radius:999px}
+.menu-lainnya .tema-knob{position:absolute;top:3px;left:3px;width:66px;height:36px;margin:0;
+ background:#b51b32;border-radius:999px;transition:transform .28s cubic-bezier(.4,0,.2,1)}
+html:not(.tema-siang) .menu-lainnya .tema-knob{transform:translateX(70px)}
+.menu-lainnya .tema-pilihan{position:absolute;top:0;width:72px;height:42px;margin:0;
+ display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;
+ color:#8d96a3;z-index:1;transition:color .2s}
+.menu-lainnya .tema-pilihan-siang{left:0}
+.menu-lainnya .tema-pilihan-malam{right:0}
+html.tema-siang .menu-lainnya .tema-pilihan-siang{color:#f1efe8!important}
+html:not(.tema-siang) .menu-lainnya .tema-pilihan-malam{color:#f1efe8}
+html.tema-siang .menu-lainnya .tema-rel{background:#e8e5dc;border-color:#cfc9b8}
+html.tema-siang .menu-lainnya #tema-toggle:active{background:#fffdf7}
+#tema-toggle:focus-visible{outline:3px solid #d7263d;outline-offset:2px}
 .cari-beranda-wrap{max-width:560px;margin:22px auto 0;padding:0 20px}
 .ke-katalog{max-width:560px;margin:26px auto 0;padding:0 20px}
 .ke-katalog button{width:100%;background:#b51b32;color:#f1efe8;border:0;font-family:Archivo,sans-serif;
@@ -1604,3 +1624,23 @@ html.tema-siang .visitor-pill{color:#0b1626!important;text-shadow:0 1px 6px rgba
 html.tema-siang .visitor-eye{color:#0b1626}
 html.tema-siang .visitor-pill strong{color:#0b1626}
 html.tema-siang header .logo img{filter:brightness(0)}
+
+/* Download di tombol Beli (bos 23 Des 19:43 WIB): satu tombol nempel
+   berganti Beli/Lanjutkan/Menunggu/Download/Ambil Link Baru; hitung
+   mundur link tepat di atas tombol, bukan di isi halaman. */
+.dl-countdown-bar{margin:0 0 8px!important;padding:8px 11px!important}
+.dl-countdown-bar[hidden]{display:none!important}
+.dl-countdown-bar b{font-size:20px}
+.bundle-dl-item{display:flex;align-items:center;gap:10px;width:100%;
+ box-sizing:border-box;margin:0;padding:13px 14px;background:#13233a;
+ color:#f1efe8;border:1px solid #2a3d57;font-family:Archivo,sans-serif;
+ font-size:15px;font-weight:900;text-align:left;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.bundle-dl-item .bundle-dl-mark{color:#d7263d;font-weight:900}
+.bundle-dl-item.done{color:#b7bcc4}
+.bundle-dl-item.done .bundle-dl-mark{color:#f1efe8}
+html.tema-siang .dl-countdown-bar{background:#fffdf7!important;
+ border-color:#d8d2c2!important;border-left-color:#d7263d!important;color:#0b1626!important}
+html.tema-siang .dl-countdown-bar span{color:#5a6472!important}
+html.tema-siang .bundle-dl-item{background:#fffdf7;color:#0b1626;border-color:#d8d2c2}
+html.tema-siang .bundle-dl-item.done{color:#5a6472}
