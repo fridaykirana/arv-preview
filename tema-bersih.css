@@ -1231,3 +1231,56 @@ body.tb-tema .detail-preview{border-radius:0!important}
 body.tb-tema .pay-actions button,body.tb-tema .pay-actions a,
 body.tb-tema [class*="pay-"] button,body.tb-tema [class*="qr"] button{
  border-radius:0!important;font-family:Archivo,sans-serif!important}
+
+/* ===== Aplikasi 4 tab (bos 23 Des 2026): Beranda Katalog Peti Lainnya ===== */
+.layar{display:none}
+.layar.aktif{display:block;animation:layarMasuk .28s ease both}
+@keyframes layarMasuk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.layar.aktif{animation:none}}
+body.app-home #tb-fabs{display:none!important}
+body.app-home .bar-bawah{left:0!important;right:0!important;bottom:0!important;width:100%!important;
+ border-radius:0!important;background:#07101d!important;border-top:1px solid #2a3d57!important;
+ height:calc(68px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)}
+body.app-home .bar-bawah button{position:relative;font-size:12px!important;font-weight:700;color:#b8ad9c!important;background:transparent!important}
+body.app-home .bar-bawah button.aktif{color:#f3e7d3!important;background:transparent!important}
+body.app-home .bar-bawah button.aktif:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+ width:34px;height:3px;background:#d7263d}
+body.app-home .bar-bawah button.aktif .ikon-svg{background:transparent!important;border-radius:0!important;
+ width:22px!important;height:22px!important;padding:0!important;color:#f3e7d3!important}
+#tab-peti-badge{position:absolute;top:6px;left:calc(50% + 6px);background:#d7263d;color:#f3e7d3;
+ font-size:10.5px;font-weight:900;min-width:18px;height:18px;display:none;place-items:center;padding:0 4px}
+#tab-peti-badge.on{display:grid}
+.layar-kepala{padding:30px 20px 6px;max-width:560px;margin:0 auto}
+.layar-garis{width:46px;height:5px;background:#d7263d;margin-bottom:20px}
+.layar-judul{font-size:42px;line-height:1;font-weight:900;text-transform:uppercase;color:#f3e7d3;margin:0}
+.layar-sub{color:#b8ad9c;font-size:15px;line-height:1.55;margin-top:14px}
+#layar-peti,#layar-lainnya{padding-bottom:40px}
+#peti-layar-isi{max-width:560px;margin:0 auto;padding:10px 20px 0}
+.menu-lainnya{max-width:560px;margin:26px auto 0;padding:0 20px;display:flex;flex-direction:column}
+.menu-lainnya button,.menu-lainnya a{display:block;width:100%;text-align:left;background:#13233a;
+ border:1px solid #2a3d57;border-bottom:0;color:#f3e7d3;padding:20px;cursor:pointer;text-decoration:none;
+ font-family:Archivo,sans-serif;clip-path:none}
+.menu-lainnya>*:last-child{border-bottom:1px solid #2a3d57}
+.menu-lainnya strong{display:block;font-size:17px;font-weight:900}
+.menu-lainnya span{display:block;color:#b8ad9c;font-size:13.5px;margin-top:5px;line-height:1.45}
+.menu-lainnya button:active,.menu-lainnya a:active{background:#b51b32}
+.cari-beranda-wrap{max-width:560px;margin:22px auto 0;padding:0 20px}
+.ke-katalog{max-width:560px;margin:26px auto 0;padding:0 20px}
+.ke-katalog button{width:100%;background:#d7263d;color:#f3e7d3;border:0;font-family:Archivo,sans-serif;
+ font-weight:900;font-size:15px;padding:17px;cursor:pointer;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+body.app-home .kf-feed{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+
+/* Tab bar halaman lain sama flatnya dengan beranda; pill Peti pensiun,
+   Peti sekarang tab. Footer hanya di layar Beranda. */
+#tb-fabs{display:none!important}
+#tb-bar{left:0!important;right:0!important;bottom:0!important;width:100%!important;border-radius:0!important;
+ background:#07101d!important;border-top:1px solid #2a3d57!important;
+ height:calc(68px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)}
+#tb-bar a{position:relative;font-size:12px!important;font-weight:700;color:#b8ad9c!important;background:transparent!important}
+#tb-bar a.aktif{color:#f3e7d3!important;background:transparent!important}
+#tb-bar a.aktif:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+ width:34px;height:3px;background:#d7263d}
+#tb-bar a.aktif .ikon-svg{background:transparent!important;border-radius:0!important;
+ width:22px!important;height:22px!important;padding:0!important;color:#f3e7d3!important}
+body.app-home:not([data-layar="beranda"]) footer{display:none}
