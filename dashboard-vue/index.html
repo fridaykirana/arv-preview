@@ -6,15 +6,23 @@
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="styles.css?v=20261223c">
-<link rel="stylesheet" href="toko.css?v=20261223c">
+<link rel="stylesheet" href="styles.css?v=20261223d">
+<link rel="stylesheet" href="toko.css?v=20261223d">
 </head>
 <body>
 <main class="shell" id="app">
   <header class="top">
-    <div class="brand">
-      <img class="brand-logo" src="logo.svg" alt="Logo ArviPay">
-      <span class="brand-name" v-if="bagian==='arvipay'">Arvi<span class="brand-pay">Pay</span></span><span class="brand-name" v-else>ARV <span class="brand-pay">Supply</span></span>
+    <div class="brand-duo" role="tablist" aria-label="Pilih bagian admin, ketuk logo untuk beralih">
+      <button type="button" class="logo-btn" :class="{active: bagian==='arvipay'}" :disabled="!masuk" @click="beralihKe('arvipay')" aria-label="Logo ArviPay, ketuk untuk ke ArviPay">
+        <img class="logo-img logo-arvipay" src="logo.svg" alt="ArviPay">
+        <span class="logo-label">ArviPay</span>
+      </button>
+      <button type="button" class="logo-btn" :class="{active: bagian==='toko'}" :disabled="!masuk" @click="beralihKe('toko')" aria-label="Logo ARV Supply, ketuk untuk ke Toko ARV">
+        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png" alt="ARV Supply">
+          <span v-if="masuk && belumDibaca" class="brand-badge" :title="belumDibaca + ' pembayaran tidak cocok belum dibaca'">{{ belumDibaca }}</span>
+        </span>
+        <span class="logo-label">Toko ARV</span>
+      </button>
     </div>
     <span class="badge-live"><span class="dot dot-green"></span>LIVE</span>
   </header>
@@ -27,18 +35,11 @@
   </section>
 
   <section v-else>
-    <div class="sample-banner">DATA CONTOH — prototipe v3 (23 Des), belum tersambung live</div>
-
-    <!-- 2 tombol top bar buat beralih ArviPay <-> Toko -->
-    <div class="switcher" role="tablist" aria-label="Pilih bagian admin">
-      <button type="button" class="switch-btn" :class="{active: bagian==='arvipay'}" @click="bagian='arvipay'">ArviPay</button>
-      <button type="button" class="switch-btn" :class="{active: bagian==='toko'}" @click="bagian='toko'">Toko ARV
-        <span v-if="belumDibaca" class="switch-badge">{{ belumDibaca }}</span>
-      </button>
-    </div>
+    <div class="sample-banner">DATA CONTOH — prototipe v4 (23 Des), belum tersambung live</div>
 
     <!-- ================= ARVIPAY (mengikuti dashboard ArviPay sekarang) ================= -->
-    <div v-if="bagian==='arvipay'">
+    <transition :name="arahGeser" mode="out-in">
+    <div v-if="bagian==='arvipay'" key="arvipay" class="bagian-wrap">
       <div class="page" v-show="halamanPay==='order'">
         <div class="capsule-row">
           <div class="capsule">
@@ -143,16 +144,8 @@
         <div class="card"><p class="muted small">Kunci API merchant ArviPay dikelola dari sini.</p></div>
       </div>
 
-      <nav class="bottom-nav" aria-label="Navigasi ArviPay">
-        <button v-for="n in navPay" :key="n.id" type="button" class="nav-item" :class="{active: halamanPay===n.id}" @click="halamanPay=n.id">
-          <span class="nav-ico"><span v-html="n.ico"></span><span v-if="n.id==='perangkat' && belumDibaca" class="nav-badge">{{ belumDibaca }}</span></span>
-          <span class="nav-label">{{ n.label }}</span>
-        </button>
-      </nav>
     </div>
-
-    <!-- ================= TOKO ARV: halaman admin toko live (?admin) apa adanya ================= -->
-    <div v-else class="toko-admin">
+    <div v-else key="toko" class="bagian-wrap toko-admin">
 <section id="admin-view">
   <div class="admin-wrap">
     <p class="muted small"><a href="/">← Kembali ke beranda</a></p>
@@ -172,6 +165,8 @@
 
     <div id="admin-content">
       <p class="muted small">Masuk sebagai <strong id="admin-email">sayfuddd@gmail.com</strong></p>
+      <p class="upload-toggle-row"><button type="button" class="btn primary" @click="formUploadTampil=!formUploadTampil">{{ formUploadTampil ? '✕ Tutup form upload' : '＋ Upload skill' }}</button></p>
+      <div v-show="formUploadTampil" class="upload-panel">
       <div class="upload-tabs" role="tablist" aria-label="Jenis skill">
         <button type="button" class="upload-tab" :class="{active: modeUpload==='free'}" @click="modeUpload='free'">Skill Gratis</button>
         <button type="button" class="upload-tab" :class="{active: modeUpload==='paid'}" @click="modeUpload='paid'">Skill Berbayar</button>
@@ -245,6 +240,7 @@
         <p class="muted small">Harga minimal Rp1.000. Pembeli bayar via QRIS, file dikirim otomatis setelah bayar. Maksimal 100 MB per file. Preview di atas 3 MB akan diberi peringatan.</p>
       </form>
 
+      </div>
       <div id="upload-list"></div>
 
       <form id="ticker-form" class="upload-form" @submit.prevent>
@@ -277,9 +273,16 @@
   </div>
 </section>
     </div>
+    </transition>
+    <nav v-if="bagian==='arvipay'" class="bottom-nav" aria-label="Navigasi ArviPay">
+        <button v-for="n in navPay" :key="n.id" type="button" class="nav-item" :class="{active: halamanPay===n.id}" @click="halamanPay=n.id">
+          <span class="nav-ico"><span v-html="n.ico"></span><span v-if="n.id==='perangkat' && belumDibaca" class="nav-badge">{{ belumDibaca }}</span></span>
+          <span class="nav-label">{{ n.label }}</span>
+        </button>
+      </nav>
   </section>
 </main>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=20261223c"></script>
+<script src="app.js?v=20261223d"></script>
 </body>
 </html>

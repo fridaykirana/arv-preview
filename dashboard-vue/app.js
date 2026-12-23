@@ -5,6 +5,8 @@ createApp({
       masuk: false,
       bagian: 'arvipay',
       modeUpload: 'free',
+      formUploadTampil: false,
+      arahGeser: 'geser-kanan',
       halamanPay: 'order',
       halamanToko: 'pesanan',
       filterAktif: 'Semua',
@@ -66,5 +68,6 @@ createApp({
   },
   methods: {
     tandaiSemua() { this.tidakCocok.forEach(u => { u.dibaca = true; }); },
+    beralihKe(tujuan) { if (!this.masuk || tujuan === this.bagian) return; this.arahGeser = tujuan === 'toko' ? 'geser-kanan' : 'geser-kiri'; this.bagian = tujuan; window.scrollTo(0, 0); },
   },
 }).mount('#app');
