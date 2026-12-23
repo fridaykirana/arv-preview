@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin ARV — Prototipe Vue</title>
+<style>
+:root{--navy:#1a2a4f;--panel:#22335c;--panel2:#2a3d6b;--ink:#f5f5f6;--mut:#aeb9d4;--crim:#af1b32;--crim2:#d92b47;--ok:#2fbf71;--warn:#f5b83d;--line:rgba(245,245,246,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+:focus-visible{outline:2px solid var(--crim2);outline-offset:2px}
+/* login */
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.logo{font-weight:900;letter-spacing:.06em;font-size:22px}.logo b{color:var(--crim2)}
+.login-card p{color:var(--mut);margin:8px 0 20px}
+.login-card label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--crim);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;min-height:48px}
+.btn:active{background:var(--crim2)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.small{min-height:38px;padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.full{width:100%;margin-top:20px}
+.note{font-size:12.5px;color:var(--warn);margin-top:14px;text-align:center}
+/* shell */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100dvh}
+.side{background:rgba(0,0,0,.22);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100dvh;overflow:auto}
+.side .logo{padding:2px 8px 4px}
+.side .sub{color:var(--mut);font-size:12px;padding:0 8px 14px}
+.group{margin-top:16px}
+.group h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 8px 7px;display:flex;align-items:center;gap:7px}
+.group h3 i{width:8px;height:8px;border-radius:50%;background:var(--crim2);display:inline-block}
+.group.pay h3 i{background:var(--ok)}
+.nav{display:grid;gap:2px}
+.nav button{text-align:left;padding:10px 12px;border-radius:10px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.nav button.on{background:var(--panel2);color:var(--ink);font-weight:700}
+.badge{background:var(--crim);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.badge.ok{background:var(--ok);color:#06280f}
+.main{padding:20px;max-width:1080px;width:100%;margin:0 auto}
+.banner{background:rgba(245,184,61,.13);border:1px solid rgba(245,184,61,.45);color:#ffd98a;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.head h1{font-size:23px}
+.head .crumb{color:var(--mut);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .k{color:var(--mut);font-size:12.5px}
+.card .v{font-size:24px;font-weight:800;margin-top:4px}
+.card .d{font-size:12.5px;color:var(--mut);margin-top:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.row .btn{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid rgba(245,245,246,.07);vertical-align:top}
+.pill{font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:rgba(47,191,113,.18);color:#6fe3a5}
+.pill.warn{background:rgba(245,184,61,.18);color:#ffd98a}
+.pill.bad{background:rgba(217,43,71,.2);color:#ff8fa3}
+.pill.mut{background:rgba(174,185,212,.16);color:var(--mut)}
+.mut{color:var(--mut);font-size:12.5px}
+.unread{background:rgba(217,43,71,.09)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--ok);box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+.dot.off{background:var(--crim2);box-shadow:0 0 0 4px rgba(217,43,71,.18)}
+.bar{height:8px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--crim2);border-radius:99px}
+.bar i.ok{background:var(--ok)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:7px 14px;color:var(--mut);min-height:38px}
+.chips button.on{background:var(--ink);color:var(--navy);font-weight:700;border-color:var(--ink)}
+@media(max-width:760px){
+ .shell{grid-template-columns:1fr}
+ .side{position:sticky;top:0;height:auto;z-index:5;padding:12px;background:var(--navy);border-right:0;border-bottom:1px solid var(--line)}
+ .side .sub{display:none}
+ .group{margin-top:10px}
+ .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+ .nav button{white-space:nowrap;border:1px solid var(--line);padding:8px 13px;min-height:40px}
+ .main{padding:14px 12px 40px}
+ table{font-size:12.5px}
+ .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="./vue.global.prod.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
