@@ -1656,3 +1656,106 @@ body .seksi-telur h2 em{color:inherit!important;
  border-bottom:5px solid #d7263d}
 html.tema-siang body .judul-katalog em,
 html.tema-siang body .carabeli h2 em{color:#b51b32!important}
+
+/* Parallax papercut tema Siang (bos 23 Des 20:15 WIB): siang jangan
+   polos, rasa sama malam. Akar polosnya body krem opak menutup lapisan
+   .tb-parallax (z-index:-1). Siang: body transparan, langit krem,
+   matahari merah hemat, awan putih, bukit/kota navy bertingkat makin
+   pekat ke depan, kartu krem semi transparan supaya lapisan terlihat
+   di sela tanpa mengorbankan keterbacaan teks navy. Gerak, kecepatan,
+   dan reduced-motion memakai mekanisme malam yang sama; tanpa aset
+   baru, ringan di HP low-end. */
+html.tema-siang{background:#e8e5dc}
+html.tema-siang body{background:transparent!important}
+html.tema-siang header{background:rgba(241,239,232,.86)!important;
+ backdrop-filter:blur(10px)}
+html.tema-siang .strip{background:rgba(232,229,220,.78)!important}
+html.tema-siang .tb-parallax{
+ background:radial-gradient(46% 30% at 72% 8%,rgba(215,38,61,.20),rgba(215,38,61,0) 70%),
+  linear-gradient(180deg,#f8f4e9 0%,#f1efe8 34%,#e9e4d4 62%,#ddd4bd 100%)}
+/* Bintang malam jadi titik navy samar; bulan sabit jadi matahari merah
+   utuh (masker sabit dilepas), halo merah tipis. */
+html.tema-siang .tb-parallax .langit circle{fill:#0b1626;opacity:.14}
+html.tema-siang .tb-parallax .langit circle:nth-of-type(47){
+ fill:#d7263d;opacity:.14}
+html.tema-siang .tb-parallax .langit circle:nth-of-type(48){
+ fill:#d7263d;opacity:.92;mask:none}
+html.tema-siang .tb-parallax .awan-jauh g{fill:#ffffff}
+html.tema-siang .tb-parallax .awan-dekat g{fill:#fffdf7}
+html.tema-siang .tb-parallax .bukit-jauh path{fill:#c3cddd}
+html.tema-siang .tb-parallax .kota path{fill:#8298b8}
+html.tema-siang .tb-parallax .kota rect{fill:#f8f4e9}
+html.tema-siang .tb-parallax .kota rect:nth-of-type(9){fill:#d7263d}
+html.tema-siang .tb-parallax .bukit-dekat path{fill:#526f9c}
+/* Kartu siang semi transparan: papercut menembus lembut, teks navy
+   tetap di atas krem yang cukup pekat untuk dibaca. */
+html.tema-siang .kecil-card,html.tema-siang .tb-kartu,
+html.tema-siang .menu-lainnya>*,html.tema-siang .vault-tiket,
+html.tema-siang .info-harga-pop{
+ background:rgba(255,253,247,.86)!important}
+html.tema-siang .kartu-info,html.tema-siang .langkah,
+html.tema-siang .kp-kartu{
+ background:rgba(255,253,247,.84)!important;color:#0b1626!important}
+html.tema-siang .kartu-info *,html.tema-siang .langkah *,
+html.tema-siang .kp-kartu *{color:#0b1626!important}
+html.tema-siang .bar-bawah{background:rgba(255,253,247,.94)!important}
+
+/* Koreksi siang: aturan aplikasi .tb-parallax{background:#0b1626!important}
+   dan opacity lapisan .35/.55 menimpa langit krem di atas. Siang wajib
+   menang, lapisan kembali pekat seperti malam. */
+html.tema-siang .tb-parallax{
+ background:radial-gradient(46% 30% at 72% 8%,rgba(215,38,61,.20),rgba(215,38,61,0) 70%),
+  linear-gradient(180deg,#f8f4e9 0%,#f1efe8 34%,#e9e4d4 62%,#ddd4bd 100%)!important}
+html.tema-siang .tb-parallax .langit{opacity:1!important}
+html.tema-siang .tb-parallax .awan-jauh{opacity:.85!important}
+html.tema-siang .tb-parallax .awan-dekat{opacity:.60!important}
+html.tema-siang .tb-parallax .bukit-jauh{opacity:.96!important}
+html.tema-siang .tb-parallax .kota{opacity:1!important}
+html.tema-siang .tb-parallax .bukit-dekat{opacity:1!important}
+html.tema-siang .tb-parallax .awan-jauh g{fill:#e0d9c6}
+
+/* Kartu siang beda jelas dari latar (bos 23 Des 20:17 WIB): krem jauh
+   lebih terang dari langit, garis navy tipis, bayangan kertas offset
+   navy, teks navy kontras. Bukan krem di atas krem. */
+html.tema-siang .kecil-card,html.tema-siang .tb-kartu,
+html.tema-siang .menu-lainnya>*,html.tema-siang .vault-tiket,
+html.tema-siang .info-harga-pop,html.tema-siang .kartu-info,
+html.tema-siang .langkah,html.tema-siang .kp-kartu{
+ background:#fffef9!important;border:1.5px solid #0b1626!important;
+ box-shadow:5px 5px 0 rgba(11,22,38,.85)!important;color:#0b1626!important}
+html.tema-siang .search-box,html.tema-siang .cari{
+ background:#fffef9!important;border:1.5px solid #0b1626!important;
+ box-shadow:5px 5px 0 rgba(11,22,38,.85)!important}
+html.tema-siang .kecil-terjual,html.tema-siang .vt-kiri small,
+html.tema-siang .vt-kanan small{color:#46536a!important}
+
+/* Detail siang: teks krem malam di atas langit krem tidak terbaca.
+   Judul/meta/deskripsi/FAQ jadi navy, panel poin tetap navy teks krem,
+   header dan tab bar detail ikut krem siang. */
+html.tema-siang body.tb-tema header,html.tema-siang body.tb-tema .site-header{
+ background:rgba(241,239,232,.90)!important;border-bottom:1px solid #d8d2c2!important}
+html.tema-siang body.tb-tema header nav a,
+html.tema-siang body.tb-tema .site-header nav a{color:#46536a!important}
+html.tema-siang body.tb-tema .detail-title,
+html.tema-siang body.tb-tema #download-view h1,
+html.tema-siang body.tb-tema #download-view h2,
+html.tema-siang body.tb-tema .skill-faq-detail h3,
+html.tema-siang body.tb-tema .skill-faq-detail h4{color:#0b1626!important}
+html.tema-siang body.tb-tema #dl-meta,
+html.tema-siang body.tb-tema .detail-desc,
+html.tema-siang body.tb-tema .detail-desc p,
+html.tema-siang body.tb-tema .product-desc,
+html.tema-siang body.tb-tema .product-meta,
+html.tema-siang body.tb-tema #download-view>p:first-child a,
+html.tema-siang body.tb-tema #download-view .tb-terjual,
+html.tema-siang body.tb-tema .skill-faq-item p{color:#33415c!important}
+html.tema-siang body.tb-tema .detail-points li{color:#f1efe8!important}
+html.tema-siang #tb-bar{background:rgba(255,253,247,.96)!important;
+ border-top:1.5px solid #0b1626!important}
+html.tema-siang #tb-bar a,html.tema-siang #tb-bar button{color:#46536a!important}
+html.tema-siang #tb-bar a.aktif,html.tema-siang #tb-bar button.terbuka{
+ color:#b51b32!important}
+html.tema-siang body.tb-tema #dl-desc,
+html.tema-siang body.tb-tema #dl-desc p{color:#33415c!important}
+html.tema-siang body.tb-tema header .brand-logo-img,
+html.tema-siang body.tb-tema .site-header .brand-logo-img{filter:brightness(0)}
