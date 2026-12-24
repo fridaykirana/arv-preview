@@ -1,3 +1,7 @@
 /* Font saja: Archivo persis mockup Erza (24 Des 2026). Layout/warna tidak diubah. */
 @font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html,body,button,input,select,textarea,body *{font-family:Archivo,Inter,system-ui,sans-serif!important}
+/* Headline beranda saja: gaya mockup (24 Des 2026). Lain tidak diubah. */
+.hero h1{font-family:Archivo,Inter,system-ui,sans-serif!important;font-size:42px!important;line-height:1.04!important;font-weight:900!important;letter-spacing:-.01em!important;text-transform:none!important;color:#F3EFE3!important}
+body.app-home .hero h1 em{font-family:Archivo,Inter,system-ui,sans-serif!important;font-style:normal!important;font-weight:900!important;color:#E63946!important}
+html.tema-siang .hero h1{color:#0B1E3A!important}
