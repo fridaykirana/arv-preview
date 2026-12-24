@@ -17,7 +17,6 @@
   var css = document.createElement("style");
   css.textContent =
     "html.tema-fade,html.tema-fade body,html.tema-fade body *:not(video):not(canvas){transition:background-color 1s ease,color 1s ease,border-color 1s ease,fill 1s ease,stroke 1s ease,box-shadow 1s ease!important}" +
-    "::view-transition-old(root),::view-transition-new(root){animation-duration:1s;animation-timing-function:ease}" +
     ".menu-lainnya #tema-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:20px;background:#13233a;border:1px solid #2a3d57;border-bottom:0;color:#f1efe8}" +
     "html.tema-siang .menu-lainnya #tema-toggle{background:#fffef9;border-color:#1c3d6e;color:#10233f}" +
     ".tema-seg{display:flex!important;flex-direction:row;gap:4px;background:rgba(127,140,160,.18);border:1px solid rgba(127,140,160,.35);border-radius:999px;padding:4px;flex:none}" +
@@ -93,13 +92,14 @@
         b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
       });
     }
-    if (animate && berubah && document.startViewTransition &&
+    if (animate && berubah &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.startViewTransition(ubah);
-    } else if (animate && berubah) {
+      /* transisi warna mulus 1 detik: elemen diam, warna berubah pelan */
       root.classList.add("tema-fade");
-      ubah();
-      setTimeout(function () { root.classList.remove("tema-fade"); }, 1100);
+      void root.offsetWidth; /* paksa reflow supaya transisi kepasang sebelum warna ganti */
+      requestAnimationFrame(function () { ubah(); });
+      clearTimeout(root.__temaFadeT);
+      root.__temaFadeT = setTimeout(function () { root.classList.remove("tema-fade"); }, 1150);
     } else {
       ubah();
     }
@@ -129,6 +129,7 @@
         '<button type="button" data-mode="malam">Malam</button></span>';
       lama.replaceWith(wrap);
       wrap.addEventListener("click", function (e) {
+        e.stopPropagation(); /* handler toggle lama nempel di #tema-toggle: klik pilihan bukan toggle */
         var b = e.target.closest("button[data-mode]");
         if (!b) return;
         mode = b.dataset.mode;
