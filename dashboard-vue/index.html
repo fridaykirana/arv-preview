@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261223i2">
-<link rel="stylesheet" href="styles.css?v=20261223i2">
-<link rel="stylesheet" href="toko.css?v=20261223i2">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261224v10">
+<link rel="stylesheet" href="styles.css?v=20261224v10">
+<link rel="stylesheet" href="toko.css?v=20261224v10">
 </head>
 <body>
 <main class="shell" id="app">
   <header class="top">
     <div class="brand-duo" aria-label="Pilih bagian admin, ketuk logo untuk beralih">
       <button type="button" class="logo-btn" :class="{active: bagian==='arvipay'}" :disabled="!masuk" :aria-pressed="bagian==='arvipay'" @click="beralihKe('arvipay')" aria-label="Logo ArviPay, ketuk untuk ke ArviPay">
-        <img class="logo-img logo-arvipay" src="logo.svg?v=20261223i2" alt="ArviPay">
+        <img class="logo-img logo-arvipay" src="logo.svg?v=20261224v10" alt="ArviPay">
         <span class="logo-label">ArviPay</span>
       </button>
       <button type="button" class="logo-btn" :class="{active: bagian==='toko'}" :disabled="!masuk" :aria-pressed="bagian==='toko'" @click="beralihKe('toko')" aria-label="Logo ARV Supply, ketuk untuk ke Toko ARV">
-        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261223i2" alt="ARV Supply">
+        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261224v10" alt="ARV Supply">
           <span v-if="masuk && belumDibaca" class="brand-badge" :title="belumDibaca + ' pembayaran tidak cocok'">{{ belumDibaca }}</span>
         </span>
         <span class="logo-label">Toko ARV</span>
@@ -30,13 +30,13 @@
   <!-- Login admin asli: Google, allowlist sayfuddd & fridaykirana. Tanpa login tidak ada data dimuat. -->
   <section v-if="!masuk" class="card login-card">
     <h2>Masuk sebagai admin</h2>
-    <p class="muted">Satu pintu admin ArviPay dan admin toko. Masuk dengan akun Google admin: sayfuddd@gmail.com &amp; fridaykirana@gmail.com. Data asli, baca saja · v9.</p>
+    <p class="muted">Satu pintu admin ArviPay dan admin toko. Masuk dengan akun Google admin: sayfuddd@gmail.com &amp; fridaykirana@gmail.com. Data asli, bisa dipakai · v10.</p>
     <button class="btn primary btn-block" type="button" :disabled="memuat" @click="loginGoogle">{{ memuat ? 'Memuat…' : 'Masuk dengan Google' }}</button>
     <p v-if="galat" class="error">{{ galat }}</p>
   </section>
 
   <section v-else>
-    <div class="sample-banner"><span>DATA ASLI — baca saja · v9 (23 Des) · dimuat {{ dimuatPada }} WIB · {{ email }}</span> <button type="button" class="btn-tandai" @click="keluar">Keluar</button></div>
+    <div class="sample-banner"><span>DATA ASLI — bisa dipakai · v10 · dimuat {{ dimuatPada }} WIB · {{ email }}</span> <button type="button" class="btn-tandai" @click="keluar">Keluar</button></div>
     <p v-if="galat" class="error">{{ galat }}</p>
     <p v-if="tersalin" class="muted small" role="status">{{ tersalin === 'gagal' ? 'Gagal menyalin.' : 'Tersalin: ' + tersalin }}</p>
 
@@ -87,7 +87,7 @@
                 <div class="tx-amt">Rp{{ t.nominal }}</div>
                 <span class="pill" :class="t.kelas">{{ t.status }}</span>
               </div>
-              <div class="tx-action" v-if="t.status==='Menunggu'"><button type="button" class="btn-tandai" disabled title="Baca saja">Tandai lunas (baca saja)</button></div>
+              <div class="tx-action" v-if="t.status==='Menunggu'"><button type="button" class="btn-tandai" :disabled="aksiSibuk" @click="tandaiLunas(t)">Tandai lunas</button></div>
             </div>
             <p v-if="!transaksiTampil.length" class="empty">Tidak ada transaksi status ini.</p>
           </div>
@@ -105,7 +105,7 @@
           <div class="kv-row"><span class="muted">Baterai</span><span class="kv-value">{{ l.baterai }}</span></div>
           <div class="kv-row"><span class="muted">Antrean kirim</span><span class="kv-value">{{ l.antrean }}</span></div>
           <p class="error" v-if="l.bateraiDioptimasi">Optimasi baterai aktif di HP ini — listener bisa ditidurkan sistem.</p>
-          <button v-if="!l.online" type="button" class="btn-archive" disabled title="Baca saja">Arsip perangkat (baca saja)</button>
+          <button v-if="!l.online" type="button" class="btn-archive" :disabled="aksiSibuk" @click="arsipPerangkat(l)">Arsip perangkat</button>
         </div>
         <div class="card" v-if="!listeners.length"><p class="empty">Belum ada perangkat listener terpasang.</p></div>
 
@@ -138,7 +138,7 @@
         <h2 class="page-title">Pairing Perangkat</h2>
         <div class="card">
           <p class="muted small">Kode pairing untuk menghubungkan HP listener (aplikasi ArviPay). Berlaku 15 menit, sekali pakai — buat kode baru setiap kali pairing perangkat baru / install ulang. Jangan dibagikan ke orang lain.</p>
-          <button type="button" class="btn primary btn-block" disabled title="Baca saja">Buat Kode Pairing (baca saja)</button>
+          <button type="button" class="btn primary btn-block" :disabled="aksiSibuk" @click="buatPairing">Buat Kode Pairing</button><p v-if="kodePairing" class="muted center">Kode: <strong>{{ kodePairing }}</strong></p>
           <div class="kv-row"><span class="muted small">API Base</span><button type="button" class="btn-tandai" @click="salin('https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1','API Base')">Salin</button></div>
           <p class="device-id">https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1</p>
         </div>
@@ -149,7 +149,7 @@
           <div v-if="arsipBuka">
             <div class="kv-row" v-for="l in arsipListeners" :key="l.deviceId">
               <span>{{ l.nama }}<br><span class="muted small">Offline · terakhir sinyal {{ l.sinyal }}</span></span>
-              <button type="button" class="btn-restore" disabled title="Baca saja">Pulihkan (baca saja)</button>
+              <button type="button" class="btn-restore" :disabled="aksiSibuk" @click="pulihkanPerangkat(l)">Pulihkan</button>
             </div>
           </div>
         </div>
@@ -157,7 +157,7 @@
 
       <div class="page" v-show="halamanPay==='affiliate'">
         <h2 class="page-title">Affiliate</h2>
-        <p class="muted small">Kode voucher untuk affiliator pilihan bos. Diskon pembeli dan komisi bisa diatur per affiliator; komisi hanya lahir dari order lunas. Nomor pembayaran tidak dimuat di mode baca saja.</p>
+        <p class="muted small">Kode voucher untuk affiliator pilihan bos. Diskon pembeli dan komisi bisa diatur per affiliator; komisi hanya lahir dari order lunas. Nomor pembayaran tidak dimuat di mode bisa dipakai.</p>
         <div class="aff-hero">
           <div class="aff-hero-stat"><span>Total penghasilan komisi</span><b>Rp{{ fmt(affTotalPenghasilan) }}</b></div>
           <div class="aff-hero-stat"><span>Jumlah order dari kode</span><b>{{ affTotalOrder }}</b></div>
@@ -182,7 +182,7 @@
           <div class="aff-head">
             <span class="aff-avatar" :class="{off: !a.aktif}">{{ a.nama[0] }}</span>
             <span><span class="aff-name">{{ a.nama }}</span><span class="aff-code" :class="{off: !a.aktif}">{{ a.kode }} · {{ a.aktif ? 'aktif' : 'nonaktif' }}</span></span>
-            <button type="button" class="switch" role="switch" :aria-checked="a.aktif" :aria-label="'Aktifkan/matikan kode ' + a.kode" disabled title="Baca saja"><span class="switch-knob"></span></button>
+            <button type="button" class="switch" role="switch" :aria-checked="a.aktif"  :aria-label="'Aktifkan/matikan kode ' + a.kode" :disabled="aksiSibuk" @click="toggleAffiliator(a)"><span class="switch-knob"></span></button>
           </div>
           <div class="aff-stats">
             <div class="aff-stat"><span>Diskon / komisi</span><b>{{ a.diskon }}% / {{ a.levelRate }}%</b></div>
@@ -196,7 +196,7 @@
             <span class="muted small">{{ a.bayar }} · a.n. {{ a.akun }}</span>
             <span class="muted small">{{ a.email }} · nomor pembayaran tidak dimuat (baca saja)</span>
           </div>
-          <button v-if="a.terkumpul > 0" type="button" class="btn aff-pay" disabled title="Baca saja">Tandai sisa Rp{{ fmt(a.terkumpul) }} sudah dibayar (baca saja)</button>
+          <button v-if="a.terkumpul > 0" type="button" class="btn aff-pay" :disabled="aksiSibuk" @click="tandaiAffiliatorDibayar(a)">Tandai sisa Rp{{ fmt(a.terkumpul) }} sudah dibayar</button>
           <div class="aff-btn-row">
             <button type="button" class="btn aff-btn-ghost" disabled title="Baca saja">Edit</button>
             <button type="button" class="btn aff-btn-ghost" disabled title="Baca saja">✉ Ringkasan</button>
@@ -243,7 +243,7 @@
               </div>
               <div class="tx-action">
                 <span class="muted small">{{ m.shown ? 'Tampil di toko' : 'Tidak tampil' }}</span>
-                <button type="button" class="switch" role="switch" :aria-checked="m.shown" :aria-label="'Tampilkan masukan dari ' + m.nama + ' di toko'" disabled title="Baca saja"><span class="switch-knob"></span></button>
+                <button type="button" class="switch" role="switch" :aria-checked="m.shown"  :aria-label="'Tampilkan masukan dari ' + m.nama + ' di toko'" :disabled="aksiSibuk" @click="toggleMasukan(m)"><span class="switch-knob"></span></button>
                 <button type="button" class="btn-archive" disabled title="Baca saja">Hapus (baca saja)</button>
               </div>
             </div>
@@ -251,7 +251,7 @@
           </div>
         </div>
         <h2 class="page-title">Target Email Tahap 2</h2>
-        <p class="muted small">Pembeli yang siap ditanya pengalaman memakai skill. Salin tautan form untuk email tindak lanjut. Email ditampilkan tersamar di mode baca saja.</p>
+        <p class="muted small">Pembeli yang siap ditanya pengalaman memakai skill. Salin tautan form untuk email tindak lanjut. Email ditampilkan tersamar di mode bisa dipakai.</p>
         <div class="card">
           <div class="kv-row"><span>Siap dikirim</span><span class="kv-value">{{ targetSiap }}</span></div>
           <p class="muted small" v-if="targetEmailGalat">{{ targetEmailGalat }}</p>
@@ -292,7 +292,7 @@
         </div>
         <button type="button" class="btn btn-block btn-ghost" :disabled="memuat" @click="muatData">Muat Ulang</button>
         <button type="button" class="btn btn-block btn-danger-outline" @click="keluar">Keluar</button>
-        <p class="muted small center">ArviPay · data LIVE dari server · baca saja v9</p>
+        <p class="muted small center">ArviPay · data LIVE dari server · bisa dipakai v10</p>
       </div>
     </div>
 
@@ -308,7 +308,7 @@
       </div>
     </div>
     <div id="admin-content">
-      <p class="muted small">Masuk sebagai <strong>{{ email }}</strong> · baca saja, tombol tulis dimatikan</p>
+      <p class="muted small">Masuk sebagai <strong>{{ email }}</strong> · aksi tahap aman aktif, upload/hapus/refund tetap mati</p>
       <p class="upload-toggle-row"><button type="button" class="btn primary" :aria-expanded="formUploadTampil" @click="formUploadTampil=!formUploadTampil">{{ formUploadTampil ? '✕ Tutup form upload' : '＋ Upload skill' }}</button></p>
       <div v-show="formUploadTampil" class="upload-panel">
       <div class="upload-tabs" aria-label="Jenis skill">
@@ -353,16 +353,16 @@
       <div id="upload-list"></div>
 
       <p class="upload-toggle-row"><button type="button" class="btn primary" :aria-expanded="formTickerTampil" @click="formTickerTampil=!formTickerTampil">{{ formTickerTampil ? '✕ Tutup Tulisan berjalan' : '✏️ Tulisan berjalan' }}</button></p>
-      <form id="ticker-form" class="upload-form" v-show="formTickerTampil" @submit.prevent><fieldset disabled style="border:0;padding:0;margin:0">
+      <form id="ticker-form" class="upload-form" v-show="formTickerTampil" @submit.prevent="simpanTicker"><fieldset :disabled="aksiSibuk" style="border:0;padding:0;margin:0">
         <h3>Tulisan berjalan (ticker)</h3>
         <p class="muted small">Teks yang berjalan di pita atas beranda — 4 kolom, satu kolom per frasa. Tanda ✦ disisipkan otomatis di antara frasa. Kosongkan kolom kalau frasanya tidak dipakai. Nilai di bawah dibaca langsung dari backend yang sama dengan toko.</p>
-        <label>Frasa 1<input id="ticker-1" type="text" :value="tickerFrasa[0]" maxlength="40" placeholder="cth: MOTION GRAFIK"></label>
-        <label>Frasa 2<input id="ticker-2" type="text" :value="tickerFrasa[1]" maxlength="40" placeholder="cth: VIDEO LIRIK"></label>
-        <label>Frasa 3<input id="ticker-3" type="text" :value="tickerFrasa[2]" maxlength="40" placeholder="cth: INSTALL SKILL AI"></label>
-        <label>Frasa 4<input id="ticker-4" type="text" :value="tickerFrasa[3]" maxlength="40" placeholder="cth: TUTORIAL"></label>
+        <label>Frasa 1<input id="ticker-1" type="text" v-model="tickerFrasa[0]" maxlength="40" placeholder="cth: MOTION GRAFIK"></label>
+        <label>Frasa 2<input id="ticker-2" type="text" v-model="tickerFrasa[1]" maxlength="40" placeholder="cth: VIDEO LIRIK"></label>
+        <label>Frasa 3<input id="ticker-3" type="text" v-model="tickerFrasa[2]" maxlength="40" placeholder="cth: INSTALL SKILL AI"></label>
+        <label>Frasa 4<input id="ticker-4" type="text" v-model="tickerFrasa[3]" maxlength="40" placeholder="cth: TUTORIAL"></label>
         <p class="muted small">Pratinjau: <strong id="ticker-preview">{{ tickerTeks }}</strong></p>
-        <button class="btn primary" type="submit" disabled>💾 Simpan Tulisan Berjalan (baca saja)</button>
-        <button class="btn" type="button" id="ticker-reset" disabled>↩ Kembalikan ke bawaan (baca saja)</button>
+        <button class="btn primary" type="submit">💾 Simpan Tulisan Berjalan</button>
+        <button class="btn" type="button" @click="resetTicker">↩ Kembalikan ke bawaan</button>
       </fieldset></form>
 
       <h3>Skill yang sudah tayang</h3>
@@ -387,19 +387,19 @@
             <button type="button" class="admin-btn vis" data-buka="vis" :aria-expanded="panelKatalog[k.id]==='vis'" @click="bukaPanel(k.id,'vis')">{{ k.tersembunyi ? '👁 Tampilkan' : '🙈 Sembunyikan' }}</button>
             <button type="button" class="admin-btn del" data-buka="del" :aria-expanded="panelKatalog[k.id]==='del'" @click="bukaPanel(k.id,'del')">🗑 Hapus</button>
           </div>
-          <form v-if="panelKatalog[k.id]==='edit'" class="admin-edit" @submit.prevent><fieldset disabled style="border:0;padding:0;margin:0;display:grid;gap:10px">
-            <label>Nama skill *<input type="text" maxlength="60" :value="k.nama"></label>
-            <label>Deskripsi singkat (1 kalimat) *<input type="text" maxlength="140" :value="k.deskripsi"></label>
-            <label>Kategori<select><option v-for="kat in kategori" :key="kat" :value="kat" :selected="kat===k.kategori">{{ kat }}</option><option value="__new__">＋ Kategori baru…</option></select></label>
-            <label class="check-row"><input type="checkbox" :checked="k.customFoto"> Bisa custom pakai foto sendiri</label>
-            <label>Kelebihan skill (satu poin satu baris)<textarea rows="3" maxlength="600" :value="k.points"></textarea></label>
+          <form v-if="panelKatalog[k.id]==='edit'" class="admin-edit" @submit.prevent="simpanEditKatalog(k,$event)"><fieldset :disabled="aksiSibuk" style="border:0;padding:0;margin:0;display:grid;gap:10px">
+            <label>Nama skill *<input name="title" type="text" maxlength="60" :value="k.nama" required></label>
+            <label>Deskripsi singkat (1 kalimat) *<input name="description" type="text" maxlength="140" :value="k.deskripsi" required></label>
+            <label>Kategori<select name="category"><option v-for="kat in kategori" :key="kat" :value="katSlug(kat)" :selected="kat===k.kategori">{{ kat }}</option></select></label>
+            <label class="check-row"><input name="custom_foto" type="checkbox" :checked="k.customFoto"> Bisa custom pakai foto sendiri</label>
+            <label>Kelebihan skill (satu poin satu baris)<textarea name="points" rows="3" maxlength="600" :value="k.points"></textarea></label>
             <label>Gambar preview baru (opsional — kosongkan kalau tidak diganti)<input type="file" accept="image/*"></label>
             <label>File skill baru (opsional — kosongkan kalau tidak diganti)<input type="file" accept=".md,.zip"></label>
             <template v-if="k.berbayar">
-              <label>Harga tayang (Rp) *<input type="number" step="500" :value="k.hargaNum"></label>
-              <label>Harga coret (Rp) — opsional<input type="number" step="500" :value="k.coret ? k.coret.replace(/\./g,'') : ''"></label>
+              <label>Harga tayang (Rp) *<input name="price" type="number" min="1000" step="500" :value="k.hargaNum" required></label>
+              <label>Harga coret (Rp) — opsional<input name="strike_price" type="number" step="500" :value="k.coret ? k.coret.replace(/\./g,'') : ''"></label>
             </template>
-            <div class="admin-edit-actions"><button type="submit" class="admin-btn edit" disabled>💾 Simpan Perubahan (baca saja)</button></div>
+            <div class="admin-edit-actions"><button type="submit" class="admin-btn edit">💾 Simpan Perubahan</button></div>
           </fieldset></form>
           <form v-if="panelKatalog[k.id]==='toggle'" class="admin-edit" @submit.prevent><fieldset disabled style="border:0;padding:0;margin:0;display:grid;gap:10px">
             <p class="muted small" v-if="k.berbayar">Skill ini akan menjadi GRATIS. File tetap di tempat privat.</p>
@@ -410,9 +410,9 @@
             </template>
             <div class="admin-edit-actions"><button type="submit" class="admin-btn toggle" disabled>{{ k.berbayar ? 'Jadikan Gratis' : 'Jadikan Berbayar' }} (baca saja)</button></div>
           </fieldset></form>
-          <form v-if="panelKatalog[k.id]==='vis'" class="admin-edit" @submit.prevent><fieldset disabled style="border:0;padding:0;margin:0;display:grid;gap:10px">
+          <form v-if="panelKatalog[k.id]==='vis'" class="admin-edit" @submit.prevent="toggleKatalog(k)"><fieldset :disabled="aksiSibuk" style="border:0;padding:0;margin:0;display:grid;gap:10px">
             <p class="muted small">{{ k.tersembunyi ? 'Skill ini akan tampil lagi di katalog. File & harga tidak berubah.' : 'Skill ini akan tersembunyi dari katalog. File & harga tidak berubah.' }}</p>
-            <div class="admin-edit-actions"><button type="submit" class="admin-btn vis" disabled>{{ k.tersembunyi ? '👁 Tampilkan' : '🙈 Sembunyikan' }} (baca saja)</button></div>
+            <div class="admin-edit-actions"><button type="submit" class="admin-btn vis">{{ k.tersembunyi ? '👁 Tampilkan' : '🙈 Sembunyikan' }}</button></div>
           </fieldset></form>
           <div v-if="panelKatalog[k.id]==='del'" class="admin-edit">
             <p class="muted small">Yakin hapus “{{ k.nama }}”? Baris katalog dan file skill akan dihapus permanen.</p>
@@ -438,8 +438,8 @@
       </nav>
   </section>
 </main>
-<script src="supabase.js?v=20261223i2"></script>
-<script src="vue.global.prod.js?v=20261223i2"></script>
-<script src="app.js?v=20261223i2"></script>
+<script src="supabase.js?v=20261224v10"></script>
+<script src="vue.global.prod.js?v=20261224v10"></script>
+<script src="app.js?v=20261224v10"></script>
 </body>
 </html>

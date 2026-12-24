@@ -1,10 +1,8 @@
-// Dashboard satu pintu v9 — data asli BACA SAJA.
+// Dashboard satu pintu v9 — data asli BISA DIPAKAI v10.
 // Auth: Google OAuth Supabase yang sama dengan admin toko/ArviPay sekarang,
 // allowlist dua email admin. Tanpa login tidak ada data dimuat; server
 // menolak anon (pay-dashboard 401, tabel admin RLS email admin saja).
-// Tidak ada aksi tulis: semua tombol tulis disabled di tampilan, dan kode
-// ini hanya membaca (GET pay-dashboard + SELECT tabel + RPC baca target
-// email). Salin ke clipboard adalah satu-satunya aksi lokal yang jalan.
+// Aksi tulis tahap aman aktif dengan konfirmasi: tandai lunas, pairing, arsip/pulihkan perangkat, affiliator aktif/dibayar, masukan tampil, ticker, katalog tampil/edit dasar. Upload/hapus/refund tetap mati.
 // Model: 1 backend Supabase yang sama, 2 frontend (dashboard admin ini +
 // toko pembeli). Sesi admin hidup di localStorage origin dashboard; alamat
 // final sebaiknya origin terpisah dari toko supaya sesi tidak berbagi.
@@ -24,7 +22,7 @@ const { createApp } = Vue;
 createApp({
   data() {
     return {
-      masuk: false, email: '', memuat: false, galat: '', dimuatPada: '—', tersalin: '',
+      masuk: false, email: '', memuat: false, galat: '', dimuatPada: '—', tersalin: '', aksiSibuk:false, statusAksi:'', kodePairing:'',
       bagian: 'arvipay', modeUpload: 'free', formUploadTampil: false, formTickerTampil: false, formAffTampil: false,
       arahGeser: 'geser-kanan', halamanPay: 'order',
       filterAktif: 'Semua', filterPay: ['Semua', 'Menunggu', 'Lunas', 'Kedaluwarsa'], filterHari: 'semua', orderTampil: 10,
@@ -92,6 +90,7 @@ createApp({
   },
   methods: {
     fmt(n) { return Number(n || 0).toLocaleString('id-ID'); },
+    katSlug(label){ const inv=Object.fromEntries(Object.entries(CAT_LABELS).map(([k,v])=>[v,k])); return inv[label]||String(label||'').toLowerCase().replace(/\s+/g,'-'); },
     catLabel(slug) { return CAT_LABELS[slug] || String(slug || '—').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); },
     ukuran(n) {
       n = Number(n || 0); if (!n) return '—';
@@ -99,6 +98,21 @@ createApp({
       if (n < 1048576) return (n / 1024).toFixed(1).replace('.', ',') + ' KB';
       return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
     },
+
+    async sesiToken(){ const {data:{session}}=await sb.auth.getSession(); if(!session) throw new Error('Sesi habis, masuk lagi.'); return session.access_token; },
+    async panggilFungsi(path,body){ const token=await this.sesiToken(); const res=await fetch(SUPABASE_URL+'/functions/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); if(!res.ok) throw new Error(path+' HTTP '+res.status); return res.json().catch(()=>({})); },
+    async aksi(label,fn){ if(this.aksiSibuk)return; this.aksiSibuk=true; this.statusAksi=label+'…'; try{ await fn(); this.statusAksi='✅ '+label+' berhasil.'; await this.muatData(); }catch(e){ this.statusAksi='❌ '+label+' gagal: '+(e.message||e); } finally{ this.aksiSibuk=false; } },
+    tandaiLunas(t){ if(confirm('Tandai order '+t.nama+' Rp'+this.fmt(t.nominalNum)+' lunas manual?')) this.aksi('Tandai lunas',()=>this.panggilFungsi('pay-confirm-manual',{order_id:t.id})); },
+    buatPairing(){ this.aksi('Buat kode pairing',async()=>{ const d=await this.panggilFungsi('pay-pair-code'); this.kodePairing=d.code||''; }); },
+    arsipPerangkat(l){ if(confirm('Arsipkan '+l.nama+'? Riwayat tetap tersimpan.')) this.aksi('Arsip perangkat',()=>this.panggilFungsi('pay-device-archive',{device_id:l.deviceId})); },
+    pulihkanPerangkat(l){ if(confirm('Pulihkan '+l.nama+'?')) this.aksi('Pulihkan perangkat',()=>this.panggilFungsi('pay-device-restore',{device_id:l.deviceId})); },
+    toggleAffiliator(a){ const aktif=!a.aktif; if(confirm((aktif?'Aktifkan':'Matikan')+' kode '+a.kode+'?')) this.aksi('Ubah affiliator',async()=>{ const {error}=await sb.from('affiliates').update({is_active:aktif}).eq('id',a.id); if(error)throw error; }); },
+    tandaiAffiliatorDibayar(a){ if(confirm('Tandai Rp'+this.fmt(a.terkumpul)+' untuk '+a.nama+' sudah dibayar?')) this.aksi('Tandai komisi dibayar',async()=>{ const {data,error}=await sb.rpc('mark_affiliate_paid',{p_affiliate_id:a.id,p_cutoff:new Date().toISOString(),p_expected_net:a.terkumpul,p_paid_out_by:this.email,p_destination:a.bayar+' · '+a.akun}); if(error||!data||data.ok!==true)throw new Error(error?.message||'angka berubah, muat ulang'); }); },
+    toggleMasukan(m){ this.aksi('Ubah tampilan masukan',async()=>{ const {error}=await sb.from('feedback').update({shown:!m.shown}).eq('id',m.id); if(error)throw error; }); },
+    simpanTicker(){ const value=this.tickerFrasa.map(s=>String(s||'').trim()).filter(Boolean).join(' ✦ ')+' ✦ '; this.aksi('Simpan tulisan berjalan',async()=>{ const {error}=await sb.from('site_settings').upsert({key:'ticker_text',value}); if(error)throw error; }); },
+    resetTicker(){ this.tickerFrasa=['MOTION GRAFIK','VIDEO LIRIK','INSTALL SKILL AI','TUTORIAL']; this.simpanTicker(); },
+    toggleKatalog(k){ if(confirm((k.tersembunyi?'Tampilkan ':'Sembunyikan ')+k.nama+'?')) this.aksi('Ubah katalog',async()=>{ const {error}=await sb.from('shared_files').update({visible:k.tersembunyi}).eq('id',k.id); if(error)throw error; }); },
+    simpanEditKatalog(k,ev){ const f=new FormData(ev.target); const upd={custom_foto:false}; for(const [key,val] of f.entries()){ if(['price','strike_price','stock_limit'].includes(key)) upd[key]=val===''?null:Number(val); else if(key==='points') upd[key]=String(val).split('\n').map(s=>s.trim()).filter(Boolean); else upd[key]=val; } if(confirm('Simpan perubahan '+k.nama+'?')) this.aksi('Simpan edit katalog',async()=>{ const {error}=await sb.from('shared_files').update(upd).eq('id',k.id); if(error)throw error; }); },
     beralihKe(tujuan) { if (!this.masuk || tujuan === this.bagian) return; this.arahGeser = tujuan === 'toko' ? 'geser-kanan' : 'geser-kiri'; this.bagian = tujuan; window.scrollTo(0, 0); },
     bukaPanel(id, mode) { this.panelKatalog = { ...this.panelKatalog, [id]: this.panelKatalog[id] === mode ? '' : mode }; },
     async salin(teks, label) {
