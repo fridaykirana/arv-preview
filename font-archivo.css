@@ -45,3 +45,7 @@ html.tema-siang #layar-katalog .sortir-kategori button.aktif{background:#E63946!
 #hero-slider .card img.poster,#hero-slider .card video.poster,#hero-slider .card .collage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;background:transparent!important}
 #hero-slider .card .collage img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
 #hero-slider .info{bottom:42px!important}
+
+/* Harga coret + persen diskon kartu katalog (24 Des 2026): harga asli hanya tombol Beli. */
+.kecil-harga{display:flex!important;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kecil-harga s{opacity:.62;font-weight:600;text-decoration:line-through}
