@@ -5,3 +5,12 @@ html,body,button,input,select,textarea,body *{font-family:Archivo,Inter,system-u
 .hero h1{font-family:Archivo,Inter,system-ui,sans-serif!important;font-size:42px!important;line-height:1.04!important;font-weight:900!important;letter-spacing:-.01em!important;text-transform:none!important;color:#F3EFE3!important}
 body.app-home .hero h1 em{font-family:Archivo,Inter,system-ui,sans-serif!important;font-style:normal!important;font-weight:900!important;color:#E63946!important}
 html.tema-siang .hero h1{color:#0B1E3A!important}
+
+/* Bar atas beranda saja (24 Des 2026): transparan, Katalog/Bantuan hilang,
+   mata+angka pengunjung naik ke kanan header. Logo ARV tetap. */
+body.app-home header{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;flex-wrap:nowrap!important;align-items:center!important}
+body.app-home header nav{display:none!important}
+body.app-home .visitor-pill:not([hidden]){position:static!important;margin-left:auto!important;display:inline-flex!important;align-items:center!important;color:#F3EFE3!important;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;padding:4px 2px!important}
+body.app-home .visitor-pill .visitor-eye,body.app-home .visitor-pill strong{color:#F3EFE3!important}
+html.tema-siang body.app-home .visitor-pill:not([hidden]){color:#0B1E3A!important}
+html.tema-siang body.app-home .visitor-pill .visitor-eye,html.tema-siang body.app-home .visitor-pill strong{color:#0B1E3A!important}
