@@ -33,3 +33,7 @@ html.tema-siang #layar-katalog .cari input{background:#FFFEF9 url("data:image/sv
 html.tema-siang #layar-katalog .cari input::placeholder{color:#5A6472!important}
 html.tema-siang #layar-katalog .sortir-kategori button,html.tema-siang #layar-katalog .urut-btn{background:#FFFEF9!important;border-color:#0B1E3A!important;color:#0B1E3A!important}
 html.tema-siang #layar-katalog .sortir-kategori button.aktif{background:#E63946!important;border-color:#E63946!important;color:#FFFFFF!important}
+
+/* Rapih panah + search (24 Des 2026): jarak panah, tombol merah search hilang. */
+.btn-cta span{margin-left:.35em}
+#layar-katalog .tb-filter{display:none!important}
