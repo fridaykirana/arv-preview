@@ -1,6 +1,6 @@
 /* ARV Supply preview PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v79-link-ai";
+var VERSION = "arv-preview-pwa-v80-notif";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
@@ -47,4 +47,33 @@ self.addEventListener("fetch", function (e) {
       });
     }));
   }
+});
+
+/* Notif web (24 Des): tampilkan push + ketuk buka halaman tujuan */
+self.addEventListener("push", function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : "" }; }
+  var judul = d.title || "ARV Supply";
+  e.waitUntil(self.registration.showNotification(judul, {
+    body: d.body || "",
+    icon: d.icon || "./icon-192.png",
+    badge: "./icon-192.png",
+    image: d.image || undefined,
+    vibrate: [80, 40, 80],
+    data: { url: d.url || "./" },
+    actions: d.actions || [{ action: "lihat", title: "Lihat" }]
+  }));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var tujuan = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (daftar) {
+    for (var i = 0; i < daftar.length; i++) {
+      if (daftar[i].url.indexOf(location.origin) === 0 && "focus" in daftar[i]) {
+        daftar[i].navigate(tujuan);
+        return daftar[i].focus();
+      }
+    }
+    return clients.openWindow(tujuan);
+  }));
 });
