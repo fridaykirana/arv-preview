@@ -14,3 +14,8 @@ body.app-home .visitor-pill:not([hidden]){position:static!important;margin-left:
 body.app-home .visitor-pill .visitor-eye,body.app-home .visitor-pill strong{color:#F3EFE3!important}
 html.tema-siang body.app-home .visitor-pill:not([hidden]){color:#0B1E3A!important}
 html.tema-siang body.app-home .visitor-pill .visitor-eye,html.tema-siang body.app-home .visitor-pill strong{color:#0B1E3A!important}
+
+/* Judul Katalog. & Vault. saja (24 Des 2026): gaya mockup. */
+#layar-katalog .layar-judul,#layar-peti .layar-judul{font-family:Archivo,Inter,system-ui,sans-serif!important;font-size:30px!important;line-height:1.05!important;font-weight:900!important;letter-spacing:-.01em!important;text-transform:none!important;color:#F3EFE3!important}
+#layar-katalog .layar-judul .titik-merah,#layar-peti .layar-judul .titik-merah{color:#E63946!important}
+html.tema-siang #layar-katalog .layar-judul,html.tema-siang #layar-peti .layar-judul{color:#0B1E3A!important}
