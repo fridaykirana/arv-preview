@@ -1,6 +1,6 @@
 /* ARV Supply preview PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v89-pin-responsif";
+var VERSION = "arv-preview-pwa-v90-tema-otomatis-ambience";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; /* Supabase/API: selalu jaringan */
-  if (/\.(mp4|gif)$/i.test(url.pathname)) return; /* media besar: jangan cache */
+  if (/\.(mp4|gif|mp3)$/i.test(url.pathname)) return; /* media besar: jangan cache */
   var isPage = req.mode === "navigate" || /\.(html|css|js|webmanifest)$/i.test(url.pathname);
   if (isPage) {
     /* network-first: versi terbaru dulu, cache hanya cadangan offline */
