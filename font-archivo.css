@@ -170,3 +170,55 @@ html.tema-siang .notif-baris{border-bottom-color:rgba(11,30,58,.12)}
 html.tema-siang .notif-baris small{color:#5A6B84}
 html.tema-siang .notif-kembali{color:#5A6B84}
 .menu-lainnya[hidden],.notif-panel[hidden]{display:none!important}
+
+
+/* === Perbaikan QC 24 Des malam: killfeed, harga, navbar sticky,
+   logo Siang, slider terjual 5, visitor fallback (CSS pendamping) === */
+html,body{overflow-x:clip!important}
+
+/* Navbar atas sticky: logo + mata pengunjung tetap terlihat saat scroll.
+   Latar semi-solid + blur supaya teks di bawahnya tidak bertabrakan. */
+body.app-home header,body.tb-tema .site-header{
+  position:sticky!important;top:0!important;z-index:70!important;
+  background:rgba(11,22,38,.92)!important;backdrop-filter:blur(10px)!important;
+  -webkit-backdrop-filter:blur(10px)!important;border-bottom:1px solid rgba(243,239,227,.12)!important}
+html.tema-siang body.app-home header,html.tema-siang body.tb-tema .site-header{
+  background:rgba(241,239,232,.94)!important;border-bottom:1px solid rgba(11,30,58,.14)!important}
+
+/* Logo tema Siang: invert menjaga garis logo (brightness(0) membuatnya
+   jadi gumpalan hitam solid, detail parasut hilang). */
+html.tema-siang header .logo img,
+html.tema-siang body.tb-tema header .brand-logo-img,
+html.tema-siang body.tb-tema .site-header .brand-logo-img{filter:invert(1)!important}
+
+/* Killfeed ringkas: tidak selebar layar, tidak menghalangi ketukan
+   harga/tombol di bawahnya (hanya tombol × yang bisa diketuk). */
+body.app-home .kf-feed{bottom:calc(108px + env(safe-area-inset-bottom))!important}
+.kf-line{max-width:min(320px,calc(100vw - 20px))!important;pointer-events:none!important}
+.kf-inner{max-width:100%!important;box-sizing:border-box!important}
+.kf-email,.kf-verb,.kf-tier{flex:none!important;white-space:nowrap!important}
+.kf-skill{min-width:0!important;white-space:nowrap!important}
+.kf-x{pointer-events:auto!important;min-width:24px!important;min-height:24px!important}
+
+/* Harga slider tidak kepotong: baris harga tidak menyusut/membungkus
+   aneh, teks coret punya line-height penuh, info punya scrim bawah
+   supaya harga tetap terbaca di poster terang (tema Siang). */
+#hero-slider .info{bottom:50px!important;width:min(92vw,350px)!important;
+  padding:26px 14px 12px!important;box-sizing:border-box!important;
+  background:linear-gradient(to bottom,rgba(5,16,32,0),rgba(5,16,32,.55) 34%,rgba(5,16,32,.88) 78%)!important}
+#hero-slider .info .terjual{min-height:15px!important;line-height:1.35!important}
+#hero-slider .priceline{flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;overflow:visible!important}
+#hero-slider .priceline .strike,#hero-slider .priceline .harga{
+  flex:none!important;white-space:nowrap!important;line-height:1.3!important;overflow:visible!important}
+#hero-slider .priceline .btn-detail{flex:none!important;white-space:nowrap!important}
+.kecil-harga s,.kecil-harga b{white-space:nowrap!important;line-height:1.35!important}
+.flash .harga{line-height:1.25!important;overflow:visible!important}
+
+/* Dot slider 5 kartu tetap terlihat di tema Siang. */
+html.tema-siang #hero-slider .dots button,
+html.tema-siang #hero-slider .dot{background:rgba(11,30,58,.28)!important}
+html.tema-siang #hero-slider .dots button.is-on,
+html.tema-siang #hero-slider .dot.is-on{background:#E63946!important}
+
+/* Visitor detail ikut sticky bersama header (sebelumnya absolute, tertinggal saat scroll). */
+body.tb-tema .visitor-bar{position:fixed!important;top:calc(16px + env(safe-area-inset-top))!important;right:16px!important;z-index:71!important}

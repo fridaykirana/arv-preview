@@ -1,0 +1,6 @@
+
+html[data-tema="siang"] body,body.tb-siang{background:#f1efe8!important;color:#14264a!important}
+html[data-tema="siang"] h1,html[data-tema="siang"] h2,html[data-tema="siang"] h3,html[data-tema="siang"] p,html[data-tema="siang"] li,html[data-tema="siang"] td,html[data-tema="siang"] label,body.tb-siang h1,body.tb-siang h2,body.tb-siang p,body.tb-siang li{color:#14264a!important}
+.qc-err{margin:90px 16px;padding:20px;background:#fffef9;color:#14264a;border-radius:16px;text-align:center;font-family:Archivo,sans-serif}
+.qc-err button{background:#b51b32;color:#fff;border:0;padding:12px 20px;border-radius:99px;font-weight:800}
+#qc-ref{position:fixed;left:12px;bottom:112px;z-index:70;background:#14264a;color:#f3efe3;padding:6px 10px;border-radius:99px;font:700 12px Archivo,sans-serif}
