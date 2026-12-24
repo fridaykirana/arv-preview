@@ -125,3 +125,8 @@ body.tb-tema .featured-grid>*{flex:0 0 78%!important;scroll-snap-align:center;mi
 html.tema-siang #tb-bar{background:#fffdf7!important;border:none!important}
 html.tema-siang #tb-bar a{color:#5a6472!important}
 html.tema-siang #tb-bar a.aktif{background:#1C3D6E!important;color:#FFFDF4!important}
+
+/* Navbar full mentok bawah safe-area (24 Des): latar bar diteruskan ke bawah layar */
+body.app-home .bar-bawah,#tb-bar{bottom:0!important;margin-bottom:0!important}
+body.app-home .bar-bawah::after,#tb-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:#051020;pointer-events:none}
+html.tema-siang body.app-home .bar-bawah::after,html.tema-siang #tb-bar::after{background:#fffdf7}
