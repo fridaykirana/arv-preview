@@ -1,7 +1,6 @@
 /* Notif web ARV (preview 24 Des): baris Lainnya -> panel saklar,
    tombol izin. Saklar jenis default AKTIF (perintah bos), izin HP
-   tetap diklik sekali. Langganan push server (VAPID/Supabase)
-   menyusul tahap backend rancangan; di sini izin + preferensi lokal. */
+   tetap diklik sekali. Langganan push server (VAPID/Supabase) aktif sejak backend 24 Des. */
 (function () {
   "use strict";
   var buka = document.getElementById("notif-buka");
@@ -26,8 +25,41 @@
       pref[jenis] = !pref[jenis];
       sw.setAttribute("aria-checked", pref[jenis] ? "true" : "false");
       try { localStorage.setItem("arv-notif-pref", JSON.stringify(pref)); } catch (e) {}
+      langgananServer();
     });
   });
+
+
+  /* Langganan push server (backend 24 Des): sesudah izin aktif,
+     daftar ke pushManager pakai VAPID lalu simpan ke Supabase.
+     Jalan diam-diam tiap kunjungan bila izin sudah granted, jadi
+     pembeli lama cukup refresh sekali. */
+  var VAPID_PUBLIC = "BN0_SzIDVxs6zBPFOqrB3F9hMENDAANrl4jB6mRk3Fahgew2SR3PArmdu3sYopyjUQ4fRPtnd41bVp9bwHZdGMY";
+  function kunciVapid(s) {
+    var pad = "=".repeat((4 - s.length % 4) % 4);
+    var b64 = (s + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function langgananServer() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return Promise.resolve(false);
+    if (!("Notification" in window) || Notification.permission !== "granted") return Promise.resolve(false);
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (ada) {
+        return ada || reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: kunciVapid(VAPID_PUBLIC)
+        });
+      });
+    }).then(function (sub) {
+      return fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1/push-subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscription: sub.toJSON(), pref: pref, origin: location.origin })
+      });
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
 
   buka.addEventListener("click", function () {
     if (menu) menu.hidden = true;
@@ -71,6 +103,7 @@
     }
   }
   segarkan();
+  langgananServer();
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: "notifications" }).then(function (st) {
       st.onchange = segarkan;
@@ -108,7 +141,7 @@
       if (sudah) return;
       sudah = true;
       segarkan();
-      if (hasil === "granted") kirimTes();
+      if (hasil === "granted") { langgananServer(); kirimTes(); }
       else if (hasil === "denied")
         note.textContent = "Izin ditolak. Kalau berubah pikiran: ikon gembok/setelan di kiri alamat situs → Izin → Notifikasi → Izinkan, lalu refresh.";
       else
