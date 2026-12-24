@@ -1,0 +1,77 @@
+/* Pin langkah beli 24 Des: section ke-pin saat scroll, 5 fase animasi kecil.
+   Menggantikan .carabeli + .seksi-telur di beranda (telur shader asli tetap). */
+.pin-langkah-wrap{height:520dvh;position:relative;margin:8px 0 4px}
+.pin-langkah{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:64px 18px 96px;overflow:hidden;color:#F3EFE3}
+.pin-langkah h2{font-size:31px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:0}
+.pin-langkah h2 em{color:#E63946;font-style:normal}
+.pin-dots{display:flex;gap:7px;margin:16px 0 14px}
+.pin-dots b{height:5px;flex:1;border-radius:99px;background:#22385c;overflow:hidden;position:relative}
+.pin-dots b::after{content:"";position:absolute;inset:0;background:#E63946;transform:scaleX(0);transform-origin:left}
+.pin-dots b.on::after{transform:scaleX(1)}
+.pin-dots b.now::after{transform:scaleX(var(--p,0))}
+.pin-stage{position:relative;height:318px;border:1px solid #2a4468;background:#0e1e38;border-radius:18px;overflow:hidden}
+.pin-phase{position:absolute;inset:0;display:grid;place-items:center;opacity:0;
+  transform:translateY(26px) scale(.97);transition:.45s cubic-bezier(.2,.9,.25,1);pointer-events:none;padding:18px}
+.pin-phase.aktif{opacity:1;transform:none;pointer-events:auto}
+.pin-caption{margin-top:16px;min-height:74px}
+.pin-caption h3{font-size:21px;font-weight:900;margin:0}
+.pin-caption p{color:#c8d3e4;font-size:14.5px;line-height:1.45;margin:5px 0 0}
+.pin-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#E63946;
+  color:#fff;font-weight:900;margin-right:9px;vertical-align:-7px;font-size:16px}
+.pin-panduan{margin-top:2px}
+/* fase 1 pilih skill */
+.pin-cards{display:flex;gap:10px;position:relative}
+.pin-scard{width:82px;height:118px;border-radius:12px;background:#162c4e;border:1px solid #33517e;
+  padding:9px;font-size:11px;font-weight:800;color:#F3EFE3}
+.pin-scard em{display:block;height:52px;border-radius:8px;background:linear-gradient(135deg,#315d99,#132a4c);margin-bottom:8px}
+.pin-scard.pilih{border-color:#E63946;transform:translateY(-8px) scale(1.05);box-shadow:0 14px 30px #0008}
+.pin-tap{position:absolute;width:44px;height:44px;border:3px solid #F3EFE3;border-radius:50%;animation:pinTap 1.1s infinite}
+@keyframes pinTap{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.25);opacity:0}}
+/* fase 2 QRIS */
+.pin-qrbox{text-align:center}
+.pin-buy{display:inline-block;background:#E63946;color:#fff;padding:11px 22px;border-radius:11px;font-weight:900;margin-bottom:14px}
+.pin-qr{width:132px;height:132px;margin:auto;background:#fff;padding:10px;border-radius:12px;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.pin-qr i{background:#fff}.pin-qr i.b{background:#101828}
+.pin-qrbox small{display:block;margin-top:11px;color:#c8d3e4;font-weight:700}
+/* fase 3 sukses */
+.pin-sukses{text-align:center}
+.pin-check{width:86px;height:86px;margin:auto;border-radius:50%;background:#1d9d63;color:#fff;
+  display:grid;place-items:center;font-size:46px;font-weight:900}
+.pin-phase.aktif .pin-check{animation:pinPop .6s}
+@keyframes pinPop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pin-file{margin-top:16px;background:#162c4e;border:1px solid #33517e;border-radius:11px;
+  padding:11px 15px;font-weight:800;color:#F3EFE3}
+.pin-file span{color:#7ee2ae}
+/* fase 4 telur asli */
+.pin-eggbox{text-align:center}
+.pin-eggbox #egg-beranda{width:210px;height:240px;background:none;border:0;padding:0;cursor:pointer}
+.pin-eggbox .egg-kartu-gl{width:100%;height:100%;display:block}
+.pin-eggbox .egg-status{color:#c8d3e4;font-size:13px;min-height:18px;margin-top:2px}
+/* fase 5 voucher */
+.pin-vouchers{display:grid;grid-template-columns:1fr 1fr;gap:11px;width:100%;max-width:300px}
+.pin-v{border:1.5px dashed #7d93b5;border-radius:13px;padding:14px 10px;text-align:center;font-weight:900;background:#132846}
+.pin-v b{display:block;font-size:25px;margin-top:3px}
+.pin-v.c{color:#c8d3e4}.pin-v.r{color:#6ec3ff}.pin-v.e{color:#c79bff}.pin-v.l{color:#ffd166;border-color:#ffd166}
+.pin-phase.aktif .pin-v{animation:pinPop .55s both}
+.pin-phase.aktif .pin-v:nth-child(2){animation-delay:.09s}
+.pin-phase.aktif .pin-v:nth-child(3){animation-delay:.18s}
+.pin-phase.aktif .pin-v:nth-child(4){animation-delay:.27s}
+/* tema siang */
+html.tema-siang .pin-langkah{color:#14264a}
+html.tema-siang .pin-dots b{background:#d8d2c2}
+html.tema-siang .pin-stage{background:#fffef9;border-color:#d8d2c2}
+html.tema-siang .pin-caption p{color:#3c4c6e!important}
+html.tema-siang .pin-scard{background:#f1efe8;border-color:#d8d2c2;color:#14264a}
+html.tema-siang .pin-tap{border-color:#14264a}
+html.tema-siang .pin-qrbox small{color:#3c4c6e}
+html.tema-siang .pin-file{background:#f1efe8;border-color:#d8d2c2;color:#14264a}
+html.tema-siang .pin-file span{color:#147a45}
+html.tema-siang .pin-eggbox .egg-status{color:#3c4c6e}
+html.tema-siang .pin-v{background:#fffef9}
+html.tema-siang .pin-v.c{color:#3c4c6e}
+@media (prefers-reduced-motion:reduce){
+  .pin-phase{transition:none}.pin-tap{animation:none}
+  .pin-phase.aktif .pin-check,.pin-phase.aktif .pin-v{animation:none}
+}
