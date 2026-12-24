@@ -1,6 +1,35 @@
-
-html[data-tema="siang"] body,body.tb-siang{background:#f1efe8!important;color:#14264a!important}
-html[data-tema="siang"] h1,html[data-tema="siang"] h2,html[data-tema="siang"] h3,html[data-tema="siang"] p,html[data-tema="siang"] li,html[data-tema="siang"] td,html[data-tema="siang"] label,body.tb-siang h1,body.tb-siang h2,body.tb-siang p,body.tb-siang li{color:#14264a!important}
+/* Perbaikan QC regresi 24 Des malam (SW v85).
+   Kontras Siang halaman lama: kelas tema asli html.tema-siang
+   (selector lama data-tema/tb-siang tidak pernah cocok). */
+html.tema-siang body.tb-tema{background:#f1efe8!important;color:#14264a!important}
+html.tema-siang body.tb-tema h1,html.tema-siang body.tb-tema h2,
+html.tema-siang body.tb-tema h3,html.tema-siang body.tb-tema h4,
+html.tema-siang body.tb-tema p,html.tema-siang body.tb-tema li,
+html.tema-siang body.tb-tema td,html.tema-siang body.tb-tema th,
+html.tema-siang body.tb-tema label,html.tema-siang body.tb-tema small,
+html.tema-siang body.tb-tema .muted,html.tema-siang body.tb-tema .sub,
+html.tema-siang body.tb-tema .note,html.tema-siang body.tb-tema .hello,
+html.tema-siang body.tb-tema .lvl-title,html.tema-siang body.tb-tema .lvl-sub,
+html.tema-siang body.tb-tema .progress-txt,html.tema-siang body.tb-tema .footer,
+html.tema-siang body.tb-tema .catalog-title-row *,
+html.tema-siang body.tb-tema .pd-skill-name,
+html.tema-siang body.tb-tema .pd-skill-desc,
+html.tema-siang body.tb-tema .pd-skill-group,
+html.tema-siang body.tb-tema .faq-item,
+html.tema-siang body.tb-tema .skill-faq-item p{color:#14264a!important}
+html.tema-siang body.tb-tema .card,html.tema-siang body.tb-tema .pd-card,
+html.tema-siang body.tb-tema .pd-skill,html.tema-siang body.tb-tema .stat{
+  background:#fffef9!important;color:#14264a!important;border-color:#d8d2c2!important}
+html.tema-siang body.tb-tema .card *,html.tema-siang body.tb-tema .stat *{color:#14264a!important}
+html.tema-siang body.tb-tema .detail-points li{color:#f1efe8!important}
+html.tema-siang body.tb-tema .contact-band h2,
+html.tema-siang body.tb-tema .contact-band p{color:#f1efe8!important}
 .qc-err{margin:90px 16px;padding:20px;background:#fffef9;color:#14264a;border-radius:16px;text-align:center;font-family:Archivo,sans-serif}
 .qc-err button{background:#b51b32;color:#fff;border:0;padding:12px 20px;border-radius:99px;font-weight:800}
 #qc-ref{position:fixed;left:12px;bottom:112px;z-index:70;background:#14264a;color:#f3efe3;padding:6px 10px;border-radius:99px;font:700 12px Archivo,sans-serif}
+.qc-natal{margin:84px 16px 14px;padding:16px;background:#13233a;color:#f3efe3;border:1.5px solid #b51b32;border-radius:16px;font-family:Archivo,sans-serif;line-height:1.55}
+.qc-natal p{margin:8px 0 0;color:#f3efe3!important}
+html.tema-siang .qc-natal{background:#fffef9;color:#14264a}
+html.tema-siang .qc-natal p{color:#14264a!important}
+.flash-natal{grid-column:1/-1}
+#gate-btn-tiktok{width:100%}

@@ -1,11 +1,107 @@
+/* Perbaikan QC regresi 24 Des malam (SW v85): gate TikTok saja,
+   admin pisah, ref affiliator, NaN countdown, fallback gagal muat,
+   info Bundle Spesial Natal yang benar. */
+(function () {
+  var base = location.pathname.indexOf("/arv-preview/") === 0 ? "/arv-preview" : "";
+  if (new URLSearchParams(location.search).has("admin")) {
+    location.replace(base + "/dashboard-vue/");
+    return;
+  }
+  function bersihkan() {
+    document.querySelectorAll("a").forEach(function (a) {
+      if (a.textContent.trim() === "Admin") a.remove();
+    });
+    var bx = document.getElementById("gate-btn-x");
+    if (bx) bx.remove();
+    var hint = document.getElementById("gate-hint");
+    if (hint && /follow X/i.test(hint.textContent))
+      hint.textContent = "Tombol download menyala sesudah follow TikTok selesai.";
+  }
+  bersihkan();
+  setTimeout(bersihkan, 800);
+  setTimeout(bersihkan, 2500);
 
-(function(){if(new URLSearchParams(location.search).has('admin')){location.replace('/arv-preview/dashboard-vue/');return}
-document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Admin')a.remove()});
-var ref=new URLSearchParams(location.search).get('ref');
-if(ref){try{localStorage.setItem('arv-ref',ref)}catch(e){}var c=document.createElement('div');c.id='qc-ref';c.textContent='Kode '+ref+' terpasang';document.body.appendChild(c);
-setInterval(()=>{document.querySelectorAll('input').forEach(i=>{if(/voucher|kode/i.test(i.placeholder||'')&&!i.value)i.value=ref})},1000)}
-setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/NaN/.test(e.textContent))e.textContent=e.textContent.replace(/NaN:NaN:NaN/g,'--:--:--').replace(/NaN/g,'--')})},500);
-setTimeout(()=>{var txt=document.body.innerText||'';
-if(/MEMUAT/.test(txt)&&txt.length<400||location.pathname.includes('/katalog/')&&txt.length<300){
-var d=document.createElement('div');d.className='qc-err';d.innerHTML='<h2>Gagal memuat, jaringan lagi lemah.</h2><p>Coba lagi ya.</p><button onclick="location.reload()">Coba lagi</button>';document.body.prepend(d)}},7000);
+  /* Kode affiliator dari link ?ref= : tampilkan, isi kolom voucher
+     sekali saat kolom muncul, jangan isi ulang sesudah pembeli
+     mengubah/menghapusnya sendiri. */
+  var ref = new URLSearchParams(location.search).get("ref");
+  if (ref && /^[A-Za-z0-9]{3,20}$/.test(ref)) {
+    ref = ref.toUpperCase();
+    try { localStorage.setItem("arv-ref", ref); } catch (e) {}
+    var chip = document.createElement("div");
+    chip.id = "qc-ref";
+    chip.textContent = "Kode " + ref + " terpasang";
+    document.body.appendChild(chip);
+    setTimeout(function () { chip.remove(); }, 6000);
+    var sudahIsi = false, batas = Date.now() + 60000;
+    var iv = setInterval(function () {
+      if (sudahIsi || Date.now() > batas) { clearInterval(iv); return; }
+      document.querySelectorAll("input").forEach(function (i) {
+        if (!sudahIsi && /voucher|kode/i.test(i.placeholder || "") && !i.value) {
+          i.value = ref;
+          i.dispatchEvent(new Event("input", { bubbles: true }));
+          sudahIsi = true;
+        }
+      });
+    }, 700);
+  }
+
+  /* Countdown jangan pernah menampilkan NaN ke pembeli. */
+  setInterval(function () {
+    document.querySelectorAll("[id*='count'],[class*='count'],[class*='timer'],[class*='hitung']")
+      .forEach(function (e) {
+        if (e.children.length === 0 && /NaN/.test(e.textContent))
+          e.textContent = e.textContent.replace(/NaN:NaN:NaN/g, "--:--:--").replace(/NaN/g, "--");
+      });
+  }, 1000);
+
+  /* Bundle Spesial Natal: info benar 6 skill, jendela 25 Des 00.00
+     sampai 26 Des 00.00 WIB, tombol beli terkunci di luar jendela
+     (server juga menolak; ini supaya pembeli tidak menabrak error). */
+  if (location.pathname.indexOf("spesial-natal") > -1) {
+    var buka = Date.UTC(2026, 11, 24, 17, 0, 0);
+    var tutup = Date.UTC(2026, 11, 25, 17, 0, 0);
+    var box = document.createElement("div");
+    box.className = "qc-natal";
+    var status = Date.now() < buka
+      ? "Dibuka 25 Des jam 00.00 WIB — sampai 26 Des jam 00.00 WIB."
+      : Date.now() < tutup
+        ? "Sedang dibuka — ditutup 26 Des jam 00.00 WIB."
+        : "Promo Natal sudah berakhir 26 Des jam 00.00 WIB.";
+    box.innerHTML = "<strong>🎄 Bundle Spesial Natal — 6 skill sekaligus</strong>" +
+      "<p>Lirik Coding, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, " +
+      "BloodRed NCS Lyric Video, dan Intro Iklan Produk. Rp14.700 dari total satuan Rp41.700 (hemat 65%), pool 20.</p>" +
+      "<p>" + status + " Voucher Telur Misteri tidak berlaku untuk bundle; kode affiliator tetap bisa dipakai.</p>";
+    var wadah = document.querySelector("#download-view") || document.body;
+    wadah.prepend(box);
+    var kunci = setInterval(function () {
+      var diLuar = Date.now() < buka || Date.now() >= tutup;
+      document.querySelectorAll("#btn-beli,#btn-continue-pay").forEach(function (b) {
+        if (diLuar && !b.dataset.qcNatalKunci) {
+          b.dataset.qcNatalKunci = "1";
+          b.disabled = true;
+          b.textContent = Date.now() < buka ? "Dibuka 25 Des Jam 00.00" : "Promo Berakhir";
+        }
+      });
+      if (!diLuar) clearInterval(kunci);
+    }, 700);
+    setTimeout(function () { clearInterval(kunci); }, 30000);
+  }
+
+  /* Gagal muat jaringan lemah: halaman detail/katalog lama yang
+     isinya nyaris kosong sesudah 8 detik diberi jalan coba lagi,
+     bukan dibiarkan kosong. */
+  setTimeout(function () {
+    if (document.querySelector(".qc-err")) return;
+    var txt = (document.body.innerText || "").trim();
+    var detailKosong = location.pathname.indexOf("/katalog/") > -1 && txt.length < 600;
+    var katalogStuck = /MEMUAT/.test(txt) && txt.length < 500;
+    if (detailKosong || katalogStuck) {
+      var d = document.createElement("div");
+      d.className = "qc-err";
+      d.innerHTML = "<h2>Gagal memuat, jaringan lagi lemah.</h2><p>Coba lagi ya.</p>" +
+        "<button type='button' onclick='location.reload()'>Coba lagi</button>";
+      document.body.prepend(d);
+    }
+  }, 8000);
 })();

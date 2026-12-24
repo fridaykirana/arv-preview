@@ -99,7 +99,7 @@
       if (barisStatus) barisStatus.textContent = "Mati — nyalakan dari pengaturan browser";
     } else {
       tombol.textContent = "Nyalakan notif";
-      note.textContent = "Ketuk tombolnya, lalu pilih Izinkan di pop-up browser. Maksimal 2 notif promo per hari.";
+      note.textContent = "Ketuk tombolnya, lalu pilih Izinkan di pop-up browser. Kabar Flash Sale dan skill baru saja.";
     }
   }
   segarkan();
