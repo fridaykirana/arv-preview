@@ -12,7 +12,7 @@
       location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register(BASE + "/sw.js", { scope: BASE + "/" })
+      navigator.serviceWorker.register(BASE + "/sw.js?v=erza60", { scope: BASE + "/", updateViaCache: "none" })
         .then(function (reg) { return reg.update(); })
         .catch(function () {});
     });
