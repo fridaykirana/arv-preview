@@ -49,3 +49,23 @@ html.tema-siang #layar-katalog .sortir-kategori button.aktif{background:#E63946!
 /* Harga coret + persen diskon kartu katalog (24 Des 2026): harga asli hanya tombol Beli. */
 .kecil-harga{display:flex!important;align-items:baseline;gap:8px;flex-wrap:wrap}
 .kecil-harga s{opacity:.62;font-weight:600;text-decoration:line-through}
+
+/* Judul bagian gaya mockup (24 Des 2026): sentence-case Archivo 900 titik merah,
+   tidak ada lagi kapital teriak. Berlaku semua judul bagian h2 + featured. */
+.judul-katalog,.carabeli h2,.info-seksi h2,.kata-pembeli h2,.faqchat h2,.panel-head h2,.featured-title,.hsi-title,.layar-judul,.tb-seksi-beranda h2,.catalog-title-row h2,.tutorial-block h2,.fb-testi-head h2{
+ font-family:Archivo,Inter,system-ui,sans-serif!important;
+ font-weight:900!important;
+ text-transform:none!important;
+ letter-spacing:-.02em!important;
+ line-height:1.08!important;
+}
+.judul-katalog,.carabeli h2,.info-seksi h2,.kata-pembeli h2,.faqchat h2{font-size:28px!important;text-align:left!important}
+.judul-katalog em,.carabeli h2 em,.info-seksi h2 em,.kata-pembeli h2 em,.faqchat h2 em{
+ font-style:normal!important;color:inherit!important;border-bottom:0!important;
+}
+/* Titik merah penutup judul bagian (mockup "Katalog."). */
+.judul-katalog::after,.carabeli h2::after,.seksi-telur h2::after,.faqchat h2::after,.kata-pembeli h2::after,.featured-title::after{
+ content:"."!important;color:#E63946!important;
+}
+/* "Apa itu ARV Supply?" titik tanyanya yang merah, tanpa titik dobel. */
+.seksi-tentang h2 em{color:inherit!important}
