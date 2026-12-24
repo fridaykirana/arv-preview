@@ -1899,3 +1899,38 @@ html.tema-siang #dl-countdown{color:#a8121b!important}
 .egg-tk-note,.egg-tk-exp{opacity:1!important}
 html.tema-siang #paid-note>div>b{color:#0b1626!important}
 html.tema-siang #paid-note div[style*="background:#13233a"] b{color:#f1efe8!important}
+
+/* Batch 24 Des 2026: chip katalog satu baris geser, judul kategori kecil,
+   porsi warna Malam 60% navy 30% krem 10% merah,
+   Siang 60% krem 30% navy 10% merah, kartu Siang lebih terang dari latar. */
+#layar-katalog .layar-kepala{padding:16px 20px 0}
+#layar-katalog .layar-judul{font-size:28px}
+#layar-katalog .layar-sub{font-size:13px;margin-top:4px;line-height:1.45}
+#katalog-cari{margin-top:10px!important}
+.sortir-wrap{margin-top:10px;align-items:center}
+.sortir-kategori{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sortir-kategori::-webkit-scrollbar{display:none}
+.sortir-kategori button{flex:0 0 auto;white-space:nowrap;padding:9px 13px}
+.panel-head h2{font-size:17px!important;letter-spacing:.02em}
+.panel-head{padding-top:2px}
+#panels .panel{margin-top:6px}
+/* Malam: navy dominan, krem permukaan/teks, merah hanya aksen beli+aktif */
+body{background:#0b1626}
+.sortir-kategori button{color:#f1efe8;background:#13233a;border-color:#2a3d57}
+.sortir-kategori button.aktif{color:#f1efe8;background:#b51b32;border-color:#b51b32}
+.urut-btn{background:#13233a;border-color:#2a3d57}
+.cari input{color:#0b1626!important;background:#f1efe8!important;border-color:#f1efe8!important}
+.cari{background:#f1efe8!important}
+/* Siang: krem dominan, kartu krem lebih terang dari latar, navy teks/permukaan, merah aksen */
+html.tema-siang body{background:#f1efe8}
+html.tema-siang .kecil-card,html.tema-siang .tb-kartu,html.tema-siang .menu-lainnya>*,
+html.tema-siang .vault-tiket,html.tema-siang .kartu-info,html.tema-siang .langkah,
+html.tema-siang .kp-kartu,html.tema-siang .faq-item,html.tema-siang .panel .info{
+  background:#fffef9!important;color:#0b1626!important}
+html.tema-siang .sortir-kategori button{color:#0b1626;background:#fffef9;border:1.5px solid #0b1626}
+html.tema-siang .sortir-kategori button.aktif{color:#f1efe8;background:#b51b32;border-color:#b51b32}
+html.tema-siang .urut-btn{background:#0b1626;border-color:#0b1626}
+html.tema-siang .urut-btn span{background:#f1efe8}
+html.tema-siang .cari{background:#fffef9!important}
+html.tema-siang .cari input{color:#0b1626!important;background:#fffef9!important;border-color:#fffef9!important}
+#katalog-cari .jumlah{color:#5a6472;margin:6px 2px 0}
