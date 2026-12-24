@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ArviPay — Dashboard</title>
 <meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261224v10">
-<link rel="stylesheet" href="styles.css?v=20261224v10">
-<link rel="stylesheet" href="toko.css?v=20261224v10">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=20261224v11">
+<link rel="stylesheet" href="styles.css?v=20261224v11">
+<link rel="stylesheet" href="toko.css?v=20261224v11">
 </head>
 <body>
 <main class="shell" id="app">
   <header class="top">
     <div class="brand-duo" aria-label="Pilih bagian admin, ketuk logo untuk beralih">
       <button type="button" class="logo-btn" :class="{active: bagian==='arvipay'}" :disabled="!masuk" :aria-pressed="bagian==='arvipay'" @click="beralihKe('arvipay')" aria-label="Logo ArviPay, ketuk untuk ke ArviPay">
-        <img class="logo-img logo-arvipay" src="logo.svg?v=20261224v10" alt="ArviPay">
+        <img class="logo-img logo-arvipay" src="logo.svg?v=20261224v11" alt="ArviPay">
         <span class="logo-label">ArviPay</span>
       </button>
       <button type="button" class="logo-btn" :class="{active: bagian==='toko'}" :disabled="!masuk" :aria-pressed="bagian==='toko'" @click="beralihKe('toko')" aria-label="Logo ARV Supply, ketuk untuk ke Toko ARV">
-        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261224v10" alt="ARV Supply">
+        <span class="brand-logo-wrap"><img class="logo-img logo-arv" src="logo-arv.png?v=20261224v11" alt="ARV Supply">
           <span v-if="masuk && belumDibaca" class="brand-badge" :title="belumDibaca + ' pembayaran tidak cocok'">{{ belumDibaca }}</span>
         </span>
         <span class="logo-label">Toko ARV</span>
@@ -30,13 +30,14 @@
   <!-- Login admin asli: Google, allowlist sayfuddd & fridaykirana. Tanpa login tidak ada data dimuat. -->
   <section v-if="!masuk" class="card login-card">
     <h2>Masuk sebagai admin</h2>
-    <p class="muted">Satu pintu admin ArviPay dan admin toko. Masuk dengan akun Google admin: sayfuddd@gmail.com &amp; fridaykirana@gmail.com. Data asli, bisa dipakai · v10.</p>
+    <p class="muted">Satu pintu admin ArviPay dan admin toko. Masuk dengan akun Google admin: sayfuddd@gmail.com &amp; fridaykirana@gmail.com. Data asli, bisa dipakai · v11.</p>
     <button class="btn primary btn-block" type="button" :disabled="memuat" @click="loginGoogle">{{ memuat ? 'Memuat…' : 'Masuk dengan Google' }}</button>
     <p v-if="galat" class="error">{{ galat }}</p>
   </section>
 
   <section v-else>
-    <div class="sample-banner"><span>DATA ASLI — bisa dipakai · v10 · dimuat {{ dimuatPada }} WIB · {{ email }}</span> <button type="button" class="btn-tandai" @click="keluar">Keluar</button></div>
+    <div class="sample-banner"><span>DATA ASLI — bisa dipakai · v11 · dimuat {{ dimuatPada }} WIB · {{ email }}</span> <button type="button" class="btn-tandai" @click="keluar">Keluar</button></div>
+    <p v-if="statusAksi" class="muted small" role="status" style="margin:8px 2px">{{ statusAksi }}</p>
     <p v-if="galat" class="error">{{ galat }}</p>
     <p v-if="tersalin" class="muted small" role="status">{{ tersalin === 'gagal' ? 'Gagal menyalin.' : 'Tersalin: ' + tersalin }}</p>
 
@@ -138,7 +139,7 @@
         <h2 class="page-title">Pairing Perangkat</h2>
         <div class="card">
           <p class="muted small">Kode pairing untuk menghubungkan HP listener (aplikasi ArviPay). Berlaku 15 menit, sekali pakai — buat kode baru setiap kali pairing perangkat baru / install ulang. Jangan dibagikan ke orang lain.</p>
-          <button type="button" class="btn primary btn-block" :disabled="aksiSibuk" @click="buatPairing">Buat Kode Pairing</button><p v-if="kodePairing" class="muted center">Kode: <strong>{{ kodePairing }}</strong></p>
+          <button type="button" class="btn primary btn-block" :disabled="aksiSibuk" @click="buatPairing">Buat Kode Pairing</button><p v-if="kodePairing" class="muted center">Kode: <strong>{{ kodePairing }}</strong> · berlaku 15 menit, sekali pakai <button type="button" class="btn-tandai" @click="salin(kodePairing,'kode pairing')">Salin</button></p>
           <div class="kv-row"><span class="muted small">API Base</span><button type="button" class="btn-tandai" @click="salin('https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1','API Base')">Salin</button></div>
           <p class="device-id">https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1</p>
         </div>
@@ -292,7 +293,7 @@
         </div>
         <button type="button" class="btn btn-block btn-ghost" :disabled="memuat" @click="muatData">Muat Ulang</button>
         <button type="button" class="btn btn-block btn-danger-outline" @click="keluar">Keluar</button>
-        <p class="muted small center">ArviPay · data LIVE dari server · bisa dipakai v10</p>
+        <p class="muted small center">ArviPay · data LIVE dari server · bisa dipakai v11</p>
       </div>
     </div>
 
@@ -393,8 +394,8 @@
             <label>Kategori<select name="category"><option v-for="kat in kategori" :key="kat" :value="katSlug(kat)" :selected="kat===k.kategori">{{ kat }}</option></select></label>
             <label class="check-row"><input name="custom_foto" type="checkbox" :checked="k.customFoto"> Bisa custom pakai foto sendiri</label>
             <label>Kelebihan skill (satu poin satu baris)<textarea name="points" rows="3" maxlength="600" :value="k.points"></textarea></label>
-            <label>Gambar preview baru (opsional — kosongkan kalau tidak diganti)<input type="file" accept="image/*"></label>
-            <label>File skill baru (opsional — kosongkan kalau tidak diganti)<input type="file" accept=".md,.zip"></label>
+            <label>Gambar preview baru — belum aktif di dashboard ini, kirim ke Friday<input type="file" accept="image/*" disabled></label>
+            <label>File skill baru — belum aktif di dashboard ini, kirim ke Friday<input type="file" accept=".md,.zip" disabled></label>
             <template v-if="k.berbayar">
               <label>Harga tayang (Rp) *<input name="price" type="number" min="1000" step="500" :value="k.hargaNum" required></label>
               <label>Harga coret (Rp) — opsional<input name="strike_price" type="number" step="500" :value="k.coret ? k.coret.replace(/\./g,'') : ''"></label>
@@ -438,8 +439,8 @@
       </nav>
   </section>
 </main>
-<script src="supabase.js?v=20261224v10"></script>
-<script src="vue.global.prod.js?v=20261224v10"></script>
-<script src="app.js?v=20261224v10"></script>
+<script src="supabase.js?v=20261224v11"></script>
+<script src="vue.global.prod.js?v=20261224v11"></script>
+<script src="app.js?v=20261224v11"></script>
 </body>
 </html>

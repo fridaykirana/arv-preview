@@ -1,4 +1,4 @@
-// Dashboard satu pintu v9 — data asli BISA DIPAKAI v10.
+// Dashboard satu pintu v9 — data asli BISA DIPAKAI v11.
 // Auth: Google OAuth Supabase yang sama dengan admin toko/ArviPay sekarang,
 // allowlist dua email admin. Tanpa login tidak ada data dimuat; server
 // menolak anon (pay-dashboard 401, tabel admin RLS email admin saja).
@@ -36,7 +36,7 @@ createApp({
       transaksi: [], tidakCocok: [], tidakCocokTotal: 0, listeners: [], arsipListeners: [],
       affiliator: [], affArsip: [], affTotalPenghasilan: 0, affTotalOrder: 0,
       masukan: [], targetEmail: [], targetEmailGalat: '', katalog: [], kategori: [],
-      tickerFrasa: ['', '', '', ''], tickerTeks: '—',
+      tickerFrasa: ['', '', '', ''],
       statHariIni: { paid: {count:0,total:0}, pending: {count:0,total:0}, expired: {count:0,total:0} },
       totalHariIni: '0', tanggalHariIni: '—', antrean: 0, gagalBaca: 0, gagalBacaEvents: [],
       downloadGratisHariIni: 0, freeLeads: [], telurRingkas: '—', flashDetail: [], katalogRingkas: 'Memuat katalog…',
@@ -76,6 +76,7 @@ createApp({
         rata2: s2.length ? (s2.reduce((a, m) => a + m.rating, 0) / s2.length).toFixed(1).replace('.', ',') : '–' };
     },
     targetSiap() { return this.targetEmail.filter(t => t.due && !t.already_sent && !t.has_stage2).length; },
+    tickerTeks() { const f=this.tickerFrasa.map(x=>String(x||'').trim()).filter(Boolean); return f.length ? f.join(' ✦ ') + ' ✦' : '— (kosong, tidak bisa disimpan)'; },
     katalogTampil() {
       const q = this.cari.trim().toLowerCase();
       return this.katalog.filter(k => {
@@ -100,19 +101,20 @@ createApp({
     },
 
     async sesiToken(){ const {data:{session}}=await sb.auth.getSession(); if(!session) throw new Error('Sesi habis, masuk lagi.'); return session.access_token; },
-    async panggilFungsi(path,body){ const token=await this.sesiToken(); const res=await fetch(SUPABASE_URL+'/functions/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); if(!res.ok) throw new Error(path+' HTTP '+res.status); return res.json().catch(()=>({})); },
-    async aksi(label,fn){ if(this.aksiSibuk)return; this.aksiSibuk=true; this.statusAksi=label+'…'; try{ await fn(); this.statusAksi='✅ '+label+' berhasil.'; await this.muatData(); }catch(e){ this.statusAksi='❌ '+label+' gagal: '+(e.message||e); } finally{ this.aksiSibuk=false; } },
+    async panggilFungsi(path,body){ const token=await this.sesiToken(); const res=await fetch(SUPABASE_URL+'/functions/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); const d=await res.json().catch(()=>({})); if(!res.ok) throw new Error((d&&d.error)||(path+' HTTP '+res.status)); return d; },
+    async ubahBaris(q){ const {data,error}=await q; if(error)throw error; if(!data||!data.length)throw new Error('tidak ada baris yang berubah — sesi/izin admin perlu dicek'); },
+    async aksi(label,fn){ if(this.aksiSibuk)return; this.aksiSibuk=true; this.statusAksi=label+'…'; try{ await fn(); await this.muatData(); this.statusAksi=this.galat ? '⚠️ '+label+' terkirim, tapi data gagal dimuat ulang: '+this.galat : '✅ '+label+' berhasil.'; }catch(e){ this.statusAksi='❌ '+label+' gagal: '+(e.message||e); } finally{ this.aksiSibuk=false; } },
     tandaiLunas(t){ if(confirm('Tandai order '+t.nama+' Rp'+this.fmt(t.nominalNum)+' lunas manual?')) this.aksi('Tandai lunas',()=>this.panggilFungsi('pay-confirm-manual',{order_id:t.id})); },
-    buatPairing(){ this.aksi('Buat kode pairing',async()=>{ const d=await this.panggilFungsi('pay-pair-code'); this.kodePairing=d.code||''; }); },
+    buatPairing(){ this.aksi('Buat kode pairing',async()=>{ const d=await this.panggilFungsi('pay-pair-code'); if(!d.code)throw new Error('server tidak memberi kode'); this.kodePairing=d.code; }); },
     arsipPerangkat(l){ if(confirm('Arsipkan '+l.nama+'? Riwayat tetap tersimpan.')) this.aksi('Arsip perangkat',()=>this.panggilFungsi('pay-device-archive',{device_id:l.deviceId})); },
     pulihkanPerangkat(l){ if(confirm('Pulihkan '+l.nama+'?')) this.aksi('Pulihkan perangkat',()=>this.panggilFungsi('pay-device-restore',{device_id:l.deviceId})); },
-    toggleAffiliator(a){ const aktif=!a.aktif; if(confirm((aktif?'Aktifkan':'Matikan')+' kode '+a.kode+'?')) this.aksi('Ubah affiliator',async()=>{ const {error}=await sb.from('affiliates').update({is_active:aktif}).eq('id',a.id); if(error)throw error; }); },
+    toggleAffiliator(a){ const aktif=!a.aktif; if(confirm((aktif?'Aktifkan':'Matikan')+' kode '+a.kode+'?')) this.aksi('Ubah affiliator',async()=>{ await this.ubahBaris(sb.from('affiliates').update({is_active:aktif}).eq('id',a.id).select('id')); }); },
     tandaiAffiliatorDibayar(a){ if(confirm('Tandai Rp'+this.fmt(a.terkumpul)+' untuk '+a.nama+' sudah dibayar?')) this.aksi('Tandai komisi dibayar',async()=>{ const {data,error}=await sb.rpc('mark_affiliate_paid',{p_affiliate_id:a.id,p_cutoff:new Date().toISOString(),p_expected_net:a.terkumpul,p_paid_out_by:this.email,p_destination:a.bayar+' · '+a.akun}); if(error||!data||data.ok!==true)throw new Error(error?.message||'angka berubah, muat ulang'); }); },
-    toggleMasukan(m){ this.aksi('Ubah tampilan masukan',async()=>{ const {error}=await sb.from('feedback').update({shown:!m.shown}).eq('id',m.id); if(error)throw error; }); },
-    simpanTicker(){ const value=this.tickerFrasa.map(s=>String(s||'').trim()).filter(Boolean).join(' ✦ ')+' ✦ '; this.aksi('Simpan tulisan berjalan',async()=>{ const {error}=await sb.from('site_settings').upsert({key:'ticker_text',value}); if(error)throw error; }); },
-    resetTicker(){ this.tickerFrasa=['MOTION GRAFIK','VIDEO LIRIK','INSTALL SKILL AI','TUTORIAL']; this.simpanTicker(); },
-    toggleKatalog(k){ if(confirm((k.tersembunyi?'Tampilkan ':'Sembunyikan ')+k.nama+'?')) this.aksi('Ubah katalog',async()=>{ const {error}=await sb.from('shared_files').update({visible:k.tersembunyi}).eq('id',k.id); if(error)throw error; }); },
-    simpanEditKatalog(k,ev){ const f=new FormData(ev.target); const upd={custom_foto:false}; for(const [key,val] of f.entries()){ if(['price','strike_price','stock_limit'].includes(key)) upd[key]=val===''?null:Number(val); else if(key==='points') upd[key]=String(val).split('\n').map(s=>s.trim()).filter(Boolean); else upd[key]=val; } if(confirm('Simpan perubahan '+k.nama+'?')) this.aksi('Simpan edit katalog',async()=>{ const {error}=await sb.from('shared_files').update(upd).eq('id',k.id); if(error)throw error; }); },
+    toggleMasukan(m){ if(confirm((m.shown?'Sembunyikan masukan ':'Tampilkan masukan ')+m.nama+(m.shown?' dari toko?':' sebagai testimoni di toko?'))) this.aksi('Ubah tampilan masukan',()=>this.ubahBaris(sb.from('feedback').update({shown:!m.shown}).eq('id',m.id).select('id'))); },
+    simpanTicker(){ const frasa=this.tickerFrasa.map(s=>String(s||'').trim()).filter(Boolean); if(!frasa.length){ this.statusAksi='❌ Tulisan berjalan tidak disimpan: minimal satu frasa harus terisi.'; return; } const value=frasa.join(' ✦ ')+' ✦ '; if(confirm('Simpan tulisan berjalan: '+value+'?')) this.aksi('Simpan tulisan berjalan',()=>this.ubahBaris(sb.from('site_settings').upsert({key:'ticker_text',value}).select('key'))); },
+    resetTicker(){ if(confirm('Kembalikan tulisan berjalan ke bawaan? Tulisan sekarang akan tertimpa.')){ this.tickerFrasa=['MOTION GRAFIK','VIDEO LIRIK','INSTALL SKILL AI','TUTORIAL']; const value=this.tickerFrasa.join(' ✦ ')+' ✦ '; this.aksi('Simpan tulisan berjalan',()=>this.ubahBaris(sb.from('site_settings').upsert({key:'ticker_text',value}).select('key'))); } },
+    toggleKatalog(k){ if(confirm((k.tersembunyi?'Tampilkan ':'Sembunyikan ')+k.nama+'?')) this.aksi('Ubah katalog',async()=>{ await this.ubahBaris(sb.from('shared_files').update({visible:k.tersembunyi}).eq('id',k.id).select('id')); }); },
+    simpanEditKatalog(k,ev){ const f=new FormData(ev.target); const upd={custom_foto:f.has('custom_foto')}; for(const [key,val] of f.entries()){ if(key==='custom_foto') continue; if(['price','strike_price','stock_limit'].includes(key)) upd[key]=val===''?null:Number(val); else if(key==='points') upd[key]=String(val).split('\n').map(s=>s.trim()).filter(Boolean); else upd[key]=val; } if(upd.category===this.katSlug(k.kategori)&&k.kategoriSlug) upd.category=k.kategoriSlug; if(confirm('Simpan perubahan '+k.nama+'?')) this.aksi('Simpan edit katalog',()=>this.ubahBaris(sb.from('shared_files').update(upd).eq('id',k.id).select('id'))); },
     beralihKe(tujuan) { if (!this.masuk || tujuan === this.bagian) return; this.arahGeser = tujuan === 'toko' ? 'geser-kanan' : 'geser-kiri'; this.bagian = tujuan; window.scrollTo(0, 0); },
     bukaPanel(id, mode) { this.panelKatalog = { ...this.panelKatalog, [id]: this.panelKatalog[id] === mode ? '' : mode }; },
     async salin(teks, label) {
@@ -126,6 +128,8 @@ createApp({
       this.masukan = []; this.targetEmail = []; this.katalog = []; this.freeLeads = [];
       this.statHariIni = { paid: {count:0,total:0}, pending: {count:0,total:0}, expired: {count:0,total:0} };
       this.totalHariIni = '0'; this.antrean = 0; this.gagalBaca = 0; this.panelKatalog = {};
+      this.kodePairing = ''; this.statusAksi = ''; this.tersalin = ''; this.tickerFrasa = ['', '', '', ''];
+      this.flashDetail = []; this.gagalBacaEvents = []; this.targetEmailGalat = ''; this.katalogRingkas = 'Memuat katalog…';
     },
     async loginGoogle() {
       if (!sb) { this.galat = 'Pustaka login gagal termuat. Muat ulang halaman.'; return; }
@@ -295,7 +299,6 @@ createApp({
         const ticker = (set.data && set.data.value) || 'MOTION GRAFIK ✦ VIDEO LIRIK ✦ INSTALL SKILL AI ✦ TUTORIAL ✦ ';
         const frasa = String(ticker).split('✦').map(s => s.trim()).filter(Boolean);
         this.tickerFrasa = [frasa[0] || '', frasa[1] || '', frasa[2] || '', frasa[3] || ''];
-        this.tickerTeks = frasa.join(' ✦ ') + (frasa.length ? ' ✦' : '—');
         this.dimuatPada = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace('.', ':');
         this.masuk = true;
       } catch (e) {
