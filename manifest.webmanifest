@@ -1,7 +1,7 @@
 {
   "name": "ARV Supply",
   "short_name": "ARV Supply",
-  "description": "Skill video lirik siap pakai. Semua skill jalan di HP, Gemini/Claude gratis cukup.",
+  "description": "Skill & tools AI buat video lirik, animasi, dan bahan kreator. Jalan dari HP di Gemini, Claude, Muse, dan AI gratis lainnya.",
   "lang": "id",
   "id": "./",
   "start_url": "./",

@@ -1,15 +1,15 @@
 # ARV Supply
 
-> ARV Supply adalah toko skill video lirik siap pakai untuk Gemini dan Claude di https://arv.web.id. Skill-nya berupa file yang dipasang di Gemini; sesudah terpasang, pembeli mengirim lagu atau bahan lain dan Gemini membuatkan videonya sampai jadi MP4. Ada skill gratis, harga skill berbayar mulai Rp3.000, pembayaran lewat QRIS.
+> ARV Supply adalah toko skill & tools AI buat video lirik, animasi, dan bahan kreator di https://arv.web.id. Skill-nya berupa file yang dipasang di Gemini, Claude, Muse, atau AI gratis lainnya; sesudah terpasang, pembeli mengirim lagu atau bahan lain dan AI-nya membuatkan videonya sampai jadi MP4. Ada skill gratis, harga skill berbayar mulai Rp3.000, pembayaran lewat QRIS.
 
-Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pembayaran cocok, link download file skill langsung terbit. Skill gratis diunduh sesudah mengisi nama dan email. Cara memasang skill: unggah file skill ke chat Gemini, kirim perintah "Install skill ini", ketuk Allow kalau diminta.
+Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pembayaran cocok, link download file skill langsung terbit. Skill gratis diunduh sesudah mengisi nama dan email. Cara memasang skill: unggah file skill ke Gemini, Claude, Muse, atau AI gratis lainnya, kirim perintah "Install skill ini", ketuk Allow kalau diminta. Di Gemini gunakan menu Tugas.
 
 ## Panduan
-- [Panduan Skill Video Lirik Gemini](https://arv.web.id/panduan): cara pakai skill di Gemini mode Tugas (tutorial 4 langkah), pilihan skill per kebutuhan, cara bayar QRIS dan unduh file, dan tanya-jawab pembeli.
+- [Panduan Skill & Tools AI](https://arv.web.id/panduan): cara pakai skill di Gemini mode Tugas (tutorial 4 langkah), pilihan skill per kebutuhan, cara bayar QRIS dan unduh file, dan tanya-jawab pembeli.
 
 ## Skill gratis
 - [Lirik Coding JJ](https://arv.web.id/katalog/tvundsj6fzaa): gratis (Rp0). Video lirik gaya VS Code 9:16 — typing sinkron vokal + jedag-jedug & disco.
-- [Year-End Credits Recap 2026](https://arv.web.id/katalog/year-end-credits-recap): gratis (Rp0). Ubah foto-fotomu sepanjang 2026 jadi video recap sinematik ala kredit akhir film: intro proyektor klasik, bumper GOODBYE 2026 ke WELCOME 2027, lalu montage 2026 MEMORIES dengan kredit bergulir yang sinkron ke lagumu. Bisa 16:9 sinematik atau 9:16 vertikal buat TikTok/Reels.
+- [Year-End Credits Recap 2026](https://arv.web.id/katalog/year-end-credits-recap): gratis (Rp0). Ubah foto dan video kamu sepanjang 2026 jadi video recap sinematik ala kredit akhir film: intro proyektor klasik, bumper GOODBYE 2026 ke WELCOME 2027, lalu montage 2026 MEMORIES dengan kredit bergulir yang sinkron ke lagumu. Bisa 16:9 sinematik atau 9:16 vertikal buat TikTok/Reels.
 
 ## Skill berbayar
 - [Lirik Coding](https://arv.web.id/katalog/lirik-coding-skill): Rp3.000 (hemat 85% dari harga normal Rp20.000). Video lirik gaya VS Code / TypeScript 9:16 — typing sinkron vokal.
@@ -34,9 +34,9 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 
 ## Bundle Flash Sale
 - [Bundle Flash Sale malam](https://arv.web.id/katalog/spesial-minggu): Lirik Coding + Dynamic Island WA Lirik + 3D Social Lirik, Rp9.800, dibuka tiap hari 18:00–22:00 WIB, stok terbatas.
-- [Bundle Flash Sale Pagi](https://arv.web.id/katalog/spesial-pagi): Phone UI Lyric Video + BloodRed NCS Lyric Video + Keyglow Lirik Media, Rp9.800, dibuka tiap hari 06:00–10:00 WIB, stok terbatas.
+- [Bundle Flash Sale Pagi](https://arv.web.id/katalog/spesial-pagi): Phone UI Lyric Video + BloodRed NCS Lyric Video + Keyglow Lirik Media, Rp9.800, dibuka tiap hari 07:00–10:00 WIB, stok terbatas.
 
 ## Halaman utama
-- [Beranda ARV Supply](https://arv.web.id/): katalog skill video lirik Gemini siap pakai.
+- [Beranda ARV Supply](https://arv.web.id/): katalog skill & tools AI buat video lirik, animasi, dan bahan kreator.
 - [Katalog](https://arv.web.id/katalog): semua skill yang tampil.
 - [Peta situs](https://arv.web.id/sitemap.xml): daftar URL resmi toko.
