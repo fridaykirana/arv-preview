@@ -69,3 +69,18 @@ html.tema-siang #layar-katalog .sortir-kategori button.aktif{background:#E63946!
 }
 /* "Apa itu ARV Supply?" titik tanyanya yang merah, tanpa titik dobel. */
 .seksi-tentang h2 em{color:inherit!important}
+
+/* Kartu Telur Misteri padat, telur hadiah besar tengah (24 Des) */
+.seksi-telur .kartu-telur{padding:16px!important;text-align:center}
+.seksi-telur .kartu-telur strong{display:block;font-size:17px}
+.seksi-telur .kartu-telur>p:first-of-type{margin:6px auto 0;max-width:300px;font-size:13.5px;line-height:1.5}
+.seksi-telur .egg-premium{margin:2px auto 0!important;padding:0!important;min-height:0!important}
+.seksi-telur #egg-beranda{width:210px!important;height:240px!important;margin:0 auto!important;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;padding:0}
+.seksi-telur #egg-beranda:before,.seksi-telur #egg-beranda:after{display:none!important}
+.seksi-telur .egg-kartu-gl{width:100%;height:100%;display:block}
+.seksi-telur .egg-status{margin-top:-8px!important;font-size:13px;font-weight:700}
+.seksi-telur .tier-chip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0!important}
+.seksi-telur .tier-chip span{border:1px solid #2a3d57;background:#0b1626;color:#b7bcc4;padding:5px 9px;font-size:11.5px;font-weight:700}
+.seksi-telur .tier-chip b{color:#f1efe8}
+html.tema-siang .seksi-telur .tier-chip span{background:#f1efe8;border-color:#0b1626;color:#46536a}
+html.tema-siang .seksi-telur .tier-chip b{color:#0b1626}
