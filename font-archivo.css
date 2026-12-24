@@ -37,3 +37,11 @@ html.tema-siang #layar-katalog .sortir-kategori button.aktif{background:#E63946!
 /* Rapih panah + search (24 Des 2026): jarak panah, tombol merah search hilang. */
 .btn-cta span{margin-left:.35em}
 #layar-katalog .tb-filter{display:none!important}
+
+/* Slider beranda seragam (24 Des 2026): semua kartu tinggi sama 374px,
+   poster/video/collage memenuhi kartu (cover), tidak ada lebihan navy. */
+#hero-slider .stage{height:384px!important}
+#hero-slider .card{height:374px!important;overflow:hidden!important;background:transparent!important}
+#hero-slider .card img.poster,#hero-slider .card video.poster,#hero-slider .card .collage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;background:transparent!important}
+#hero-slider .card .collage img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#hero-slider .info{bottom:42px!important}
