@@ -133,3 +133,5 @@ html.tema-siang body.app-home .bar-bawah::after,html.tema-siang #tb-bar::after{b
 
 /* Killfeed background opacity 40% saja (24 Des): teks/border tetap penuh */
 .kf-inner{background:rgba(232,229,220,.4)!important}
+/* Killfeed di atas navbar baru yang lebih tinggi (24 Des) */
+body.app-home .kf-feed{bottom:calc(112px + env(safe-area-inset-bottom))!important;z-index:60!important}
