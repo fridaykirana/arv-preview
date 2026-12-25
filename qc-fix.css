@@ -33,3 +33,87 @@ html.tema-siang .qc-natal{background:#fffef9;color:#14264a}
 html.tema-siang .qc-natal p{color:#14264a!important}
 .flash-natal{grid-column:1/-1}
 #gate-btn-tiktok{width:100%}
+
+/* ===== Perbaikan audit preview 25 Des 2026 (SW v108) =====
+   P1 kontras Siang: permukaan navy tetap navy, teksnya krem
+   (#f1efe8 di #13233a = 13,3:1; putih di merah #b51b32 = 5,9:1).
+   Aturan lama memaksa p/li/h navy di semua tempat termasuk kotak
+   navy, itu akar navy-di-atas-navy. */
+html.tema-siang body.tb-tema [class*="bundle-detail-"],
+html.tema-siang body.tb-tema [class*="bundle-detail-"] *,
+html.tema-siang body.tb-tema [class*="bundle-stock"],
+html.tema-siang body.tb-tema [class*="bundle-stock"] *,
+html.tema-siang body.tb-tema [class*="bundle-total"],
+html.tema-siang body.tb-tema [class*="bundle-total"] *,
+html.tema-siang body.tb-tema .bundle-install-guide,
+html.tema-siang body.tb-tema .bundle-install-guide *,
+html.tema-siang body.tb-tema [class*="limited-"],
+html.tema-siang body.tb-tema [class*="limited-"] *,
+html.tema-siang body.tb-tema [class*="egg-spoiler"],
+html.tema-siang body.tb-tema [class*="egg-spoiler"] *,
+html.tema-siang body.tb-tema .fb-testi,
+html.tema-siang body.tb-tema .fb-testi *,
+html.tema-siang body.tb-tema .tb-bundle-info,
+html.tema-siang body.tb-tema .tb-bundle-info *,
+html.tema-siang body.tb-tema .entry-gate-card,
+html.tema-siang body.tb-tema .entry-gate-card *,
+html.tema-siang body.tb-tema footer,
+html.tema-siang body.tb-tema footer *,
+html.tema-siang #paid-note div[style*="background:#13233a"],
+html.tema-siang #paid-note div[style*="background:#13233a"] *{
+  color:#f1efe8!important}
+html.tema-siang body.tb-tema .bundle-detail-label,
+html.tema-siang body.tb-tema .limited-detail-label,
+html.tema-siang body.tb-tema .tb-bundle-termasuk,
+html.tema-siang body.tb-tema .tb-bundle-beli,
+html.tema-siang body.tb-tema .entry-gate-card .btn.primary,
+html.tema-siang body.tb-tema .bundle-detail-hemat{color:#ffffff!important}
+html.tema-siang body.tb-tema .tb-bundle-arrow{
+  color:#f1efe8!important;border-color:#f1efe8!important;background:#13233a!important}
+html.tema-siang body.tb-tema .tb-bundle-beli:disabled{
+  background:#8f0f24!important;color:#ffffff!important;opacity:1!important}
+.tb-bundle-beli:disabled{background:#8f0f24!important;color:#ffffff!important;opacity:1!important;cursor:not-allowed}
+#arv-qr-download{color:#ffffff!important}
+#arv-qr-download:disabled{background:#8f0f24!important;opacity:1!important;color:#ffffff!important}
+/* Sheet bantuan/masukan/chat siang: latar krem, judul jangan krem. */
+html.tema-siang #tb-bantuan h3,html.tema-siang #tb-masukan h3,
+html.tema-siang #tb-chat h3{color:#0b1626!important}
+html.tema-siang #tb-bantuan .tb-tutup,html.tema-siang #tb-masukan .tb-tutup,
+html.tema-siang #tb-chat .tb-tutup{color:#0b1626!important;border-color:#0b1626!important}
+html.tema-siang #tb-bantuan .tb-sub,html.tema-siang #tb-masukan .tb-sub,
+html.tema-siang #tb-chat .tb-sub,html.tema-siang #tb-rate-lbl,
+html.tema-siang #tb-masukan .tb-label span{color:#46536a!important}
+html.tema-siang #tb-bantuan .tb-faq button,
+html.tema-siang #tb-bantuan .tb-faq button span,
+html.tema-siang #tb-bantuan .tb-btn{color:#0b1626!important}
+/* Pin cara beli: tier voucher + tombol beli kontras di Siang. */
+html.tema-siang .pin-v.c,html.tema-siang .pin-v.c b{color:#3d4657!important}
+html.tema-siang .pin-v.r,html.tema-siang .pin-v.r b{color:#1d4ed8!important}
+html.tema-siang .pin-v.e,html.tema-siang .pin-v.e b{color:#6d28d9!important}
+html.tema-siang .pin-v.l,html.tema-siang .pin-v.l b{color:#8a5a00!important}
+.pin-buy{background:#b51b32!important;color:#ffffff!important}
+/* P2 kartu Flash beranda 390px: tiga kartu sempit, huruf dikecilkan
+   supaya BUNDLE/countdown/harga utuh, bukan kepotong tepi. */
+@media (max-width:430px){
+  .flash-wrap{gap:6px!important;padding-left:10px!important;padding-right:10px!important}
+  .flash{padding:12px 6px!important;min-width:0!important}
+  .flash .tag{font-size:8.5px!important;letter-spacing:.02em!important;padding:3px 5px!important;white-space:nowrap}
+  .flash .judul{font-size:13px!important;line-height:1.15!important;overflow-wrap:break-word}
+  .flash .nyala{font-size:9px!important;line-height:1.3!important}
+  .flash .isi{font-size:9.5px!important;line-height:1.4!important}
+  .flash .tb-count{font-size:11px!important;white-space:nowrap}
+  .flash .tb-count small{font-size:8.5px!important}
+  .flash .tb-stok{font-size:11px!important;padding:2px 7px!important;white-space:nowrap}
+  .flash .harga{font-size:15px!important;white-space:nowrap}
+  .flash .cta{font-size:10px!important;white-space:nowrap}
+}
+/* P3 bar beli detail: jangan tertutup blok nav aktif, baris harga
+   membungkus rapi bukan kepotong kanan. */
+#beli-bar{z-index:65!important}
+body.tb-tema #tb-bar a.aktif,body.tb-tema #tb-bar button.terbuka{
+  max-height:100%!important;align-self:stretch!important}
+#beli-bar #detail-price{flex-wrap:wrap!important;white-space:normal!important;
+  font-size:17px!important;row-gap:2px!important}
+#beli-bar #detail-price .kode-bayar{font-size:12px!important}
+/* S7 keadaan kosong pencarian: tampil jelas di bawah kotak cari. */
+#kosong{font-weight:700!important;font-size:15px!important;padding:34px 16px!important}

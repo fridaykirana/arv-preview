@@ -69,7 +69,7 @@
         ? "Sedang dibuka — ditutup 26 Des jam 00.00 WIB."
         : "Promo Natal sudah berakhir 26 Des jam 00.00 WIB.";
     box.innerHTML = "<strong>🎄 Bundle Spesial Natal — 6 skill sekaligus</strong>" +
-      "<p>Lirik Coding, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, " +
+      "<p>Lirik Coding v2, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, " +
       "BloodRed NCS Lyric Video, dan Intro Iklan Produk. Rp14.700 dari total satuan Rp44.200 (hemat 67%), pool 20.</p>" +
       "<p>" + status + " Voucher Telur Misteri tidak berlaku untuk bundle; kode affiliator tetap bisa dipakai.</p>";
     var wadah = document.querySelector("#download-view") || document.body;
@@ -104,4 +104,54 @@
       document.body.prepend(d);
     }
   }, 8000);
+})();
+
+/* Perbaikan audit preview 25 Des 2026 (SW v108). */
+(function () {
+  /* P5 tombol Buka Vault telur di beranda: pembelian-terakhir.js
+     tidak dimuat di index, jadi ARVPeti kosong dan tombolnya mati.
+     Cadangan: buka tab Vault aplikasi langsung. */
+  if (!window.ARVPeti) {
+    window.ARVPeti = {
+      bukaHadiah: function () {
+        if (window.ARVTampilLayar) window.ARVTampilLayar("peti");
+        else {
+          var b = document.querySelector('.bar-bawah [data-tab="peti"]');
+          if (b) b.click();
+        }
+      }
+    };
+  }
+  /* S6 tombol Beli Bundle di slider isi bundle: saat Flash tutup
+     tombolnya terkunci + label jam buka, sama seperti bar bawah;
+     klik tanpa umpan balik tidak boleh terjadi lagi. */
+  setInterval(function () {
+    var kosong0 = document.getElementById("kosong");
+    var panels0 = document.getElementById("panels");
+    if (kosong0 && panels0)
+      panels0.style.display = kosong0.style.display === "block" ? "none" : "";
+    var beli = document.getElementById("btn-beli");
+    if (!beli) return;
+    document.querySelectorAll(".tb-bundle-beli").forEach(function (b) {
+      if (beli.disabled) {
+        var label = (beli.textContent || "").trim();
+        b.disabled = true;
+        b.setAttribute("aria-disabled", "true");
+        if (label && b.textContent !== label) b.textContent = label;
+      } else if (b.disabled) {
+        b.disabled = false;
+        b.removeAttribute("aria-disabled");
+        b.textContent = "Beli Bundle — Rp9.800";
+      }
+    });
+    /* S7 kosong pencarian: panel kategori kosong disembunyikan
+       supaya teks "Tidak ada skill" tampil di layar, bukan
+       terdorong jauh ke bawah panel kosong. */
+    var kosong = document.getElementById("kosong");
+    var panels = document.getElementById("panels");
+    if (kosong && panels) {
+      var tampil = kosong.style.display === "block";
+      panels.style.display = tampil ? "none" : "";
+    }
+  }, 700);
 })();

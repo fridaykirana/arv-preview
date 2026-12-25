@@ -509,3 +509,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .aff-stat{padding:9px 11px}
 .aff-btn-row{margin-top:9px}
 .nav-badge-soft{background:#2a2a2e;color:#fff;border:1px solid #3a3a40}
+
+/* v12 audit 25 Des: logo ARV login kontras — jangan diredupkan
+   grayscale/opacity saat belum masuk, logo aslinya nyaris putih. */
+.logo-btn:disabled .logo-img{opacity:.92!important;filter:none!important}
+.logo-btn:not(.active) .logo-arv{opacity:.95!important;filter:none!important}
+.logo-btn:disabled .logo-label{color:#d6d6de!important}

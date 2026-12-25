@@ -1,8 +1,8 @@
 /* Tema Navy Crimson ARV — sumber resmi di Astro (DESIGN.md). Dipindah dari lapisan tambal preview tb15, 22 Des 2026. */
 /* Tema bersih ARV — lapisan bersama semua halaman preview */
-@font-face{font-family:Archivo;src:url(/arv-preview/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(/arv-preview/assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
-@font-face{font-family:"Roboto Mono";src:url(/arv-preview/assets/fonts/roboto-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(assets/fonts/roboto-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--tb-bg:#1a2a4f;--tb-panel:#22335c;--tb-line:#36497a;--tb-teks:#f5f5f6;--tb-redup:#a7b0c4;--tb-emas:#f5f5f6;--tb-hijau:#c9d2e4;--tb-merah:#b51b32}
 /* loading premium: sembunyikan kucing/Natal lama */
 .arv-loading,.arv-loading-cat,.natal-loading{display:none!important}
@@ -399,7 +399,7 @@ header{padding-top:calc(12px + env(safe-area-inset-top))!important}
 .hero h1{padding:8px 70px 0 0!important;font-size:38px!important}
 .hero p.sub{padding:10px 40px 0 0!important;margin:0!important}
 .hero::after{content:"";position:absolute;top:22px;right:16px;width:56px;height:56px;border-radius:50%;
- background:#22335c url(/arv-v1-horizontal.webp) center/78% no-repeat;border:1px solid #36497a}
+ background:#22335c url(arv-v1-horizontal.webp) center/78% no-repeat;border:1px solid #36497a}
 main{display:flex;flex-direction:column}
 .hero{order:1}.cari{order:2;width:100%}.flash-wrap{order:3;width:100%}
 #panels{order:4}.carabeli{order:5}.info-seksi{order:6}
