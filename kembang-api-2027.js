@@ -26,10 +26,11 @@
      persis saat roket meluncur / ledakan visualnya, tidak terikat pause
      ambience. Browser HP menahan autoplay, jadi AudioContext baru dibuat
      dan file dimuat sesudah sentuhan pertama pengunjung.
-     Sumber: Mixkit Sound Effects Free License (komersial, tanpa atribusi):
-     "Multiple fireworks explosions" (1689) -> besar + crackle (ekornya),
-     "Fireworks bang in sky" (2989) -> kecil. Whistle roket disintesis
-     WebAudio. File dipotong mono 64kbps, total +-55 KB. */
+     Sumber: pilihan bos 25 Des 21:35 WIB (Mixkit dinilai jelek),
+     YouTube "Fireworks Green Screen Effect" Green Screen Lab
+     https://youtu.be/ZAfuoX3aUJ8 -> besar (ledakan 1,8 dtk + ekor),
+     kecil (ledakan 0,4 dtk), crackle (ekor 2,7 dtk). Whistle roket
+     disintesis WebAudio. Mono 64kbps, total +-47 KB. */
   /* Perbaikan 25 Des 21:14 WIB (bos: tidak ada suaranya): gain lama terlalu
      kecil untuk speaker HP (ledakan latar puncak efektif -22 dB, crackle
      -40 dB, whistle -35 dB, kalah ambience), AudioContext tidak di-resume
