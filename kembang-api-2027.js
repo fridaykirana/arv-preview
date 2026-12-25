@@ -30,16 +30,35 @@
      "Multiple fireworks explosions" (1689) -> besar + crackle (ekornya),
      "Fireworks bang in sky" (2989) -> kecil. Whistle roket disintesis
      WebAudio. File dipotong mono 64kbps, total +-55 KB. */
-  var sfxCtx = null, sfxBuf = {}, sfxSiap = false, sfxTerakhir = {}, sfxHitung = 0;
+  /* Perbaikan 25 Des 21:14 WIB (bos: tidak ada suaranya): gain lama terlalu
+     kecil untuk speaker HP (ledakan latar puncak efektif -22 dB, crackle
+     -40 dB, whistle -35 dB, kalah ambience), AudioContext tidak di-resume
+     saat dibuat sehingga bisa lahir suspended dan cue terjadwal tidak
+     pernah bunyi, dan cue dibuang sampai ketiga buffer selesai dimuat.
+     Sekarang: master gain + kompresor, gain cue jelas terdengar, context
+     di-unlock di dalam gestur sentuhan, file diunduh duluan saat halaman
+     dimuat, dan tiap buffer boleh bunyi sendiri begitu siap. */
+  var sfxCtx = null, sfxMaster = null, sfxBuf = {}, sfxTerakhir = {}, sfxHitung = 0;
   var sfxBase = (document.currentScript && document.currentScript.src || location.href)
     .replace(/[^/]*$/, "");
+  // Unduh file duluan (bukan audio, tidak kena blokir autoplay) supaya
+  // sesudah sentuhan pertama tinggal decode dan langsung bisa bunyi.
+  var sfxUnduh = {};
+  ["besar", "kecil", "crackle"].forEach(function (nama) {
+    sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .catch(function () { return null; });
+  });
   function sfxCatat(nama) {
     sfxHitung++;
     cv.dataset.sfx = sfxHitung;
     cv.dataset.sfxTerakhir = nama;
+    cv.dataset.sfxState = sfxCtx ? sfxCtx.state : "-";
   }
+  function sfxSiapBunyi() { return sfxCtx && sfxCtx.state === "running" && !document.hidden; }
   function sfxMain(nama, gain, tunda) {
-    if (!sfxSiap || document.hidden) return;
+    if (!sfxBuf[nama] || document.hidden) return;
+    if (sfxCtx.state === "suspended") sfxCtx.resume();
     var kini = performance.now();
     if (sfxTerakhir[nama] && kini - sfxTerakhir[nama] < 220) return;
     sfxTerakhir[nama] = kini;
@@ -47,12 +66,13 @@
     src.buffer = sfxBuf[nama];
     src.playbackRate.value = 0.94 + Math.random() * 0.12;
     var g = sfxCtx.createGain(); g.gain.value = gain;
-    src.connect(g); g.connect(sfxCtx.destination);
+    src.connect(g); g.connect(sfxMaster);
     src.start(sfxCtx.currentTime + (tunda || 0));
     sfxCatat(nama);
   }
   function sfxWhistle(durasi) {
-    if (!sfxSiap || document.hidden) return;
+    if (!sfxCtx || document.hidden) return;
+    if (sfxCtx.state === "suspended") sfxCtx.resume();
     var kini = performance.now();
     if (sfxTerakhir.whistle && kini - sfxTerakhir.whistle < 350) return;
     sfxTerakhir.whistle = kini;
@@ -61,30 +81,44 @@
     osc.frequency.setValueAtTime(850 + Math.random() * 250, t0);
     osc.frequency.exponentialRampToValueAtTime(2300 + Math.random() * 500, t0 + durasi);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(0.018, t0 + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.055, t0 + 0.12);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + durasi);
-    osc.connect(g); g.connect(sfxCtx.destination);
+    osc.connect(g); g.connect(sfxMaster);
     osc.start(t0); osc.stop(t0 + durasi + 0.05);
     sfxCatat("whistle");
   }
   function sfxMulai() {
-    if (sfxCtx) { if (sfxCtx.state === "suspended") sfxCtx.resume(); return; }
     try {
-      sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
-      ["besar", "kecil", "crackle"].forEach(function (nama) {
-        fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
-          .then(function (r) { return r.arrayBuffer(); })
-          .then(function (b) { return sfxCtx.decodeAudioData(b); })
-          .then(function (buf) {
+      if (!sfxCtx) {
+        sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Master keras tapi aman: kompresor menahan puncak tumpukan ledakan.
+        var komp = sfxCtx.createDynamicsCompressor();
+        komp.threshold.value = -18; komp.knee.value = 18;
+        komp.ratio.value = 8; komp.attack.value = 0.003; komp.release.value = 0.24;
+        sfxMaster = sfxCtx.createGain(); sfxMaster.gain.value = 0.8;
+        sfxMaster.connect(komp); komp.connect(sfxCtx.destination);
+        ["besar", "kecil", "crackle"].forEach(function (nama) {
+          sfxUnduh[nama].then(function (b) {
+            if (!b) return null;
+            return sfxCtx.decodeAudioData(b);
+          }).then(function (buf) {
+            if (!buf) return;
             sfxBuf[nama] = buf;
-            if (sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) {
-              sfxSiap = true; cv.dataset.sfxSiap = "1";
-            }
+            if (sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) cv.dataset.sfxSiap = "1";
           }).catch(function () {});
-      });
+        });
+      }
+      // Unlock di dalam gestur: resume + buffer senyap 1 sampel (Safari iOS
+      // melahirkan context suspended dan baru membuka sesudah bunyi pertama
+      // dimainkan di dalam gestur pengguna).
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      var senyap = sfxCtx.createBufferSource();
+      senyap.buffer = sfxCtx.createBuffer(1, 1, 22050);
+      senyap.connect(sfxCtx.destination); senyap.start(0);
+      cv.dataset.sfxState = sfxCtx.state;
     } catch (e) {}
   }
-  ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
+  ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
     addEventListener(ev, sfxMulai, { passive: true });
   });
 
@@ -193,7 +227,7 @@
   /* Kembang api sesekali di latar */
   var MAKS = 180, partikel = [], roket = [];
   function ledak(x, y, besar, diam) {
-    if (!diam) sfxMain("kecil", besar ? 0.16 : 0.11); // sinkron ledakan visual
+    if (!diam) sfxMain("kecil", besar ? 0.75 : 0.55); // sinkron ledakan visual
     var n = besar ? 58 : 38, wi = (Math.random() * 6) | 0;
     for (var i = 0; i < n && partikel.length < MAKS; i++) {
       var a = (i / n) * Math.PI * 2 + Math.random() * 0.25;
@@ -272,14 +306,14 @@
       cv.dataset.siklus = siklus; cv.dataset.faseT = t.toFixed(2);
       if (ledakSiklus !== siklus && t >= 2.6) {
         // Angka 2026 meledak: ledakan besar + crackle sesudahnya.
-        sfxMain("besar", 0.22); sfxMain("crackle", 0.07, 0.35);
+        sfxMain("besar", 0.9); sfxMain("crackle", 0.8, 0.35);
         ledak(W * 0.14, H * 0.15, true, true); ledak(W * 0.88, H * 0.13, true, true);
         ledak(W * 0.5, H * 0.08, false, true);
         ledakSiklus = siklus;
       }
       if (rayakanSiklus !== siklus && t >= 4.8) {
         // Momen 2027 menyala: ledakan terbesar + crackle.
-        sfxMain("besar", 0.28); sfxMain("crackle", 0.09, 0.4);
+        sfxMain("besar", 1.0); sfxMain("crackle", 0.9, 0.4);
         ledak(W * 0.08, H * 0.22, true, true); ledak(W * 0.94, H * 0.2, true, true);
         rayakanSiklus = siklus;
       }
