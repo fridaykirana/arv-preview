@@ -155,3 +155,93 @@
     }
   }, 700);
 })();
+
+/* Perbaikan putaran kedua 25 Des 2026 (SW v109). */
+(function () {
+  /* S4 header sticky dapat latar saat halaman digeser. */
+  var headers = document.querySelectorAll("header,.site-header");
+  if (headers.length) {
+    var cekScroll = function () {
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      headers.forEach(function (h) { h.classList.toggle("qc-scrolled", y > 8); });
+    };
+    addEventListener("scroll", cekScroll, { passive: true });
+    cekScroll();
+  }
+  /* S3 kill feed jangan menutupi CTA hero: selama baris harga +
+     tombol Lihat detail/Beli hero terlihat, feed disembunyikan. */
+  var feed = document.getElementById("kf-feed");
+  if (feed) {
+    // Slider hero dibangun ulang sesudah data katalog datang, jadi
+    // elemen CTA berganti: periksa elemen terkini berkala, jangan
+    // mengamati satu elemen yang bisa terlepas dari DOM.
+    var cekFeed = function () {
+      var cta = document.querySelector(".priceline");
+      var terlihat = false;
+      if (cta && document.body.dataset.layar !== "katalog") {
+        var r = cta.getBoundingClientRect();
+        terlihat = r.height > 0 && r.bottom > 0 && r.top < innerHeight;
+      }
+      feed.classList.toggle("qc-kf-sembunyi", terlihat);
+    };
+    cekFeed();
+    setInterval(cekFeed, 700);
+    addEventListener("scroll", cekFeed, { passive: true });
+  }
+  /* S5 Bundle Natal: countdown tutup + sisa stok live di detail dan
+     kartu beranda; kartu beranda hilang sesudah 26 Des 00.00 WIB. */
+  var tutupNatal = Date.UTC(2026, 11, 25, 17, 0, 0);
+  var kotak = document.querySelector(".qc-natal");
+  var kartu = document.querySelector(".flash-natal");
+  if (kotak || kartu) {
+    var countEl = null, stokEl = null, countKartu = null, stokKartu = null;
+    if (kotak && !kotak.querySelector(".qc-natal-live")) {
+      var live = document.createElement("p");
+      live.className = "qc-natal-live";
+      live.innerHTML = '<span class="qc-natal-count">Menghitung…</span>' +
+        '<span class="qc-natal-stok">Sisa …/20</span>';
+      kotak.appendChild(live);
+      countEl = live.querySelector(".qc-natal-count");
+      stokEl = live.querySelector(".qc-natal-stok");
+    }
+    if (kartu && !kartu.querySelector(".tb-count")) {
+      countKartu = document.createElement("span");
+      countKartu.className = "tb-count";
+      stokKartu = document.createElement("span");
+      stokKartu.className = "tb-stok";
+      stokKartu.textContent = "Sisa …/20";
+      kartu.appendChild(countKartu);
+      kartu.appendChild(stokKartu);
+    }
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var tick = function () {
+      var sisa = tutupNatal - Date.now();
+      if (sisa <= 0) {
+        if (countEl) countEl.textContent = "Promo sudah berakhir";
+        if (kartu) kartu.style.setProperty("display", "none", "important");
+        return false;
+      }
+      var t = Math.floor(sisa / 1000);
+      var jam = pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t % 3600 / 60)) +
+        ":" + pad(t % 60);
+      if (countEl) countEl.textContent = "Ditutup dalam " + jam;
+      if (countKartu) countKartu.innerHTML = "<small>Ditutup dalam</small><b>" + jam + "</b>";
+      return true;
+    };
+    if (tick()) {
+      var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000);
+    }
+    fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1/bundle-stock?product=spesial-natal",
+      { headers: { apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE" } })
+      .then(function (r) { return r.json(); })
+      .then(function (e) {
+        if (!e || typeof e.remaining !== "number") return;
+        var limit = Number.isInteger(e.limit) && e.limit > 0 ? e.limit : 20;
+        var teks = "Sisa " + Math.max(0, Math.min(e.remaining, limit)) + "/" + limit;
+        if (stokEl) stokEl.textContent = teks;
+        if (stokKartu) stokKartu.textContent = teks;
+        if (e.open === false && Date.now() >= tutupNatal && kartu)
+          kartu.style.setProperty("display", "none", "important");
+      }).catch(function () {});
+  }
+})();

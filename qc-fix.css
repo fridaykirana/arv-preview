@@ -117,3 +117,47 @@ body.tb-tema #tb-bar a.aktif,body.tb-tema #tb-bar button.terbuka{
 #beli-bar #detail-price .kode-bayar{font-size:12px!important}
 /* S7 keadaan kosong pencarian: tampil jelas di bawah kotak cari. */
 #kosong{font-weight:700!important;font-size:15px!important;padding:34px 16px!important}
+
+/* ===== Perbaikan putaran kedua 25 Des 2026 (SW v109) ===== */
+/* S5 poster Bundle Natal: aturan anti-dekorasi img[src*="natal"]
+   ikut membunuh poster detail; kecualikan preview detail yang
+   memang sedang ditampilkan fillDetail (src terisi, tidak hidden). */
+body.tb-tema #download-view img#dl-preview[src]:not([hidden]){display:block!important}
+.qc-natal-live{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-weight:800}
+.qc-natal-live .qc-natal-count{color:#ffd166}
+html.tema-siang .qc-natal-live .qc-natal-count{color:#b51b32!important}
+.qc-natal-live .qc-natal-stok{background:#b51b32;color:#ffffff;padding:1px 9px;border-radius:99px}
+/* S3 hero: chip + tombol play kartu tetangga jangan tumpang tindih
+   kartu aktif (TERLARIS vs GRATIS bertabrakan). */
+.stage .card .chip,.stage .card .play-btn{transition:opacity .3s ease}
+.stage .card:not(.is-active) .chip,.stage .card:not(.is-active) .play-btn{
+  opacity:0!important;pointer-events:none!important}
+/* S3 kill feed: sembunyi selama CTA hero terlihat (diatur qc-fix.js),
+   dan tidak selebar layar. */
+.kf-feed{transition:opacity .35s ease}
+.kf-feed.qc-kf-sembunyi{opacity:0!important;pointer-events:none!important}
+.kf-line{max-width:min(320px,calc(100vw - 20px))!important}
+/* S4 header sticky: latar blur/solid saat scroll, konten tidak
+   menabrak logo + pil pengunjung. */
+header,.site-header{transition:background-color .25s ease,box-shadow .25s ease}
+body.app-home header.qc-scrolled,body.tb-tema .site-header.qc-scrolled{
+  background:rgba(7,16,29,.92)!important;backdrop-filter:blur(10px)!important;
+  -webkit-backdrop-filter:blur(10px)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+html.tema-siang body.app-home header.qc-scrolled,
+html.tema-siang body.tb-tema .site-header.qc-scrolled{
+  background:rgba(241,239,232,.94)!important;box-shadow:0 6px 18px rgba(11,22,38,.16)!important}
+/* S8 chip kategori katalog: ruang + petunjuk geser, chip terakhir
+   tidak kepotong tombol sortir tanpa tanda. */
+.sortir-kategori{padding-right:36px!important;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.sortir-wrap{position:relative}
+.sortir-wrap::after{content:"›";position:absolute;right:74px;top:50%;
+  transform:translateY(-54%);font-size:22px;font-weight:900;color:#b51b32;
+  pointer-events:none;z-index:2}
+#layar-katalog .sortir-kategori button{padding:0 13px!important;font-size:13px!important}
+/* S11 kode voucher: satu baris utuh, jangan membungkus per huruf. */
+.egg-tk-code,.sd-hadiah-kode,.sd-hadiah-kode b{
+  white-space:nowrap!important;word-break:normal!important;
+  overflow-wrap:normal!important;letter-spacing:.03em!important}
+.egg-tk-code{font-size:13px!important}

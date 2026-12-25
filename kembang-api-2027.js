@@ -83,6 +83,7 @@
      Lainnya. Default bunyi sesudah sentuhan pertama. */
   var sfxOn = true;
   try { sfxOn = localStorage.getItem("arv-kembang-sfx") !== "off"; } catch (e) {}
+  if (!sfxOn) cv.style.display = "none"; // pause tersimpan: visual ikut mati
   function sfxMain(nama, gain, tunda) {
     if (!sfxOn || !sfxBuf[nama] || document.hidden) return;
     if (sfxCtx.state === "suspended") sfxCtx.resume();
@@ -137,11 +138,11 @@
     btn.id = "kembang-sfx-toggle";
     btn.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:16px";
     function label() {
-      btn.innerHTML = "<span><strong>Suara kembang api</strong><span>" +
-        (sfxOn ? "Ledakan sinkron kembang api Tahun Baru" : "Mati — ketuk buat menyalakan") +
+      btn.innerHTML = "<span><strong>Kembang api</strong><span>" +
+        (sfxOn ? "Visual + suara ledakan Tahun Baru" : "Mati — visual & suara berhenti") +
         '</span></span><span class="amb-ikon" aria-hidden="true">' + (sfxOn ? "⏸" : "▶") + "</span>";
       btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
-      btn.setAttribute("aria-label", sfxOn ? "Jeda suara kembang api" : "Putar suara kembang api");
+      btn.setAttribute("aria-label", sfxOn ? "Jeda kembang api" : "Putar kembang api");
     }
     label();
     btn.addEventListener("click", function () {
@@ -149,12 +150,14 @@
       try { localStorage.setItem("arv-kembang-sfx", sfxOn ? "on" : "off"); } catch (e) {}
       label();
       if (sfxOn) {
+        cv.style.display = "";
         // Ketukan ini gestur pasti: unlock + bunyi bukti ledakan besar.
         sfxMulai();
         sfxAmbil("besar").then(function () { sfxMain("besar", 1.0); });
         sfxAmbil("crackle").then(function () { sfxMain("crackle", 0.9, 0.35); });
-      } else if (sfxCtx) {
-        sfxCtx.suspend();
+      } else {
+        cv.style.display = "none";
+        if (sfxCtx) sfxCtx.suspend();
       }
     });
     amb.parentNode.insertBefore(btn, amb.nextSibling);
@@ -257,7 +260,7 @@
         alpha = 1 - f;
       }
       var kelip = 0.72 + 0.28 * Math.sin(t * 7 + p.fase * 3);
-      ctx.globalAlpha = Math.max(0, alpha * kelip) * (s ? 0.95 : 1);
+      ctx.globalAlpha = Math.max(0, alpha * kelip) * (s ? 0.95 : 1) * alphaFaktor;
       ctx.fillStyle = warna(p.wi);
       ctx.beginPath(); ctx.arc(x, y, p.r, 0, 7); ctx.fill();
       if (!s) {
@@ -296,9 +299,9 @@
     var s = siang(), i, p, r;
     for (i = roket.length - 1; i >= 0; i--) {
       r = roket[i]; r.y += r.vy * dt;
-      ctx.globalAlpha = 0.9; ctx.fillStyle = warna(r.wi);
+      ctx.globalAlpha = 0.9 * alphaFaktor; ctx.fillStyle = warna(r.wi);
       ctx.beginPath(); ctx.arc(r.x, r.y, 2, 0, 7); ctx.fill();
-      ctx.globalAlpha = 0.35; ctx.fillRect(r.x - 0.7, r.y, 1.4, 12);
+      ctx.globalAlpha = 0.35 * alphaFaktor; ctx.fillRect(r.x - 0.7, r.y, 1.4, 12);
       if (r.y <= r.targetY) { ledak(r.x, r.y, Math.random() < 0.3); roket.splice(i, 1); }
     }
     for (i = partikel.length - 1; i >= 0; i--) {
@@ -306,7 +309,7 @@
       p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.022 * dt; p.vx *= 0.992;
       p.hidup -= p.luruh * dt;
       if (p.hidup <= 0) { partikel.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.max(p.hidup, 0) * (s ? 0.9 : 1);
+      ctx.globalAlpha = Math.max(p.hidup, 0) * (s ? 0.9 : 1) * alphaFaktor;
       ctx.strokeStyle = warna(p.wi); ctx.lineWidth = p.r * p.hidup + 0.5; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(p.x - p.vx * 3.2, p.y - p.vy * 3.2); ctx.lineTo(p.x, p.y); ctx.stroke();
       ctx.fillStyle = warna(p.wi);
@@ -314,11 +317,19 @@
     }
     ctx.globalAlpha = 1;
   }
+  var alphaFaktor = 1;
+  function layarLain() {
+    var l = document.body && document.body.dataset ? document.body.dataset.layar : "";
+    return !!l && l !== "beranda";
+  }
   function gambar(t, dt) {
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = siang() ? "source-over" : "lighter";
+    // Di Katalog/Vault/Lainnya angka 2027 besar ditiadakan dan ledakan
+    // diredupkan supaya teks terbaca; beranda tidak berubah.
+    alphaFaktor = layarLain() ? 0.32 : 1;
     gambarLatar(dt);
-    gambarAngka(t);
+    if (alphaFaktor === 1) gambarAngka(t);
     ctx.globalCompositeOperation = "source-over";
   }
 
@@ -340,8 +351,14 @@
   if (fase || reduce) { gambarBeku(); return; }
 
   var mulai = performance.now(), terakhir = mulai, jeda = 900, siklusLalu = -1, ledakSiklus = -1, rayakanSiklus = -1;
+  var visualMati = false;
   function frame(now) {
     var dt = Math.min((now - terakhir) / 16.7, 3); terakhir = now;
+    if (!sfxOn) { // pause di Lainnya: visual berhenti, bukan cuma suara
+      if (!visualMati) { ctx.clearRect(0, 0, W, H); cv.style.display = "none"; visualMati = true; }
+      mulai += 16.7 * dt; requestAnimationFrame(frame); return;
+    }
+    if (visualMati) { visualMati = false; cv.style.display = ""; }
     if (!document.hidden) { // tab tidak aktif: berhenti menggambar
       var total = (now - mulai) / 1000;
       var siklus = Math.floor(total / SIKLUS), t = total % SIKLUS;
