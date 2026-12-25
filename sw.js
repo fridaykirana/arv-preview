@@ -1,6 +1,6 @@
 /* ARV Supply preview PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v92-suara-telur";
+var VERSION = "arv-preview-pwa-v93-idem-checkout";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
