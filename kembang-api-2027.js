@@ -29,8 +29,9 @@
      Sumber: pilihan bos 25 Des 21:35 WIB (Mixkit dinilai jelek),
      YouTube "Fireworks Green Screen Effect" Green Screen Lab
      https://youtu.be/ZAfuoX3aUJ8 -> besar (ledakan 1,8 dtk + ekor),
-     kecil (ledakan 0,4 dtk), crackle (ekor 2,7 dtk). Whistle roket
-     disintesis WebAudio. Mono 64kbps, total +-47 KB. */
+     kecil (ledakan 0,4 dtk), crackle (ekor 2,7 dtk). Mono 64kbps,
+     total +-47 KB. Siulan sintetis dihapus 25 Des 21:50 WIB (bos:
+     bikin jelek) — SFX hanya file pilihan bos. */
   /* Perbaikan 25 Des 21:14 WIB (bos: tidak ada suaranya): gain lama terlalu
      kecil untuk speaker HP (ledakan latar puncak efektif -22 dB, crackle
      -40 dB, whistle -35 dB, kalah ambience), AudioContext tidak di-resume
@@ -95,23 +96,6 @@
     src.connect(g); g.connect(sfxMaster);
     src.start(sfxCtx.currentTime + (tunda || 0));
     sfxCatat(nama);
-  }
-  function sfxWhistle(durasi) {
-    if (!sfxOn || !sfxCtx || document.hidden) return;
-    if (sfxCtx.state === "suspended") sfxCtx.resume();
-    var kini = performance.now();
-    if (sfxTerakhir.whistle && kini - sfxTerakhir.whistle < 350) return;
-    sfxTerakhir.whistle = kini;
-    var t0 = sfxCtx.currentTime, osc = sfxCtx.createOscillator(), g = sfxCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(850 + Math.random() * 250, t0);
-    osc.frequency.exponentialRampToValueAtTime(2300 + Math.random() * 500, t0 + durasi);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.12);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + durasi);
-    osc.connect(g); g.connect(sfxMaster);
-    osc.start(t0); osc.stop(t0 + durasi + 0.05);
-    sfxCatat("whistle");
   }
   function sfxMulai() {
     if (!sfxOn) return; // pause kembang api: jangan dibangunkan gestur lain
@@ -307,8 +291,6 @@
       wi: (Math.random() * 6) | 0
     };
     roket.push(r);
-    // Whistle sepanjang roket naik sampai meledak.
-    sfxWhistle(Math.max(0.45, Math.min(1.6, (r.y - r.targetY) / (-r.vy * 60))));
   }
   function gambarLatar(dt) {
     var s = siang(), i, p, r;
