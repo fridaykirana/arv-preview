@@ -1,6 +1,6 @@
 /* ARV Supply preview PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v113-link-slash";
+var VERSION = "arv-preview-pwa-v114-audit-final";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
@@ -25,16 +25,21 @@ self.addEventListener("fetch", function (e) {
   if (/\.(mp4|gif|mp3)$/i.test(url.pathname)) return; /* media besar: jangan cache */
   /* URL detail tanpa slash akhir membuat path relatif ../../ salah
      kedalaman (CSS/logo 404, halaman mentah): luruskan dulu. */
-  if (req.mode === "navigate" && /\/(katalog|f)\/[^\/]+$/.test(url.pathname)) {
-    e.respondWith(Response.redirect(url.href + "/", 301));
-    return;
+  if (req.mode === "navigate" && /\/(katalog|f)\/[^\/]+\/{0,2}$/.test(url.pathname) && !/index\.html$/.test(url.pathname)) {
+    var bersih = url.pathname.replace(/\/+$/, "") + "/";
+    if (bersih !== url.pathname) {
+      e.respondWith(Response.redirect(url.origin + bersih + url.search + url.hash, 301));
+      return;
+    }
   }
   var isPage = req.mode === "navigate" || /\.(html|css|js|webmanifest)$/i.test(url.pathname);
   if (isPage) {
     /* network-first: versi terbaru dulu, cache hanya cadangan offline */
     e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(VERSION).then(function (c) { c.put(req, copy); });
+      if (res.ok) {
+        var copy = res.clone();
+        caches.open(VERSION).then(function (c) { c.put(req, copy); });
+      }
       return res;
     }).catch(function () {
       return caches.match(req).then(function (hit) {

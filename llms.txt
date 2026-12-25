@@ -32,9 +32,16 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 
 - [Stickman 2,5D Story](https://arv.web.id/katalog/stickman-25d-story): Rp12.600 (hemat 85% dari harga normal Rp84.000). Ceritamu jadi video stickman 2,5D: orang lidi berbaju warna dan bertopi beraksi di dunia 3D berlapis dengan kamera bergerak, caption kecil mengikuti suara, lengkap dengan voiceover Bahasa Indonesia. Kamu cukup ceritakan idenya dengan bahasa biasa — Gemini yang menulis naskah, mengisi suara, dan me-render sampai jadi video 9:16 siap upload. Cara pakai: pasang skill ini di Gemini, buka mode Task, lalu ceritakan video yang kamu mau. Limited 20 pembeli — habis, tutup selamanya.
 
+- [Lirik Coding v2](https://arv.web.id/katalog/lirik-coding-v2): Rp5.500 (dari Rp55.000). Video lirik gaya coding VS Code versi kedua.
+- [Stickman 2,5D Story V2](https://arv.web.id/katalog/stickman-25d-story-v2): Rp14.600 (dari Rp84.000), limited 20. Video cerita stickman 2,5D versi kedua.
+- [Isometric Explainer](https://arv.web.id/katalog/isometric-explainer): Rp11.600 (dari Rp84.000), limited 20. Video explainer isometrik 2,5D.
+- [Masterkit Horor Siluet](https://arv.web.id/katalog/masterkit-horor-siluet): Rp38.600 (dari Rp124.000), limited 20. Kit video cerita horor siluet.
+- [Deep Dive Lirik](https://arv.web.id/katalog/deep-dive-lirik): Rp6.500 (dari Rp45.000). Video lirik bawah laut, menyelam makin dalam tiap baris.
+- [Lirik Kafe](https://arv.web.id/katalog/lirik-kafe): Rp8.600 (dari Rp64.000). Video lirik dunia kafe 3D satu shot, polaroid foto kamu.
+
 ## Bundle Flash Sale
 - [Bundle Flash Sale malam](https://arv.web.id/katalog/spesial-minggu): Lirik Coding + Dynamic Island WA Lirik + 3D Social Lirik, Rp9.800, dibuka tiap hari 18:00–22:00 WIB, stok terbatas.
-- [Bundle Spesial Natal](https://arv.web.id/katalog/spesial-natal): 6 skill sekaligus (Lirik Coding, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, BloodRed NCS Lyric Video, Intro Iklan Produk), Rp14.700 dari total satuan Rp41.700, hemat 65%, pool 20, dibuka 25 Des 00.00 sampai 26 Des 00.00 WIB.
+- [Bundle Spesial Natal](https://arv.web.id/katalog/spesial-natal): 6 skill sekaligus (Lirik Coding v2, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, BloodRed NCS Lyric Video, Intro Iklan Produk), Rp14.700 dari total satuan Rp44.200, hemat 67%, pool 20, dibuka 25 Des 00.00 sampai 26 Des 00.00 WIB.
 - [Bundle Flash Sale Pagi](https://arv.web.id/katalog/spesial-pagi): Phone UI Lyric Video + BloodRed NCS Lyric Video + Keyglow Lirik Media, Rp9.800, dibuka tiap hari 07:00–10:00 WIB, stok terbatas.
 
 ## Halaman utama

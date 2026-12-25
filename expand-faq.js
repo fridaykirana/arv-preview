@@ -1,0 +1,1 @@
+document.querySelectorAll(".arv-expand-btn").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.getAttribute("aria-controls"));var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!open));if(t)t.hidden=open;})});

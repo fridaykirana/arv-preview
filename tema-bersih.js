@@ -36,7 +36,7 @@
     malam: new Audio(base + "/ambience-malam.mp3")
   };
   aud.siang.loop = aud.malam.loop = true;
-  aud.siang.preload = aud.malam.preload = "auto";
+  aud.siang.preload = aud.malam.preload = "none";
   aud.siang.volume = aud.malam.volume = 0;
   var started = false;
 

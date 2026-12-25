@@ -27,7 +27,7 @@ html.tema-siang body.tb-tema .contact-band p{color:#f1efe8!important}
 .qc-err{margin:90px 16px;padding:20px;background:#fffef9;color:#14264a;border-radius:16px;text-align:center;font-family:Archivo,sans-serif}
 .qc-err button{background:#b51b32;color:#fff;border:0;padding:12px 20px;border-radius:99px;font-weight:800}
 #qc-ref{position:fixed;left:12px;bottom:112px;z-index:70;background:#14264a;color:#f3efe3;padding:6px 10px;border-radius:99px;font:700 12px Archivo,sans-serif}
-.qc-natal{margin:84px 16px 14px;padding:16px;background:#13233a;color:#f3efe3;border:1.5px solid #b51b32;border-radius:16px;font-family:Archivo,sans-serif;line-height:1.55}
+.qc-natal{display:block!important;margin:84px 16px 14px;padding:16px;background:#13233a;color:#f3efe3;border:1.5px solid #b51b32;border-radius:16px;font-family:Archivo,sans-serif;line-height:1.55}
 .qc-natal p{margin:8px 0 0;color:#f3efe3!important}
 html.tema-siang .qc-natal{background:#fffef9;color:#14264a}
 html.tema-siang .qc-natal p{color:#14264a!important}
@@ -161,3 +161,12 @@ html.tema-siang body.tb-tema .site-header.qc-scrolled{
   white-space:nowrap!important;word-break:normal!important;
   overflow-wrap:normal!important;letter-spacing:.03em!important}
 .egg-tk-code{font-size:13px!important}
+
+/* audit final v114 */
+body:has(.sd-sheet.open) .visitor-pill,body:has(.faq-sheet.open) .visitor-pill,body:has(.fb-sheet.open) .visitor-pill{display:none!important}
+
+body.tb-tema .qc-natal,body.tb-tema .flash-natal{display:block!important}
+body:has(#paid-note:not(.hidden)) .visitor-pill{display:none!important}
+
+body.tb-tema .qc-natal-live{display:flex!important}
+body.tb-tema .qc-natal-count,body.tb-tema .qc-natal-stok{display:inline-block!important}

@@ -6,8 +6,9 @@
     /* Versi baru mengambil alih: muat ulang sekali supaya halaman lama
        (cache/service worker lama) tidak tertahan di HP pembeli. */
     var sudahMuatUlang = false;
+    var adaControllerAwal = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (sudahMuatUlang) return;
+      if (sudahMuatUlang || !adaControllerAwal) { adaControllerAwal = true; return; }
       sudahMuatUlang = true;
       location.reload();
     });
