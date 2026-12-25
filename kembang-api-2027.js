@@ -49,14 +49,14 @@
     g.font = "900 84px Archivo, Arial, sans-serif";
     g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText(teks, 170, 58);
-    var d = g.getImageData(0, 0, 340, 110).data, pts = [], langkah = 5;
+    var d = g.getImageData(0, 0, 340, 110).data, pts = [], langkah = 4;
     for (var y = 0; y < 110; y += langkah) for (var x = 0; x < 340; x += langkah) {
       if (d[(y * 340 + x) * 4 + 3] > 128) pts.push({ x: (x - 170) / 340, y: (y - 58) / 110 });
     }
     return pts;
   }
   var P26 = titikAngka("2026"), P27 = titikAngka("2027");
-  var N = Math.min(320, Math.max(P26.length, P27.length));
+  var N = Math.min(520, Math.max(P26.length, P27.length));
   var angka = [];
   for (var i = 0; i < N; i++) {
     angka.push({
@@ -64,49 +64,51 @@
       sx: (acak() - 0.5) * 1.5, sy: (acak() - 0.5) * 2.6,
       dx: (acak() - 0.5) * 2.4, dy: (acak() - 0.72) * 2.2,
       tunda: acak() * 0.35, fase: acak() * 6.28,
-      wi: (acak() * 6) | 0, r: 1.5 + acak() * 1.3
+      wi: (acak() * 6) | 0, r: 1.9 + acak() * 1.5
     });
   }
   var lebarAngka = 0, tinggiAngka = 0, pusatX = 0, pusatY = 0;
   function susunAngka() {
-    lebarAngka = Math.min(196, W * 0.52);
-    tinggiAngka = lebarAngka * 110 / 340;
+    // BESAR memenuhi lebar langit beranda (koreksi bos: jangan kecil).
+    lebarAngka = Math.min(560, W * 0.94);
+    tinggiAngka = Math.min(118, lebarAngka * 110 / 340 * 1.18);
     pusatX = W / 2;
     // Langit di bawah header, di atas headline hero.
     var header = document.querySelector("header");
-    pusatY = (header ? header.getBoundingClientRect().bottom : 50) + 58;
+    pusatY = (header ? header.getBoundingClientRect().bottom : 50) + tinggiAngka / 2 - 10;
   }
   function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
   function easeOut(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - (1 - t) * (1 - t) * (1 - t); }
 
-  // Garis waktu momen tahun (detik):
-  // 0.0-1.5 berkumpul membentuk 2026 | 1.5-2.9 2026 menyala
-  // 2.9-3.7 meledak berhamburan      | 3.7-5.1 berkumpul membentuk 2027
-  // 5.1-7.0 2027 menyala             | 7.0-8.4 memudar naik, hilang halus
+  // Garis waktu momen tahun, LOOP tiap 14 detik (koreksi bos: jangan sekali):
+  // 0.0-1.2 berkumpul 2026 | 1.2-2.6 menyala | 2.6-3.4 meledak
+  // 3.4-4.8 berkumpul 2027 | 4.8-7.4 menyala besar | 7.4-8.8 memudar
+  // 8.8-14 kembang api latar meriah, lalu momen berulang dari awal.
+  var SIKLUS = 14;
   function gambarAngka(t) {
-    if (t > 8.4) return;
+    if (t > 8.8) return;
     var s = siang();
     for (var j = 0; j < angka.length; j++) {
       var p = angka[j], x, y, alpha;
       var ax = pusatX + p.a.x * lebarAngka, ay = pusatY + p.a.y * tinggiAngka;
       var bx = pusatX + p.b.x * lebarAngka, by = pusatY + p.b.y * tinggiAngka;
-      if (t < 2.9) {
-        var k = ease((t - p.tunda) / 1.15);
+      if (t < 2.6) {
+        var k = ease((t - p.tunda) / 0.95);
         x = pusatX + p.sx * lebarAngka + (ax - (pusatX + p.sx * lebarAngka)) * k;
         y = pusatY + p.sy * tinggiAngka + (ay - (pusatY + p.sy * tinggiAngka)) * k;
         alpha = 0.25 + 0.75 * k;
-      } else if (t < 3.7) {
-        var e = easeOut((t - 2.9) / 0.8);
+      } else if (t < 3.4) {
+        var e = easeOut((t - 2.6) / 0.8);
         x = ax + p.dx * lebarAngka * 0.42 * e;
         y = ay + p.dy * tinggiAngka * 1.5 * e + 46 * e * e;
         alpha = 1 - 0.35 * e;
-      } else if (t < 7.0) {
+      } else if (t < 7.4) {
         var ex = ax + p.dx * lebarAngka * 0.42, ey = ay + p.dy * tinggiAngka * 1.5 + 46;
-        var g = ease((t - 3.7 - p.tunda) / 1.05);
+        var g = ease((t - 3.4 - p.tunda) / 1.05);
         x = ex + (bx - ex) * g; y = ey + (by - ey) * g;
         alpha = 0.65 + 0.35 * g;
       } else {
-        var f = (t - 7.0) / 1.4;
+        var f = (t - 7.4) / 1.4;
         x = bx + Math.sin(p.fase) * 6 * f; y = by - 34 * f;
         alpha = 1 - f;
       }
@@ -123,17 +125,17 @@
   }
 
   /* Kembang api sesekali di latar */
-  var MAKS = 110, partikel = [], roket = [];
+  var MAKS = 180, partikel = [], roket = [];
   function ledak(x, y, besar) {
-    var n = besar ? 42 : 28, wi = (Math.random() * 6) | 0;
+    var n = besar ? 58 : 38, wi = (Math.random() * 6) | 0;
     for (var i = 0; i < n && partikel.length < MAKS; i++) {
       var a = (i / n) * Math.PI * 2 + Math.random() * 0.25;
-      var v = (besar ? 2.6 : 1.9) * (0.45 + Math.random() * 0.75);
+      var v = (besar ? 3.1 : 2.3) * (0.45 + Math.random() * 0.75);
       partikel.push({
         x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
         hidup: 1, luruh: 0.008 + Math.random() * 0.01,
         wi: Math.random() < 0.25 ? (Math.random() * 6) | 0 : wi,
-        r: 1.9 + Math.random() * 1.9
+        r: 2.1 + Math.random() * 2.1
       });
     }
   }
@@ -178,7 +180,7 @@
   addEventListener("resize", function () { resize(); if (fase || reduce) gambarBeku(); });
 
   function gambarBeku() {
-    var t = fase === "2026" ? 2.2 : fase === "ledak" ? 3.35 : fase === "diam" ? 9.5 : 6.0;
+    var t = fase === "2026" ? 2.0 : fase === "ledak" ? 3.05 : fase === "diam" ? 10.5 : 6.0;
     if (fase === "diam" || !fase) {
       ledak(W * 0.18, H * 0.13, true); ledak(W * 0.84, H * 0.24, true);
       ledak(W * 0.58, H * 0.08, false); ledak(W * 0.30, H * 0.42, false);
@@ -191,18 +193,26 @@
   }
   if (fase || reduce) { gambarBeku(); return; }
 
-  var mulai = performance.now(), terakhir = mulai, jeda = 2600, sudahLedak = false;
+  var mulai = performance.now(), terakhir = mulai, jeda = 900, siklusLalu = -1, ledakSiklus = -1, rayakanSiklus = -1;
   function frame(now) {
     var dt = Math.min((now - terakhir) / 16.7, 3); terakhir = now;
     if (!document.hidden) { // tab tidak aktif: berhenti menggambar
-      var t = (now - mulai) / 1000;
-      if (!sudahLedak && t >= 2.9) {
-        ledak(W * 0.16, H * 0.16, true); ledak(W * 0.86, H * 0.14, true);
-        sudahLedak = true;
+      var total = (now - mulai) / 1000;
+      var siklus = Math.floor(total / SIKLUS), t = total % SIKLUS;
+      cv.dataset.siklus = siklus; cv.dataset.faseT = t.toFixed(2);
+      if (ledakSiklus !== siklus && t >= 2.6) {
+        ledak(W * 0.14, H * 0.15, true); ledak(W * 0.88, H * 0.13, true);
+        ledak(W * 0.5, H * 0.08, false);
+        ledakSiklus = siklus;
+      }
+      if (rayakanSiklus !== siklus && t >= 4.8) {
+        ledak(W * 0.08, H * 0.22, true); ledak(W * 0.94, H * 0.2, true);
+        rayakanSiklus = siklus;
       }
       jeda -= 16.7 * dt;
-      if (t > 8.4 && jeda <= 0 && roket.length < 2) {
-        luncur(); jeda = 1800 + Math.random() * 2600;
+      if (jeda <= 0 && roket.length < 3) {
+        luncur(); if (Math.random() < 0.45) luncur();
+        jeda = 850 + Math.random() * 1300;
       }
       gambar(t, dt);
     } else {
