@@ -70,7 +70,7 @@
         : "Promo Natal sudah berakhir 26 Des jam 00.00 WIB.";
     box.innerHTML = "<strong>🎄 Bundle Spesial Natal — 6 skill sekaligus</strong>" +
       "<p>Lirik Coding, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, " +
-      "BloodRed NCS Lyric Video, dan Intro Iklan Produk. Rp14.700 dari total satuan Rp41.700 (hemat 65%), pool 20.</p>" +
+      "BloodRed NCS Lyric Video, dan Intro Iklan Produk. Rp14.700 dari total satuan Rp44.200 (hemat 67%), pool 20.</p>" +
       "<p>" + status + " Voucher Telur Misteri tidak berlaku untuk bundle; kode affiliator tetap bisa dipakai.</p>";
     var wadah = document.querySelector("#download-view") || document.body;
     wadah.prepend(box);
