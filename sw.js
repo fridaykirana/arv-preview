@@ -1,6 +1,6 @@
 /* ARV Supply preview PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v111-link-katalog";
+var VERSION = "arv-preview-pwa-v112-gate-follow";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
@@ -23,6 +23,12 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; /* Supabase/API: selalu jaringan */
   if (/\.(mp4|gif|mp3)$/i.test(url.pathname)) return; /* media besar: jangan cache */
+  /* URL detail tanpa slash akhir membuat path relatif ../../ salah
+     kedalaman (CSS/logo 404, halaman mentah): luruskan dulu. */
+  if (req.mode === "navigate" && /\/(katalog|f)\/[^\/]+$/.test(url.pathname)) {
+    e.respondWith(Response.redirect(url.href + "/", 301));
+    return;
+  }
   var isPage = req.mode === "navigate" || /\.(html|css|js|webmanifest)$/i.test(url.pathname);
   if (isPage) {
     /* network-first: versi terbaru dulu, cache hanya cadangan offline */
@@ -32,7 +38,15 @@ self.addEventListener("fetch", function (e) {
       return res;
     }).catch(function () {
       return caches.match(req).then(function (hit) {
-        return hit || caches.match("./index.html");
+        if (hit) return hit;
+        /* Fallback beranda hanya untuk akar: menyajikan index di URL
+           detail membuat semua path relatif salah kedalaman. */
+        var scope = new URL("./", location.href).pathname;
+        if (url.pathname === scope || url.pathname === scope + "index.html") {
+          return caches.match("./index.html");
+        }
+        return new Response("<!DOCTYPE html><html lang=\"id\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>ARV Supply</title></head><body style=\"background:#0b1626;color:#f1efe8;font-family:system-ui,sans-serif;padding:32px 20px;text-align:center\"><h1>Koneksi lagi putus</h1><p>Halaman ini belum tersimpan di HP kamu. Coba lagi sesudah sinyal balik ya.</p></body></html>",
+          { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
       });
     }));
   } else {
