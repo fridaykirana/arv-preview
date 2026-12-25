@@ -44,11 +44,28 @@
   // Unduh file duluan (bukan audio, tidak kena blokir autoplay) supaya
   // sesudah sentuhan pertama tinggal decode dan langsung bisa bunyi.
   var sfxUnduh = {};
-  ["besar", "kecil", "crackle"].forEach(function (nama) {
-    sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .catch(function () { return null; });
-  });
+  function sfxAmbil(nama) {
+    // Perbaikan 25 Des 21:25 WIB (bos: masih tidak ada suaranya): unduhan
+    // yang gagal sekali di jaringan HP dulu membuat SFX mati selamanya
+    // sesi itu karena cue dibuang diam-diam. Sekarang tiap gestur mencoba
+    // lagi sampai buffer-nya benar-benar siap.
+    if (sfxBuf[nama]) return Promise.resolve(sfxBuf[nama]);
+    if (!sfxUnduh[nama]) {
+      sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .catch(function () { sfxUnduh[nama] = null; return null; });
+    }
+    if (!sfxCtx) return Promise.resolve(null);
+    return sfxUnduh[nama].then(function (b) {
+      if (!b || sfxBuf[nama]) return sfxBuf[nama] || null;
+      return sfxCtx.decodeAudioData(b.slice(0)).then(function (buf) {
+        sfxBuf[nama] = buf;
+        if (sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) cv.dataset.sfxSiap = "1";
+        return buf;
+      });
+    }).catch(function () { sfxUnduh[nama] = null; return null; });
+  }
+  ["besar", "kecil", "crackle"].forEach(sfxAmbil);
   function sfxCatat(nama) {
     sfxHitung++;
     cv.dataset.sfx = sfxHitung;
@@ -56,8 +73,13 @@
     cv.dataset.sfxState = sfxCtx ? sfxCtx.state : "-";
   }
   function sfxSiapBunyi() { return sfxCtx && sfxCtx.state === "running" && !document.hidden; }
+  /* Kendali bos 25 Des 21:26 WIB: posisi SFX samakan ambience jangkrik —
+     dua suara muter berdampingan, masing-masing pause sendiri di tab
+     Lainnya. Default bunyi sesudah sentuhan pertama. */
+  var sfxOn = true;
+  try { sfxOn = localStorage.getItem("arv-kembang-sfx") !== "off"; } catch (e) {}
   function sfxMain(nama, gain, tunda) {
-    if (!sfxBuf[nama] || document.hidden) return;
+    if (!sfxOn || !sfxBuf[nama] || document.hidden) return;
     if (sfxCtx.state === "suspended") sfxCtx.resume();
     var kini = performance.now();
     if (sfxTerakhir[nama] && kini - sfxTerakhir[nama] < 220) return;
@@ -71,7 +93,7 @@
     sfxCatat(nama);
   }
   function sfxWhistle(durasi) {
-    if (!sfxCtx || document.hidden) return;
+    if (!sfxOn || !sfxCtx || document.hidden) return;
     if (sfxCtx.state === "suspended") sfxCtx.resume();
     var kini = performance.now();
     if (sfxTerakhir.whistle && kini - sfxTerakhir.whistle < 350) return;
@@ -81,13 +103,15 @@
     osc.frequency.setValueAtTime(850 + Math.random() * 250, t0);
     osc.frequency.exponentialRampToValueAtTime(2300 + Math.random() * 500, t0 + durasi);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(0.055, t0 + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.12);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + durasi);
     osc.connect(g); g.connect(sfxMaster);
     osc.start(t0); osc.stop(t0 + durasi + 0.05);
     sfxCatat("whistle");
   }
   function sfxMulai() {
+    if (!sfxOn) return; // pause kembang api: jangan dibangunkan gestur lain
+    if (sfxCtx && sfxCtx.state === "running" && sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) return;
     try {
       if (!sfxCtx) {
         sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -97,17 +121,8 @@
         komp.ratio.value = 8; komp.attack.value = 0.003; komp.release.value = 0.24;
         sfxMaster = sfxCtx.createGain(); sfxMaster.gain.value = 0.8;
         sfxMaster.connect(komp); komp.connect(sfxCtx.destination);
-        ["besar", "kecil", "crackle"].forEach(function (nama) {
-          sfxUnduh[nama].then(function (b) {
-            if (!b) return null;
-            return sfxCtx.decodeAudioData(b);
-          }).then(function (buf) {
-            if (!buf) return;
-            sfxBuf[nama] = buf;
-            if (sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) cv.dataset.sfxSiap = "1";
-          }).catch(function () {});
-        });
       }
+      ["besar", "kecil", "crackle"].forEach(sfxAmbil); // retry sampai siap
       // Unlock di dalam gestur: resume + buffer senyap 1 sampel (Safari iOS
       // melahirkan context suspended dan baru membuka sesudah bunyi pertama
       // dimainkan di dalam gestur pengguna).
@@ -118,9 +133,50 @@
       cv.dataset.sfxState = sfxCtx.state;
     } catch (e) {}
   }
-  ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
+  ["pointerdown", "touchstart", "touchend", "click", "keydown", "touchmove", "scroll", "wheel"].forEach(function (ev) {
     addEventListener(ev, sfxMulai, { passive: true });
   });
+
+  /* Tombol pause kembang api di tab Lainnya, sejajar tombol pause
+     ambience (bos 21:26 WIB). Menu Lainnya dibangun skrip tema, jadi
+     tunggu tombol ambience muncul lalu sisipkan sesudahnya. */
+  function pasangTombolSfx() {
+    if (document.getElementById("kembang-sfx-toggle")) return true;
+    var amb = document.getElementById("ambience-toggle");
+    if (!amb || !amb.parentNode) return false;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "kembang-sfx-toggle";
+    btn.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:16px";
+    function label() {
+      btn.innerHTML = "<span><strong>Suara kembang api</strong><span>" +
+        (sfxOn ? "Ledakan sinkron kembang api Tahun Baru" : "Mati — ketuk buat menyalakan") +
+        '</span></span><span class="amb-ikon" aria-hidden="true">' + (sfxOn ? "⏸" : "▶") + "</span>";
+      btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
+      btn.setAttribute("aria-label", sfxOn ? "Jeda suara kembang api" : "Putar suara kembang api");
+    }
+    label();
+    btn.addEventListener("click", function () {
+      sfxOn = !sfxOn;
+      try { localStorage.setItem("arv-kembang-sfx", sfxOn ? "on" : "off"); } catch (e) {}
+      label();
+      if (sfxOn) {
+        // Ketukan ini gestur pasti: unlock + bunyi bukti ledakan besar.
+        sfxMulai();
+        sfxAmbil("besar").then(function () { sfxMain("besar", 1.0); });
+        sfxAmbil("crackle").then(function () { sfxMain("crackle", 0.9, 0.35); });
+      } else if (sfxCtx) {
+        sfxCtx.suspend();
+      }
+    });
+    amb.parentNode.insertBefore(btn, amb.nextSibling);
+    return true;
+  }
+  if (!pasangTombolSfx()) {
+    var coba = 0, timerTombol = setInterval(function () {
+      if (pasangTombolSfx() || ++coba > 40) clearInterval(timerTombol);
+    }, 500);
+  }
 
   var ctx = cv.getContext("2d");
   var W = 0, H = 0, DPR = 1;

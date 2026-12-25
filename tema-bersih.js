@@ -30,7 +30,7 @@
   function isSiang() { return document.documentElement.classList.contains("tema-siang"); }
 
   /* --- Ambience: dua audio, crossfade halus --- */
-  var TARGET = 0.32, fadeTimer = null;
+  var TARGET = 0.16, fadeTimer = null;
   var aud = {
     siang: new Audio(base + "/ambience-siang.mp3"),
     malam: new Audio(base + "/ambience-malam.mp3")
