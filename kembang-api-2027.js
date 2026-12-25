@@ -22,6 +22,72 @@
   if (parallax && parallax.parentNode) parallax.parentNode.insertBefore(cv, parallax.nextSibling);
   else document.body.insertBefore(cv, document.body.firstChild);
 
+  /* SFX nempel ke efek visual (koreksi bos 25 Des 21:08 WIB): bunyi dipicu
+     persis saat roket meluncur / ledakan visualnya, tidak terikat pause
+     ambience. Browser HP menahan autoplay, jadi AudioContext baru dibuat
+     dan file dimuat sesudah sentuhan pertama pengunjung.
+     Sumber: Mixkit Sound Effects Free License (komersial, tanpa atribusi):
+     "Multiple fireworks explosions" (1689) -> besar + crackle (ekornya),
+     "Fireworks bang in sky" (2989) -> kecil. Whistle roket disintesis
+     WebAudio. File dipotong mono 64kbps, total +-55 KB. */
+  var sfxCtx = null, sfxBuf = {}, sfxSiap = false, sfxTerakhir = {}, sfxHitung = 0;
+  var sfxBase = (document.currentScript && document.currentScript.src || location.href)
+    .replace(/[^/]*$/, "");
+  function sfxCatat(nama) {
+    sfxHitung++;
+    cv.dataset.sfx = sfxHitung;
+    cv.dataset.sfxTerakhir = nama;
+  }
+  function sfxMain(nama, gain, tunda) {
+    if (!sfxSiap || document.hidden) return;
+    var kini = performance.now();
+    if (sfxTerakhir[nama] && kini - sfxTerakhir[nama] < 220) return;
+    sfxTerakhir[nama] = kini;
+    var src = sfxCtx.createBufferSource();
+    src.buffer = sfxBuf[nama];
+    src.playbackRate.value = 0.94 + Math.random() * 0.12;
+    var g = sfxCtx.createGain(); g.gain.value = gain;
+    src.connect(g); g.connect(sfxCtx.destination);
+    src.start(sfxCtx.currentTime + (tunda || 0));
+    sfxCatat(nama);
+  }
+  function sfxWhistle(durasi) {
+    if (!sfxSiap || document.hidden) return;
+    var kini = performance.now();
+    if (sfxTerakhir.whistle && kini - sfxTerakhir.whistle < 350) return;
+    sfxTerakhir.whistle = kini;
+    var t0 = sfxCtx.currentTime, osc = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(850 + Math.random() * 250, t0);
+    osc.frequency.exponentialRampToValueAtTime(2300 + Math.random() * 500, t0 + durasi);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.018, t0 + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + durasi);
+    osc.connect(g); g.connect(sfxCtx.destination);
+    osc.start(t0); osc.stop(t0 + durasi + 0.05);
+    sfxCatat("whistle");
+  }
+  function sfxMulai() {
+    if (sfxCtx) { if (sfxCtx.state === "suspended") sfxCtx.resume(); return; }
+    try {
+      sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      ["besar", "kecil", "crackle"].forEach(function (nama) {
+        fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
+          .then(function (r) { return r.arrayBuffer(); })
+          .then(function (b) { return sfxCtx.decodeAudioData(b); })
+          .then(function (buf) {
+            sfxBuf[nama] = buf;
+            if (sfxBuf.besar && sfxBuf.kecil && sfxBuf.crackle) {
+              sfxSiap = true; cv.dataset.sfxSiap = "1";
+            }
+          }).catch(function () {});
+      });
+    } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
+    addEventListener(ev, sfxMulai, { passive: true });
+  });
+
   var ctx = cv.getContext("2d");
   var W = 0, H = 0, DPR = 1;
   function resize() {
@@ -126,7 +192,8 @@
 
   /* Kembang api sesekali di latar */
   var MAKS = 180, partikel = [], roket = [];
-  function ledak(x, y, besar) {
+  function ledak(x, y, besar, diam) {
+    if (!diam) sfxMain("kecil", besar ? 0.16 : 0.11); // sinkron ledakan visual
     var n = besar ? 58 : 38, wi = (Math.random() * 6) | 0;
     for (var i = 0; i < n && partikel.length < MAKS; i++) {
       var a = (i / n) * Math.PI * 2 + Math.random() * 0.25;
@@ -140,11 +207,14 @@
     }
   }
   function luncur() {
-    roket.push({
+    var r = {
       x: W * (0.12 + Math.random() * 0.76), y: H + 6,
       vy: -(6.2 + Math.random() * 2.2), targetY: H * (0.10 + Math.random() * 0.34),
       wi: (Math.random() * 6) | 0
-    });
+    };
+    roket.push(r);
+    // Whistle sepanjang roket naik sampai meledak.
+    sfxWhistle(Math.max(0.45, Math.min(1.6, (r.y - r.targetY) / (-r.vy * 60))));
   }
   function gambarLatar(dt) {
     var s = siang(), i, p, r;
@@ -201,12 +271,16 @@
       var siklus = Math.floor(total / SIKLUS), t = total % SIKLUS;
       cv.dataset.siklus = siklus; cv.dataset.faseT = t.toFixed(2);
       if (ledakSiklus !== siklus && t >= 2.6) {
-        ledak(W * 0.14, H * 0.15, true); ledak(W * 0.88, H * 0.13, true);
-        ledak(W * 0.5, H * 0.08, false);
+        // Angka 2026 meledak: ledakan besar + crackle sesudahnya.
+        sfxMain("besar", 0.22); sfxMain("crackle", 0.07, 0.35);
+        ledak(W * 0.14, H * 0.15, true, true); ledak(W * 0.88, H * 0.13, true, true);
+        ledak(W * 0.5, H * 0.08, false, true);
         ledakSiklus = siklus;
       }
       if (rayakanSiklus !== siklus && t >= 4.8) {
-        ledak(W * 0.08, H * 0.22, true); ledak(W * 0.94, H * 0.2, true);
+        // Momen 2027 menyala: ledakan terbesar + crackle.
+        sfxMain("besar", 0.28); sfxMain("crackle", 0.09, 0.4);
+        ledak(W * 0.08, H * 0.22, true, true); ledak(W * 0.94, H * 0.2, true, true);
         rayakanSiklus = siklus;
       }
       jeda -= 16.7 * dt;
