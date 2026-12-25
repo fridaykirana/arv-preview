@@ -52,7 +52,10 @@
     // lagi sampai buffer-nya benar-benar siap.
     if (sfxBuf[nama]) return Promise.resolve(sfxBuf[nama]);
     if (!sfxUnduh[nama]) {
-      sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + ".mp3")
+      // Nama file bermarker versi (25 Des 21:42 WIB, bos: masih suara lama):
+      // GitHub Pages max-age=600 + nama sama = browser HP menyajikan MP3
+      // lama dari cache HTTP. Ganti nama tiap ganti isi SFX.
+      sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + "-105.mp3")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
         .catch(function () { sfxUnduh[nama] = null; return null; });
     }
