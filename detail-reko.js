@@ -40,7 +40,10 @@
     ".reko-coret{color:var(--tb-redup,#a7b0c4);font-size:11px;text-decoration:line-through;font-weight:700;margin-left:5px}" +
     ".reko-tag{display:inline-block;margin-top:6px;background:rgba(127,127,127,.18);color:var(--tb-redup,#a7b0c4);font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:2.5px 8px;border-radius:99px}" +
     ".reko-geser{color:var(--tb-redup,#a7b0c4);font-size:12px;font-weight:700}" +
-    "#beli-bar{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}";
+    "#beli-bar{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}" +
+    /* ikon mata: sisa blur CSS lama tidak pernah direset tema baru, posisi
+       fixed top:58px lebih turun dari baris logo — reset + sejajarkan logo */
+    ".visitor-pill{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;border:0!important;box-shadow:none!important;top:calc(17px + env(safe-area-inset-top,0px))!important}";
   document.head.appendChild(css);
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
