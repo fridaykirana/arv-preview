@@ -1,10 +1,10 @@
 /* Perbaikan QC regresi 24 Des malam (SW v85): gate TikTok saja,
    admin pisah, ref affiliator, NaN countdown, fallback gagal muat,
-   info Bundle Spesial Natal yang benar. */
+   */
 (function () {
   var base = location.pathname.indexOf("/arv-preview/") === 0 ? "/arv-preview" : "";
   if (new URLSearchParams(location.search).has("admin")) {
-    location.replace(base + "/dashboard-vue/");
+    location.replace("https://admin.arv.web.id/");
     return;
   }
   function bersihkan() {
@@ -55,38 +55,6 @@
       });
   }, 1000);
 
-  /* Bundle Spesial Natal: info benar 6 skill, jendela 25 Des 00.00
-     sampai 26 Des 00.00 WIB, tombol beli terkunci di luar jendela
-     (server juga menolak; ini supaya pembeli tidak menabrak error). */
-  if (location.pathname.indexOf("spesial-natal") > -1) {
-    var buka = Date.UTC(2026, 11, 24, 17, 0, 0);
-    var tutup = Date.UTC(2026, 11, 25, 17, 0, 0);
-    var box = document.createElement("div");
-    box.className = "qc-natal";
-    var status = Date.now() < buka
-      ? "Dibuka 25 Des jam 00.00 WIB — sampai 26 Des jam 00.00 WIB."
-      : Date.now() < tutup
-        ? "Sedang dibuka — ditutup 26 Des jam 00.00 WIB."
-        : "Promo Natal sudah berakhir 26 Des jam 00.00 WIB.";
-    box.innerHTML = "<strong>🎄 Bundle Spesial Natal — 6 skill sekaligus</strong>" +
-      "<p>Lirik Coding v2, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, " +
-      "BloodRed NCS Lyric Video, dan Intro Iklan Produk. Rp14.700 dari total satuan Rp44.200 (hemat 67%), pool 20.</p>" +
-      "<p>" + status + " Voucher Telur Misteri tidak berlaku untuk bundle; kode affiliator tetap bisa dipakai.</p>";
-    var wadah = document.querySelector("#download-view") || document.body;
-    wadah.prepend(box);
-    var kunci = setInterval(function () {
-      var diLuar = Date.now() < buka || Date.now() >= tutup;
-      document.querySelectorAll("#btn-beli,#btn-continue-pay").forEach(function (b) {
-        if (diLuar && !b.dataset.qcNatalKunci) {
-          b.dataset.qcNatalKunci = "1";
-          b.disabled = true;
-          b.textContent = Date.now() < buka ? "Dibuka 25 Des Jam 00.00" : "Promo Berakhir";
-        }
-      });
-      if (!diLuar) clearInterval(kunci);
-    }, 700);
-    setTimeout(function () { clearInterval(kunci); }, 30000);
-  }
 
   /* Gagal muat jaringan lemah: halaman detail/katalog lama yang
      isinya nyaris kosong sesudah 8 detik diberi jalan coba lagi,
@@ -187,61 +155,5 @@
     cekFeed();
     setInterval(cekFeed, 700);
     addEventListener("scroll", cekFeed, { passive: true });
-  }
-  /* S5 Bundle Natal: countdown tutup + sisa stok live di detail dan
-     kartu beranda; kartu beranda hilang sesudah 26 Des 00.00 WIB. */
-  var tutupNatal = Date.UTC(2026, 11, 25, 17, 0, 0);
-  var kotak = document.querySelector(".qc-natal");
-  var kartu = document.querySelector(".flash-natal");
-  if (kotak || kartu) {
-    var countEl = null, stokEl = null, countKartu = null, stokKartu = null;
-    if (kotak && !kotak.querySelector(".qc-natal-live")) {
-      var live = document.createElement("p");
-      live.className = "qc-natal-live";
-      live.innerHTML = '<span class="qc-natal-count">Menghitung…</span>' +
-        '<span class="qc-natal-stok">Sisa …/20</span>';
-      kotak.appendChild(live);
-      countEl = live.querySelector(".qc-natal-count");
-      stokEl = live.querySelector(".qc-natal-stok");
-    }
-    if (kartu && !kartu.querySelector(".tb-count")) {
-      countKartu = document.createElement("span");
-      countKartu.className = "tb-count";
-      stokKartu = document.createElement("span");
-      stokKartu.className = "tb-stok";
-      stokKartu.textContent = "Sisa …/20";
-      kartu.appendChild(countKartu);
-      kartu.appendChild(stokKartu);
-    }
-    var pad = function (n) { return String(n).padStart(2, "0"); };
-    var tick = function () {
-      var sisa = tutupNatal - Date.now();
-      if (sisa <= 0) {
-        if (countEl) countEl.textContent = "Promo sudah berakhir";
-        if (kartu) kartu.style.setProperty("display", "none", "important");
-        return false;
-      }
-      var t = Math.floor(sisa / 1000);
-      var jam = pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t % 3600 / 60)) +
-        ":" + pad(t % 60);
-      if (countEl) countEl.textContent = "Ditutup dalam " + jam;
-      if (countKartu) countKartu.innerHTML = "<small>Ditutup dalam</small><b>" + jam + "</b>";
-      return true;
-    };
-    if (tick()) {
-      var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000);
-    }
-    fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1/bundle-stock?product=spesial-natal",
-      { headers: { apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcWt6eHNhbXZzdGR4bXhxcnNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODE1MTQsImV4cCI6MjExMjE1NzUxNH0.HzsRv3H9zITEWv4rgTmsqbP0rNAGncqjygnKZBD9ZDE" } })
-      .then(function (r) { return r.json(); })
-      .then(function (e) {
-        if (!e || typeof e.remaining !== "number") return;
-        var limit = Number.isInteger(e.limit) && e.limit > 0 ? e.limit : 20;
-        var teks = "Sisa " + Math.max(0, Math.min(e.remaining, limit)) + "/" + limit;
-        if (stokEl) stokEl.textContent = teks;
-        if (stokKartu) stokKartu.textContent = teks;
-        if (e.open === false && Date.now() >= tutupNatal && kartu)
-          kartu.style.setProperty("display", "none", "important");
-      }).catch(function () {});
   }
 })();

@@ -137,15 +137,14 @@ html.tema-siang .qc-natal-live .qc-natal-count{color:#b51b32!important}
 .kf-feed{transition:opacity .35s ease}
 .kf-feed.qc-kf-sembunyi{opacity:0!important;pointer-events:none!important}
 .kf-line{max-width:min(320px,calc(100vw - 20px))!important}
-/* S4 header sticky: latar blur/solid saat scroll, konten tidak
-   menabrak logo + pil pengunjung. */
+/* S4 header sticky: transparan penuh selalu, termasuk saat scroll
+   (perintah bos 26 Des 20:33; tanpa latar, blur, atau bayangan). */
 header,.site-header{transition:background-color .25s ease,box-shadow .25s ease}
-body.app-home header.qc-scrolled,body.tb-tema .site-header.qc-scrolled{
-  background:rgba(7,16,29,.92)!important;backdrop-filter:blur(10px)!important;
-  -webkit-backdrop-filter:blur(10px)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+body.app-home header.qc-scrolled,body.tb-tema .site-header.qc-scrolled,
 html.tema-siang body.app-home header.qc-scrolled,
 html.tema-siang body.tb-tema .site-header.qc-scrolled{
-  background:rgba(241,239,232,.94)!important;box-shadow:0 6px 18px rgba(11,22,38,.16)!important}
+  background:transparent!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;box-shadow:none!important}
 /* S8 chip kategori katalog: ruang + petunjuk geser, chip terakhir
    tidak kepotong tombol sortir tanpa tanda. */
 .sortir-kategori{padding-right:36px!important;

@@ -1,6 +1,6 @@
-/* ARV Supply preview PWA — cache ringan, network-first untuk halaman
+/* ARV Supply live PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-preview-pwa-v114-audit-final";
+var VERSION = "arv-preview-pwa-v124-en-kripto-27des";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {

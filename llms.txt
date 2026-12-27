@@ -10,6 +10,7 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 ## Skill gratis
 - [Lirik Coding JJ](https://arv.web.id/katalog/tvundsj6fzaa): gratis (Rp0). Video lirik gaya VS Code 9:16 — typing sinkron vokal + jedag-jedug & disco.
 - [Year-End Credits Recap 2026](https://arv.web.id/katalog/year-end-credits-recap): gratis (Rp0). Ubah foto dan video kamu sepanjang 2026 jadi video recap sinematik ala kredit akhir film: intro proyektor klasik, bumper GOODBYE 2026 ke WELCOME 2027, lalu montage 2026 MEMORIES dengan kredit bergulir yang sinkron ke lagumu. Bisa 16:9 sinematik atau 9:16 vertikal buat TikTok/Reels.
+- [Lirik Scrapbook](https://arv.web.id/katalog/lirik-scrapbook): gratis (Rp0). Video lirik scrapbook/zine kolase kertas terang: dua fotomu jadi polaroid besar miring ditempel masking tape dan polaroid kecil di pojok, tiap kata lirik label potongan hitam/aksen yang pop saat dinyanyikan. Vertikal 9:16 1080×1920, kirim lagu + 2 foto.
 
 ## Skill berbayar
 - [Lirik Coding](https://arv.web.id/katalog/lirik-coding-skill): Rp3.000 (hemat 85% dari harga normal Rp20.000). Video lirik gaya VS Code / TypeScript 9:16 — typing sinkron vokal.
@@ -41,10 +42,31 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 
 ## Bundle Flash Sale
 - [Bundle Flash Sale malam](https://arv.web.id/katalog/spesial-minggu): Lirik Coding + Dynamic Island WA Lirik + 3D Social Lirik, Rp9.800, dibuka tiap hari 18:00–22:00 WIB, stok terbatas.
-- [Bundle Spesial Natal](https://arv.web.id/katalog/spesial-natal): 6 skill sekaligus (Lirik Coding v2, 3D Social Lirik, Dynamic Island WA Lirik, Keyglow Lirik Media, BloodRed NCS Lyric Video, Intro Iklan Produk), Rp14.700 dari total satuan Rp44.200, hemat 67%, pool 20, dibuka 25 Des 00.00 sampai 26 Des 00.00 WIB.
 - [Bundle Flash Sale Pagi](https://arv.web.id/katalog/spesial-pagi): Phone UI Lyric Video + BloodRed NCS Lyric Video + Keyglow Lirik Media, Rp9.800, dibuka tiap hari 07:00–10:00 WIB, stok terbatas.
 
 ## Halaman utama
 - [Beranda ARV Supply](https://arv.web.id/): katalog skill & tools AI buat video lirik, animasi, dan bahan kreator.
 - [Katalog](https://arv.web.id/katalog): semua skill yang tampil.
 - [Peta situs](https://arv.web.id/sitemap.xml): daftar URL resmi toko.
+
+## Halaman kepercayaan & artikel panduan
+- [Tentang ARV Supply](https://arv.web.id/tentang): siapa di balik toko, cara skill diuji sebelum dijual.
+- [Kontak](https://arv.web.id/kontak): jalur bantuan dan DM resmi.
+- [Kebijakan Privasi](https://arv.web.id/privasi): data checkout, Vault, pembayaran QRIS, cookie termasuk cookie iklan Google.
+- [Syarat & Ketentuan](https://arv.web.id/syarat): lisensi pakai sendiri, sifat hasil AI, layanan pihak ketiga.
+- [Pengembalian & Pengiriman Ulang](https://arv.web.id/pengembalian): kirim ulang/ganti, refund penuh bila tidak terkirim, klaim 7 hari.
+- [Cara Edit Foto AI di Gemini dari HP, Tanpa Aplikasi Tambahan](https://arv.web.id/panduan/cara-edit-foto-ai-di-gemini-dari-hp): Edit foto cukup pakai kalimat: unggah foto ke Gemini, tulis perubahan yang kamu mau, perbaiki bertahap. Lengkap dengan contoh prompt siap salin dan jebakan pemula yang perlu dihindari.
+- [Gemini AI Bisa Buat Apa Saja? Panduan Jujur untuk Kreator Pemula](https://arv.web.id/panduan/gemini-ai-bisa-buat-apa-saja-untuk-kreator): Gemini AI masuk tiga besar tren pencarian Indonesia. Ini yang benar-benar bisa ia bantu untuk kreator pemula — menulis, gambar, olah foto, rencana konten — plus batas jujurnya.
+- [Cara Membuat Video Lirik AI dari HP Tanpa Aplikasi Edit](https://arv.web.id/panduan/cara-membuat-video-lirik-ai-dari-hp): Video lirik tanpa timeline edit: siapkan lagu dan lirik, panggil skill di menu Tugas Gemini, unduh MP4 jadinya. Termasuk jebakan pemula yang paling sering terjadi.
+- [Cara Memasang dan Memakai Skill di Gemini Menu Tugas (dari HP)](https://arv.web.id/panduan/cara-memasang-skill-gemini-menu-tugas): Langkah memasang skill ARV Supply di Gemini lewat menu Tugas dari HP: unggah file, perintah install, memanggil nama skill, sampai mengunduh MP4. Termasuk kesalahan pemula yang paling sering kami temui.
+- [Kenapa Skill Tidak Jalan di Menu Obrolan Gemini dan Cara Memperbaikinya](https://arv.web.id/panduan/skill-tidak-jalan-di-menu-obrolan): Sudah install skill tapi Gemini hanya membalas teks? Hampir selalu penyebabnya menu Obrolan, bukan file rusak. Ini cara membedakan Obrolan dan Tugas, plus jalan keluar kalau menu Tugas tidak muncul.
+- [Cara Memilih Skill Video Lirik Sesuai Kebutuhan](https://arv.web.id/panduan/memilih-skill-video-lirik): Katalog video lirik kami terbagi gaya coding, tampilan HP, poster/zine, dan sinematik. Panduan memilih berdasarkan bahan yang kamu punya, suasana lagu, dan anggaran — termasuk yang gratis untuk latihan.
+- [Troubleshooting Hasil Render Gagal atau Beda dari Preview](https://arv.web.id/panduan/troubleshooting-hasil-render): Render berhenti di tengah, hasil tidak mirip preview, lirik meleset dari vokal, atau video tanpa suara? Urutan pemeriksaan yang kami pakai sendiri sebelum menyimpulkan skill-nya yang bermasalah.
+- [Cara Menyiapkan Bahan Lagu dan Foto agar Hasil Video Lirik Bagus](https://arv.web.id/panduan/menyiapkan-bahan-lagu-foto-video-lirik): Hasil video lirik ditentukan bahanmu: pilihan bagian lagu, kualitas file, foto yang terang dan tidak terpotong, plus catatan jujur soal hak cipta lagu saat mengunggah ke TikTok dan Reels.
+- [Checklist sebelum Membeli Produk Digital AI: Lisensi, Bahan, Perangkat, Ekspektasi](https://arv.web.id/panduan/checklist-sebelum-membeli-produk-digital-ai): Sebelum membayar skill atau tools AI di toko mana pun, periksa lisensinya, bahan yang dibutuhkan, perangkat dan akun yang diperlukan, cara pengiriman file, dan ekspektasi hasil yang realistis.
+
+## English store
+- [ARV Supply in English](https://arv.web.id/en/): English storefront — same AI lyric-video and animation skills, global USD prices ($0.5-$6; Horror Silhouette Masterkit $6), free skills included. International checkout pays by crypto stablecoin with a manually copied unique amount (USDT on BSC, USDC on Solana, or USDC on Base); in Indonesia the store sells with QRIS.
+- [English catalog](https://arv.web.id/en/catalog/): all skills with global USD prices.
+- [English guides](https://arv.web.id/en/guides/): nine beginner guides — installing a skill in the Gemini Task menu, making an AI lyric video from your phone, choosing a lyric-video skill, and more.
+- [About](https://arv.web.id/en/about) · [Contact](https://arv.web.id/en/contact) · [Privacy](https://arv.web.id/en/privacy) · [Terms](https://arv.web.id/en/terms) · [Refunds](https://arv.web.id/en/refunds)

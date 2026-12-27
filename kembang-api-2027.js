@@ -31,7 +31,14 @@
      https://youtu.be/ZAfuoX3aUJ8 -> besar (ledakan 1,8 dtk + ekor),
      kecil (ledakan 0,4 dtk), crackle (ekor 2,7 dtk). Mono 64kbps,
      total +-47 KB. Siulan sintetis dihapus 25 Des 21:50 WIB (bos:
-     bikin jelek) — SFX hanya file pilihan bos. */
+     bikin jelek) — SFX hanya file pilihan bos.
+     26 Des 05:09 WIB bos: volume siulan kurangi 50%, ledakan sudah pas.
+     Siulan ternyata isi file itu sendiri: kecil = siulan 4400->3170 Hz
+     sepanjang file, besar = siulan ~2700-2880 Hz 0-0,5 dtk mengelilingi
+     ledakan. File -116: pita siulan saja diredam -6 dB (rasio terukur
+     0,485), ledakan utuh (RMS -0,28 dB murni encode), crackle sama
+     persis hanya ganti nama. Besar/kecil di-encode 192kbps supaya
+     ledakan tidak ikut turun karena encode ulang. */
   /* Perbaikan 25 Des 21:14 WIB (bos: tidak ada suaranya): gain lama terlalu
      kecil untuk speaker HP (ledakan latar puncak efektif -22 dB, crackle
      -40 dB, whistle -35 dB, kalah ambience), AudioContext tidak di-resume
@@ -56,7 +63,7 @@
       // Nama file bermarker versi (25 Des 21:42 WIB, bos: masih suara lama):
       // GitHub Pages max-age=600 + nama sama = browser HP menyajikan MP3
       // lama dari cache HTTP. Ganti nama tiap ganti isi SFX.
-      sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + "-105.mp3")
+      sfxUnduh[nama] = fetch(sfxBase + "kembang-sfx-" + nama + "-116.mp3")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
         .catch(function () { sfxUnduh[nama] = null; return null; });
     }
