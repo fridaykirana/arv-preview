@@ -35,6 +35,7 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 
 - [Lirik Coding v2](https://arv.web.id/katalog/lirik-coding-v2): Rp5.500 (dari Rp55.000). Video lirik gaya coding VS Code versi kedua.
 - [Stickman 2,5D Story V2](https://arv.web.id/katalog/stickman-25d-story-v2): Rp14.600 (dari Rp84.000), limited 20. Video cerita stickman 2,5D versi kedua.
+- [Miniature Room](https://arv.web.id/katalog/miniature-room): Rp11.600 (dari Rp84.000), limited 20. Ruangan diorama mini 3D berinterior terbuka di atas meja, voiceover Bahasa Indonesia.
 - [Isometric Explainer](https://arv.web.id/katalog/isometric-explainer): Rp11.600 (dari Rp84.000), limited 20. Video explainer isometrik 2,5D.
 - [Masterkit Horor Siluet](https://arv.web.id/katalog/masterkit-horor-siluet): Rp38.600 (dari Rp124.000), limited 20. Kit video cerita horor siluet.
 - [Deep Dive Lirik](https://arv.web.id/katalog/deep-dive-lirik): Rp6.500 (dari Rp45.000). Video lirik bawah laut, menyelam makin dalam tiap baris.
@@ -70,3 +71,4 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 - [English catalog](https://arv.web.id/en/catalog/): all skills with global USD prices.
 - [English guides](https://arv.web.id/en/guides/): nine beginner guides — installing a skill in the Gemini Task menu, making an AI lyric video from your phone, choosing a lyric-video skill, and more.
 - [About](https://arv.web.id/en/about) · [Contact](https://arv.web.id/en/contact) · [Privacy](https://arv.web.id/en/privacy) · [Terms](https://arv.web.id/en/terms) · [Refunds](https://arv.web.id/en/refunds)
+- [Miniature Room (English)](https://arv.web.id/en/catalog/miniature-room/): $2, limited 20 buyers. Miniature 3D diorama room with an open interior on a desk, Indonesian voice-over; international checkout pays by crypto.

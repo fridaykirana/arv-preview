@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Upload Skill — ARV Supply</title>
+<meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://arv.web.id/admin-upload">
+<link rel="icon" href="/arv-preview/favicon.png" type="image/png">
+<style>
+:root{--navy:#0b2a4a;--cream:#f5e9c8;--paper:#fffdf4;--red:#c81f1e;--gold:#ffc81a;--ink:#14202e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--navy);color:var(--ink)}
+.hidden{display:none!important}.admin-wrap{max-width:640px;margin:0 auto;padding:18px 14px 48px}
+.admin-wrap>h2{color:var(--cream);margin:6px 0 14px}.admin-wrap>p a{color:var(--gold)}
+.card,.upload-form{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:16px;margin:14px 0;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+.upload-form{display:grid;gap:12px}.upload-form.hidden{display:none!important}
+.upload-form h3,.card h3{margin:0}.upload-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.upload-form input,.upload-form select,.upload-form textarea{font:inherit;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;width:100%}
+.check-row{display:flex!important;align-items:center;gap:8px}.check-row input{width:auto}
+.btn{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:12px;padding:12px 16px;background:var(--cream);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--gold)}.btn:active{transform:translate(3px,3px);box-shadow:none}
+.upload-tabs{display:flex;gap:10px;margin:14px 0 0}.upload-tab{flex:1;font:inherit;font-weight:800;padding:12px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer}
+.upload-tab.active{background:var(--red);color:#fff}.muted{color:#5a6572;font-size:14px}.small{font-size:13px}.center{text-align:center}
+#admin-content>p{color:var(--cream)}#admin-content>h3{color:var(--cream)}#admin-count{color:var(--cream)!important}
+.admin-row{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px}
+.admin-row img{max-width:96px;border-radius:8px}.admin-btn{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:7px 10px;background:var(--cream);cursor:pointer;margin:2px}
+.admin-btn.del.armed{background:var(--red);color:#fff}.status-chip{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-right:4px}
+.admin-edit-form{display:grid;gap:10px}.admin-edit-form label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.admin-edit-form input,.admin-edit-form select,.admin-edit-form textarea{font:inherit;padding:9px;border:2px solid var(--ink);border-radius:9px;width:100%}
+#upload-list .card{word-break:break-word}
+</style>
+<script src="/arv-preview/js/supabase.min.js"></script>
+</head><body>
+<!-- Halaman admin (?admin) — terpisah dari beranda: tanpa hero/katalog/tutorial -->
+<section id="admin-view" >
+  <div class="admin-wrap">
+    <p class="muted small"><a href="/arv-preview/">← Kembali ke beranda</a></p>
+    <h2>Admin — ARV Supply</h2>
+
+    <div id="admin-login" class="card hidden">
+      <h3>Masuk sebagai admin</h3>
+      <p class="muted">Hanya email yang diizinkan bisa masuk: sayfuddd@gmail.com &amp; fridaykirana@gmail.com.</p>
+      <button id="admin-login-btn" class="btn primary" type="button">Masuk dengan Google</button>
+    </div>
+
+    <div id="admin-rejected" class="card hidden">
+      <h3>Email tidak diizinkan</h3>
+      <p class="muted">Email <strong id="admin-rejected-email"></strong> tidak ada di daftar admin, jadi loginnya ditolak.</p>
+      <p class="muted small"><a href="/arv-preview/">← Kembali ke beranda</a></p>
+    </div>
+
+    <div id="admin-content" class="hidden">
+      <p class="muted small">Masuk sebagai <strong id="admin-email"></strong></p>
+      <div class="upload-tabs" role="tablist" aria-label="Jenis skill">
+        <button type="button" class="upload-tab active" data-mode="free">Skill Gratis</button>
+        <button type="button" class="upload-tab" data-mode="paid">Skill Berbayar</button>
+      </div>
+      <form id="upload-form" class="upload-form">
+        <h3>Upload skill gratis</h3>
+        <p class="muted small">Skill tersimpan di database toko sebagai GRATIS. Tampilan katalog diperbarui Friday sesudah upload.</p>
+        <label>File skill (.md / .zip) *
+          <input id="up-file" type="file" accept=".md,.zip">
+        </label>
+        <label>Gambar preview (GIF/JPG/PNG) — kirim dulu ke Friday buat dikompres
+          <input id="up-preview" type="file" accept="image/*">
+        </label>
+        <label>Nama skill *
+          <input id="up-title" type="text" maxlength="60" placeholder="cth: Lirik Coding">
+        </label>
+        <label>Deskripsi singkat (1 kalimat) *
+          <input id="up-desc" type="text" maxlength="140" placeholder="cth: Video lirik gaya VS Code 9:16 — typing sinkron vokal.">
+        </label>
+        <label>Kategori
+          <select id="up-cat">
+            <option value="Video Lirik">Video Lirik</option>
+            <option value="Mixed Media">Mixed Media</option>
+            <option value="__new__">＋ Kategori baru…</option>
+          </select>
+          <input id="up-cat-custom" type="text" maxlength="30" placeholder="Tulis kategori baru" class="hidden" style="margin-top:6px">
+        </label>
+        <label class="check-row"><input id="up-custom-foto" type="checkbox"> Bisa custom pakai foto sendiri</label>
+        <label>Kelebihan skill (opsional — satu poin satu baris)
+          <textarea id="up-points" rows="4" maxlength="600" placeholder="Video lirik gaya VS Code&#10;Typing sinkron vokal&#10;Hasil 9:16 Full HD"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Upload skill Gratis</button>
+        <p class="muted small">File skill disimpan privat — pengunjung mengunduh lewat link sementara dari situs (bukan tautan publik). Maksimal 100 MB per file. Preview di atas 3 MB akan diberi peringatan.</p>
+      </form>
+      <form id="upload-form-paid" class="upload-form hidden">
+        <h3>Upload skill berbayar</h3>
+        <p class="muted small">Skill tersimpan di database toko sebagai BERBAYAR, file privat hanya bisa diunduh setelah bayar. Tampilan katalog diperbarui Friday sesudah upload.</p>
+        <label>File skill (.md / .zip) *
+          <input id="up-file-paid" type="file" accept=".md,.zip">
+        </label>
+        <label>Gambar preview (GIF/JPG/PNG) — kirim dulu ke Friday buat dikompres
+          <input id="up-preview-paid" type="file" accept="image/*">
+        </label>
+        <label>Nama skill *
+          <input id="up-title-paid" type="text" maxlength="60" placeholder="cth: Lirik Coding">
+        </label>
+        <label>Deskripsi singkat (1 kalimat) *
+          <input id="up-desc-paid" type="text" maxlength="140" placeholder="cth: Video lirik gaya VS Code 9:16 — typing sinkron vokal.">
+        </label>
+        <label>Kategori
+          <select id="up-cat-paid">
+            <option value="Video Lirik">Video Lirik</option>
+            <option value="Mixed Media">Mixed Media</option>
+            <option value="__new__">＋ Kategori baru…</option>
+          </select>
+          <input id="up-cat-paid-custom" type="text" maxlength="30" placeholder="Tulis kategori baru" class="hidden" style="margin-top:6px">
+        </label>
+        <label class="check-row"><input id="up-custom-foto-paid" type="checkbox"> Bisa custom pakai foto sendiri</label>
+        <label>Harga tayang (Rp) *
+          <input id="up-price" type="number" step="500" placeholder="cth: 5000">
+        </label>
+        <label>Harga coret (Rp) — opsional, kosongkan kalau tidak ada diskon
+          <input id="up-strike" type="number" step="500" placeholder="cth: 25000">
+        </label>
+        <label>Kelebihan skill (opsional — satu poin satu baris)
+          <textarea id="up-points-paid" rows="4" maxlength="600" placeholder="Video lirik gaya VS Code&#10;Typing sinkron vokal&#10;Hasil 9:16 Full HD"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Upload skill Berbayar</button>
+        <p class="muted small">Harga minimal Rp1.000. Pembeli bayar via QRIS, file dikirim otomatis setelah bayar. Maksimal 100 MB per file. Preview di atas 3 MB akan diberi peringatan.</p>
+      </form>
+
+      <div id="upload-list"></div>
+
+      <form id="ticker-form" class="upload-form">
+        <h3>Tulisan berjalan (ticker)</h3>
+        <p class="muted small">Teks yang berjalan di pita atas beranda — 4 kolom, satu kolom per frasa. Tanda ✦ disisipkan otomatis di antara frasa. Kosongkan kolom kalau frasanya tidak dipakai. Tersimpan langsung, tanpa deploy.</p>
+        <label>Frasa 1
+          <input id="ticker-1" type="text" maxlength="40" placeholder="cth: MOTION GRAFIK">
+        </label>
+        <label>Frasa 2
+          <input id="ticker-2" type="text" maxlength="40" placeholder="cth: VIDEO LIRIK">
+        </label>
+        <label>Frasa 3
+          <input id="ticker-3" type="text" maxlength="40" placeholder="cth: INSTALL SKILL AI">
+        </label>
+        <label>Frasa 4
+          <input id="ticker-4" type="text" maxlength="40" placeholder="cth: TUTORIAL">
+        </label>
+        <p class="muted small">Pratinjau: <strong id="ticker-preview">—</strong></p>
+        <button class="btn primary" type="submit">💾 Simpan Tulisan Berjalan</button>
+        <button class="btn" type="button" id="ticker-reset">↩ Kembalikan ke bawaan</button>
+        <p id="ticker-status" class="muted small"></p>
+      </form>
+
+      <h3>Skill yang sudah tayang</h3>
+      <p id="admin-count" class="muted small"></p>
+      <div id="admin-list"></div>
+
+      <p class="muted small center">File tersimpan aman &amp; tautan tidak kedaluwarsa.</p>
+    </div>
+  </div>
+</section>
+
+<p class="center"><button id="auth-logout" class="btn hidden" type="button">Keluar</button></p>
+<script src="/arv-preview/admin-upload.js?v=1"></script>
+</body></html>

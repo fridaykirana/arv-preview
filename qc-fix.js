@@ -4,7 +4,7 @@
 (function () {
   var base = location.pathname.indexOf("/arv-preview/") === 0 ? "/arv-preview" : "";
   if (new URLSearchParams(location.search).has("admin")) {
-    location.replace("https://admin.arv.web.id/");
+    location.replace(base + "/admin-upload.html");
     return;
   }
   function bersihkan() {
@@ -156,4 +156,38 @@
     setInterval(cekFeed, 700);
     addEventListener("scroll", cekFeed, { passive: true });
   }
+})();
+
+/* Keyglow FREE FIRST 10: kartu katalog mengikuti sisa kuota resmi.
+   Detail sudah Rp0 + label sisa; kartu statis masih Rp7.000 (27 Des). */
+(function () {
+  function terapkan(sisa) {
+    if (!(sisa > 0)) return;
+    var en = location.pathname.indexOf("/en/") !== -1;
+    document.querySelectorAll("article.kecil-card").forEach(function (card) {
+      if (!card.querySelector('a[href*="keyglow-lirik-media"]')) return;
+      if (card.dataset.keyglowFree) return;
+      card.dataset.keyglowFree = "1";
+      card.querySelectorAll("*").forEach(function (el) {
+        if (el.children.length) return;
+        var t = el.textContent.trim();
+        if (t === "Beli — Rp7.000" || t === "Buy — $1.25" || t === "Pay with crypto") el.textContent = en ? "Get it free" : "Ambil Gratis";
+        else if (t === "-88%") el.textContent = "-100%";
+        else if (t === "Rp7.000" || t === "$1.25") el.textContent = en ? "FREE" : "GRATIS";
+      });
+      var badge = document.createElement("div");
+      badge.textContent = en ? ("FREE FIRST 10 · " + sisa + "/10 left") : ("GRATIS 10 PERTAMA · Sisa " + sisa + "/10");
+      badge.style.cssText = "background:#C81F1E;color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:8px;margin:6px 0;text-align:center";
+      var btn = card.querySelector("a.btn-beli, a.kecil-beli");
+      if (btn && btn.parentNode) btn.parentNode.insertBefore(badge, btn);
+    });
+  }
+  fetch("https://ekqkzxsamvstdxmxqrsf.supabase.co/functions/v1/free-quota-stock?product=keyglow-lirik-media")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var sisa = Number(d && d.remaining) || 0;
+      terapkan(sisa);
+      [800, 2000, 4000].forEach(function (ms) { setTimeout(function () { terapkan(sisa); }, ms); });
+    })
+    .catch(function () {});
 })();
