@@ -163,7 +163,17 @@ function bundleNote(){
   n.textContent='Indonesia-only bundle — crypto checkout is not available for Flash Sale bundles yet; in Indonesia it sells with QRIS.';
   btn.parentNode.insertBefore(n,btn.nextSibling);
 }
-function run(){ ensureBar(); walk(document.body); fixTitle(); enDetail(); bundleNote();
+function hideBundles(){
+  document.querySelectorAll('.flash-wrap').forEach(function(el){
+    var h=el.previousElementSibling;
+    if(h&&/Flash Sale/.test(h.textContent))h.remove();
+    el.remove();
+  });
+  document.querySelectorAll('a[href*="spesial-pagi"],a[href*="spesial-minggu"],a[href*="spesial-12-12"]').forEach(function(a){
+    var c=a.closest('.flash,.kartu,.card,li')||a; c.remove();
+  });
+}
+function run(){ hideBundles(); ensureBar(); walk(document.body); fixTitle(); enDetail(); bundleNote();
   var m=location.pathname.match(/en\/catalog\/([^/]+)/);
   if(m&&DESC[m[1]]){var d=document.querySelector('#dl-desc'); if(d&&d.textContent!==DESC[m[1]])d.textContent=DESC[m[1]];}
 }
