@@ -51,7 +51,9 @@ function trText(t){
      .replace(/cukup lagu/g,'only need a song').replace(/memakai lagu \+ foto/g,'use a song + photo')
      .replace(/memakai minimal 5 foto/g,'uses at least 5 photos').replace(/boleh campur, kirim bertahap maksimal 10 file per pesan/g,'mixing is fine, send in batches of up to 10 files per message')
      .replace(/Video lirik gaya VS Code/g,'VS Code-style lyric video').replace(/Typing sinkron vokal/g,'Typing synced to the vocals')
-     .replace(/Hasil 9:16 Full HD/g,'9:16 Full HD result');
+     .replace(/Hasil 9:16 Full HD/g,'9:16 Full HD result')
+     .replace(/(\d+) Des (\d{4})/g,'$1 Dec $2').replace(/(\d+) Jan (\d{4})/g,'$1 Jan $2')
+     .replace(/(\d),(\d) from (\d+) buyer reviews/g,'$1.$2 from $3 buyer reviews');
   // substring kamus panjang
   for(var k in DICT){ if(k.length>=12 && s.indexOf(k)>-1) s=s.split(k).join(DICT[k]); }
   for(var id in PRODUCTS){ if(s.indexOf(id)>-1) s=s.split(id).join(PRODUCTS[id]); }
