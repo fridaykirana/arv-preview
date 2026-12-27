@@ -117,7 +117,10 @@
   var sudahTampil = false;
   function checkoutTerbuka() {
     var sheet = document.getElementById("sd-sheet");
-    return !!(sheet && sheet.getAttribute("aria-hidden") === "false");
+    if (sheet && sheet.getAttribute("aria-hidden") === "false") return true;
+    /* Form checkout aktif: label tombol Beli berubah jadi Lanjutkan. */
+    var beli = document.getElementById("btn-beli");
+    return !!(beli && /lanjutkan|continue/i.test(beli.textContent || ""));
   }
 
   function tampil() {
@@ -132,9 +135,13 @@
     el.id = "arv-popup";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", T.judul);
-    var adaBeliBar = !!document.getElementById("beli-bar");
-    el.style.bottom = "calc(" + (adaBeliBar ? 168 : 98) +
-      "px + env(safe-area-inset-bottom,0px))";
+    /* Duduk tepat di atas bar Beli (tingginya diukur, bukan ditebak)
+       atau di atas tab bar bila tidak ada bar Beli. */
+    var beliBar = document.getElementById("beli-bar");
+    var rb = beliBar ? beliBar.getBoundingClientRect() : null;
+    var alas = (rb && rb.height > 0 && rb.top < window.innerHeight)
+      ? Math.round(window.innerHeight - rb.top) + 12 : 98;
+    el.style.bottom = "calc(" + alas + "px + env(safe-area-inset-bottom,0px))";
 
     var html = '<button type="button" class="arv-popup-x" aria-label="' + T.tutup + '">×</button>' +
       '<div class="arv-popup-judul">' + T.judul + "</div>" +
@@ -204,13 +211,15 @@
       }).catch(function () { satuSelesai(btnPasang); });
     });
 
-    /* Sheet checkout/QR terbuka: popup minggir, tidak menutupi. */
-    var sheet = document.getElementById("sd-sheet");
-    if (sheet && window.MutationObserver) {
+    /* Checkout/QR mulai: popup minggir, tidak menutupi. */
+    if (window.MutationObserver) {
       var pengamat = new MutationObserver(function () {
         if (checkoutTerbuka()) { el.remove(); pengamat.disconnect(); }
       });
-      pengamat.observe(sheet, { attributes: true, attributeFilter: ["aria-hidden"] });
+      var sheet = document.getElementById("sd-sheet");
+      if (sheet) pengamat.observe(sheet, { attributes: true, attributeFilter: ["aria-hidden"] });
+      var btnBeli = document.getElementById("btn-beli");
+      if (btnBeli) pengamat.observe(btnBeli, { childList: true, characterData: true, subtree: true });
     }
   }
 
