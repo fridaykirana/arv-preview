@@ -26,10 +26,10 @@
     ".reko-tombol .panah{transition:transform .25s;display:inline-block}" +
     ".reko-tombol[aria-expanded='true'] .panah{transform:rotate(180deg)}" +
     "#dl-points.reko-sembunyi{display:none!important}" +
-    ".reko{margin-top:26px}" +
+    ".reko{margin-top:26px;width:100%;max-width:calc(100vw - 36px);overflow:hidden}" +
     ".reko h2{font-size:20px!important;font-weight:900;letter-spacing:-.3px;margin:0;text-align:left!important;text-transform:none!important;line-height:1.2}" +
     ".reko h2 em{color:var(--tb-merah,#b51b32);font-style:normal}" +
-    ".reko-deret{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
+    ".reko-deret{display:flex;gap:12px;overflow-x:auto;max-width:100%;box-sizing:border-box;padding:14px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
     ".reko-deret::-webkit-scrollbar{display:none}" +
     ".reko-kartu{flex:0 0 148px;scroll-snap-align:start;border:2.5px solid var(--tb-teks,#f5f5f6);border-radius:16px;overflow:hidden;background:var(--tb-panel,#22335c);box-shadow:4px 4px 0 rgba(0,0,0,.4);text-decoration:none;color:var(--tb-teks,#f5f5f6);display:block}" +
     ".reko-kartu img{width:100%;aspect-ratio:3/3.4;object-fit:cover;display:block;background:#13233a}" +
@@ -39,7 +39,8 @@
     "html[data-tema='siang'] .reko-harga{color:#b97d00}" +
     ".reko-coret{color:var(--tb-redup,#a7b0c4);font-size:11px;text-decoration:line-through;font-weight:700;margin-left:5px}" +
     ".reko-tag{display:inline-block;margin-top:6px;background:rgba(127,127,127,.18);color:var(--tb-redup,#a7b0c4);font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:2.5px 8px;border-radius:99px}" +
-    ".reko-geser{color:var(--tb-redup,#a7b0c4);font-size:12px;font-weight:700}";
+    ".reko-geser{color:var(--tb-redup,#a7b0c4);font-size:12px;font-weight:700}" +
+    "#beli-bar{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}";
   document.head.appendChild(css);
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
