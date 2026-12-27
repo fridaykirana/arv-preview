@@ -169,6 +169,9 @@ function hideBundles(){
     if(h&&/Flash Sale/.test(h.textContent))h.remove();
     el.remove();
   });
+  document.querySelectorAll('.chip.flash').forEach(function(e){
+    var c=e.closest('.card,article')||e; c.remove();
+  });
   document.querySelectorAll('a[href*="spesial-pagi"],a[href*="spesial-minggu"],a[href*="spesial-12-12"]').forEach(function(a){
     var c=a.closest('.flash,.kartu,.card,li')||a; c.remove();
   });
