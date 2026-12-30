@@ -4,7 +4,7 @@
   "use strict";
   var PRODUK = {
     "akun-claude-muse": {
-      nama: "Akun Claude Muse 1B",
+      nama: "Akun Muse baru 1B token",
       harga: "Rp5.000 / akun",
       stok: "Stok 50",
       isi: [
