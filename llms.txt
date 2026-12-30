@@ -72,3 +72,6 @@ Cara membeli: pilih skill di katalog, ketuk Beli, bayar lewat QRIS; sesudah pemb
 - [English guides](https://arv.web.id/en/guides/): nine beginner guides — installing a skill in the Gemini Task menu, making an AI lyric video from your phone, choosing a lyric-video skill, and more.
 - [About](https://arv.web.id/en/about) · [Contact](https://arv.web.id/en/contact) · [Privacy](https://arv.web.id/en/privacy) · [Terms](https://arv.web.id/en/terms) · [Refunds](https://arv.web.id/en/refunds)
 - [Miniature Room (English)](https://arv.web.id/en/catalog/miniature-room/): $2, limited 20 buyers. Miniature 3D diorama room with an open interior on a desk, Indonesian voice-over; international checkout pays by crypto.
+
+- Cerita Mainan Balok: https://arv.web.id/katalog/cerita-mainan-balok/ — Rp14.600
+- Cerita Mainan Balok (EN): https://arv.web.id/en/catalog/cerita-mainan-balok/ — $2.5

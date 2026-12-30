@@ -1934,3 +1934,26 @@ html.tema-siang .urut-btn span{background:#f1efe8}
 html.tema-siang .cari{background:#fffef9!important}
 html.tema-siang .cari input{color:#0b1626!important;background:#fffef9!important;border-color:#fffef9!important}
 #katalog-cari .jumlah{color:#5a6472;margin:6px 2px 0}
+
+/* 30 Des 2026: kartu dashboard affiliator (#view-login/#view-dash)
+   bukan kartu slider beranda. Aturan global .card slider
+   (width:min(79vw,330px);margin-left:-setengah lebar;padding:0;
+   clip-path sudut potong) membuat form login geser kiri terpotong
+   di HP (x=-138px pada viewport 390px). Kembalikan kartu affiliator
+   ke blok normal selebar wadah; slider beranda tidak disentuh. */
+body.tb-tema #view-login .card,body.tb-tema #view-dash .card{
+ width:auto!important;max-width:none!important;
+ margin:12px 0!important;padding:16px!important;
+ transform:none!important;filter:none!important;opacity:1!important;
+ clip-path:none!important;border-radius:16px!important;
+ background:#13233a!important;border:1px solid #2a3d57!important;
+ box-shadow:none!important;position:relative;box-sizing:border-box}
+body.tb-tema #view-login .card::after,body.tb-tema #view-dash .card::after{
+ display:none!important;content:none!important}
+body.tb-tema #view-login .card label,body.tb-tema #view-dash .card label{
+ color:#f1efe8}
+html.tema-siang body.tb-tema #view-login .card,
+html.tema-siang body.tb-tema #view-dash .card{
+ background:#fffef9!important;border-color:#d8d2c2!important}
+html.tema-siang body.tb-tema #view-login .card label,
+html.tema-siang body.tb-tema #view-dash .card label{color:#14264a}
