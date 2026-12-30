@@ -1,0 +1,10 @@
+/* Countdown Tahun Baru 2027 — diskop ke wadah .cd2027 saja */
+.cd2027{position:relative;z-index:3;box-sizing:border-box;margin:14px 16px 4px;padding:16px 18px;border-radius:18px;background:#13233a;border:1px solid var(--tb-line,#2a3d57);border-left:6px solid var(--tb-merah,#b51b32);color:var(--tb-teks,#f1efe8);font-family:Archivo,system-ui,sans-serif;text-align:left}
+.cd2027[hidden]{display:none!important}
+.cd2027 .cd2027-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--tb-merah,#b51b32);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.cd2027 .cd2027-teks{margin:0;font-size:17px;font-weight:800;line-height:1.35}
+.cd2027 .cd2027-teks em{font-style:normal;color:var(--tb-merah,#b51b32)}
+html.tema-siang .cd2027{background:#fffdf6}
+html.tema-siang .cd2027 .cd2027-teks em{color:#b51b32}
+.cd2027 .cd2027-waktu{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--tb-redup,#b7bcc4)}
+.cd2027 .cd2027-angka{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--tb-teks,#f1efe8);letter-spacing:.04em}
