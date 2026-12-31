@@ -1,6 +1,6 @@
 /* ARV Supply live PWA — cache ringan, network-first untuk halaman
    supaya versi baru tidak tertahan cache lama. */
-var VERSION = "arv-live-pwa-v137-balok";
+var VERSION = "arv-live-pwa-v138-promo2027";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./arv-v1-horizontal.webp"];
 self.addEventListener("install", function (e) {
