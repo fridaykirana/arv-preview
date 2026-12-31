@@ -91,7 +91,7 @@
       "</div>" +
       '<div id="pa-bayar" hidden><div id="pa-qr"></div><div id="pa-status"></div></div>' +
       '<div id="pa-hasil"></div>' +
-      '<div id="pa-catatan">Bayar QRIS persis nominalnya. Produk terkirim otomatis di halaman ini sesudah pembayaran cocok.</div></div>';
+      '<div id="pa-catatan">Bayar QRIS persis nominalnya. Produk terkirim otomatis dari server sesudah pembayaran cocok, walau halaman ini ditutup. Buka lagi arv.web.id dalam 24 jam, produkmu tampil di sini.</div></div>';
     document.body.appendChild(latar);
     latar.querySelector("#pa-tutup").addEventListener("click", tutup);
     latar.addEventListener("click", function (e) { if (e.target === latar) tutup(); });
@@ -144,7 +144,7 @@
     fn("nuvio-checkout", {
       method: "POST",
       headers: { "Idempotency-Key": idem },
-      body: JSON.stringify({ product: id, buyer_name: nama, buyer_contact: kontak })
+      body: JSON.stringify({ product: id, buyer_name: nama, buyer_contact: kontak, target_code: target || undefined })
     }).then(function (o) {
       if (o.error === "out_of_stock") { tandaiHabis(latar); return; }
       if (!o.order_id || !o.qris_payload) {
@@ -184,7 +184,7 @@
     latar.querySelector("#pa-form").hidden = true;
     latar.querySelector("#pa-bayar").hidden = false;
     gambarQr(latar, order.qris_payload);
-    status(latar, "Bayar QRIS persis Rp" + Number(order.amount || 0).toLocaleString("id-ID") + " sebelum QR kedaluwarsa (15 menit). Halaman ini memeriksa pembayaran otomatis…");
+    status(latar, "Bayar QRIS persis Rp" + Number(order.amount || 0).toLocaleString("id-ID") + " sebelum QR kedaluwarsa (15 menit). Produk terkirim otomatis dari server sesudah pembayaran cocok, walau halaman ini ditutup…");
     poll(id, latar, order, 0);
   }
 
