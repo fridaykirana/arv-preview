@@ -1,7 +1,6 @@
 /* Vault Produk AI: kartu Akun Muse / Boost Token di tab Vault.
    Pembelian Produk AI yang sudah terkirim tampil 24 jam di perangkat
-   ini (seperti Peti paid), lengkap format akun mail | link mailbox
-   dan tombol salin, supaya pembeli yang lupa login bisa lihat lagi.
+   ini (seperti Peti paid), lengkap email akun dan tombol salin email, supaya pembeli yang lupa login bisa lihat lagi.
    Data hanya di localStorage browser pembeli; tidak ada akun yang
    dikirim ke mana pun dari file ini. */
 (function () {
@@ -79,7 +78,7 @@
   }
   function formatSalin(teks) {
     var email = emailAkun(teks);
-    return email ? email + " |tempmail.plus" : String(teks || "");
+    return email || String(teks || "");
   }
   function linkMailbox(teks) {
     var email = emailAkun(teks);
@@ -101,18 +100,18 @@
       " WIB &middot; kartu ini tampil sampai jam " + jam(tampilSampai) + " WIB besok.</p>" +
       '<div class="pa-vault-akun"></div>' +
       '<div class="pa-vault-aksi">' +
-      '<button type="button" class="pa-vault-salin">Salin format akun</button>' +
+      '<button type="button" class="pa-vault-salin">Salin email</button>' +
       (link ? '<a class="pa-vault-mailbox" target="_blank" rel="noopener">Buka mailbox</a>' : "") +
       "</div>" +
       (link ?
         '<ol class="pa-vault-cara">' +
-        "<li>Buka muse.ai, masukkan email akunmu, minta kode.</li>" +
-        "<li>Klik tombol Buka mailbox di atas, inbox emailmu langsung terbuka.</li>" +
+        "<li>Buka muse.ai, login pakai email di atas.</li>" +
+        "<li>Muse minta kode OTP, klik tombol Buka mailbox di atas, inbox emailmu langsung terbuka.</li>" +
         "<li>Email kode dari Muse masuk di situ, salin kodenya. Belum muncul? Tunggu sebentar lalu refresh.</li>" +
         "<li>Balik ke muse.ai, tempel kodenya.</li>" +
         "<li>Selesai login. Pakai VPN US supaya bisa buat video.</li>" +
         "</ol>" +
-        '<p class="pa-vault-aman">Simpan format ini baik-baik, jangan dibagikan ke orang lain.</p>'
+        '<p class="pa-vault-aman">Simpan email ini baik-baik, jangan dibagikan ke orang lain.</p>'
         : "");
     d.querySelector(".pa-vault-akun").textContent = format;
     var salin = d.querySelector(".pa-vault-salin");
