@@ -23,7 +23,10 @@
     ".pa-vault-aksi{display:flex;gap:8px;flex-wrap:wrap}",
     ".pa-vault-salin{flex:1 1 150px;border:0;border-radius:11px;padding:13px 10px;font-size:14.5px;font-weight:800;background:#c81f1e;color:#fff;cursor:pointer;font-family:inherit}",
     ".pa-vault-mailbox{flex:1 1 120px;border-radius:11px;padding:13px 10px;font-size:14.5px;font-weight:800;background:transparent;color:inherit;border:1.5px solid rgba(255,200,26,.8);cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;box-sizing:border-box}",
-    ".pa-vault-cara{font-size:12.5px;opacity:.85;line-height:1.6;margin:12px 0 0;padding-left:18px}",
+    ".pa-vault-expand{display:block;width:100%;margin:12px 0 0;border:0;background:transparent;color:inherit;font-family:inherit;font-size:13.5px;font-weight:800;text-align:left;padding:10px 2px;cursor:pointer}",
+    ".pa-vault-expand .pa-vault-panah{display:inline-block;transition:transform .25s ease}",
+    ".pa-vault-expand[aria-expanded='true'] .pa-vault-panah{transform:rotate(180deg)}",
+    ".pa-vault-cara{font-size:12.5px;opacity:.85;line-height:1.6;margin:4px 0 0;padding-left:18px}",
     ".pa-vault-cara li{margin:0 0 3px}",
     ".pa-vault-aman{font-size:12.5px;opacity:.78;line-height:1.55;margin:8px 0 0}"
   ].join("");
@@ -104,14 +107,16 @@
       (link ? '<a class="pa-vault-mailbox" target="_blank" rel="noopener">Buka mailbox</a>' : "") +
       "</div>" +
       (link ?
+        '<button type="button" class="pa-vault-expand" aria-expanded="false">Cara login <span class="pa-vault-panah">&#9662;</span></button>' +
+        '<div class="pa-vault-tutor" hidden>' +
         '<ol class="pa-vault-cara">' +
         "<li>Buka muse.ai, login pakai email di atas.</li>" +
-        "<li>Muse minta kode OTP, klik tombol Buka mailbox di atas, inbox emailmu langsung terbuka.</li>" +
-        "<li>Email kode dari Muse masuk di situ, salin kodenya. Belum muncul? Tunggu sebentar lalu refresh.</li>" +
-        "<li>Balik ke muse.ai, tempel kodenya.</li>" +
-        "<li>Selesai login. Pakai VPN US supaya bisa buat video.</li>" +
+        "<li>Muse minta kode OTP yang masuk ke mailbox. Klik Buka mailbox di atas, inbox emailmu langsung terbuka.</li>" +
+        "<li>Salin kode OTP-nya. Belum muncul? Tunggu sebentar lalu refresh.</li>" +
+        "<li>Balik ke muse.ai, tempel kodenya. Selesai login, pakai VPN US supaya bisa buat video.</li>" +
         "</ol>" +
-        '<p class="pa-vault-aman">Simpan email ini baik-baik, jangan dibagikan ke orang lain.</p>'
+        '<p class="pa-vault-aman">Simpan email ini baik-baik, jangan dibagikan ke orang lain.</p>' +
+        "</div>"
         : "");
     d.querySelector(".pa-vault-akun").textContent = format;
     var salin = d.querySelector(".pa-vault-salin");
@@ -127,7 +132,16 @@
         ta.remove();
       }
     });
-    if (link) d.querySelector(".pa-vault-mailbox").href = link;
+    if (link) {
+      d.querySelector(".pa-vault-mailbox").href = link;
+      var expand = d.querySelector(".pa-vault-expand");
+      var tutor = d.querySelector(".pa-vault-tutor");
+      expand.addEventListener("click", function () {
+        var terbuka = expand.getAttribute("aria-expanded") === "true";
+        expand.setAttribute("aria-expanded", terbuka ? "false" : "true");
+        tutor.hidden = terbuka;
+      });
+    }
     return d;
   }
 
