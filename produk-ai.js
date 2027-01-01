@@ -240,6 +240,11 @@
     });
     order.delivered = true;
     simpan(order);
+    /* Masuk Vault: kartu Produk AI tampil 24 jam di tab Vault dengan
+       format akun + tombol salin, buat pembeli yang lupa login. */
+    if (window.__paVaultSimpan) {
+      window.__paVaultSimpan({ order_id: order.order_id, product: id, delivery: teks, delivered_at: Date.now() });
+    }
   }
 
   document.addEventListener("click", function (e) {
@@ -256,7 +261,20 @@
   if (lama && lama.order_id && PRODUK[lama.product] && Date.now() - (lama.at || 0) < 864e5) {
     fn("check-order?order_id=" + encodeURIComponent(lama.order_id) + "&buyer_contact=" + encodeURIComponent(lama.contact || ""))
       .then(function (r) {
-        if (r.status === "paid" && !lama.delivered) buka(lama.product, lama);
+        if (r.status !== "paid") return;
+        if (!lama.delivered) return buka(lama.product, lama);
+        /* Sudah terkirim tapi belum tentu masuk Vault (pembelian lama):
+           ambil lagi kirimannya dari server (idempoten, tidak order
+           ulang) lalu simpan ke Vault tanpa membuka lembar. */
+        fn("nuvio-fulfill", {
+          method: "POST",
+          body: JSON.stringify({ order_id: lama.order_id, quantity: 1, target_code: lama.target_code || undefined })
+        }).then(function (f) {
+          var teks = typeof f.delivery === "string" ? f.delivery : (f.delivery ? JSON.stringify(f.delivery) : "");
+          if (teks && window.__paVaultSimpan) {
+            window.__paVaultSimpan({ order_id: lama.order_id, product: lama.product, delivery: teks, delivered_at: lama.at || Date.now() });
+          }
+        }).catch(function () {});
       })
       .catch(function () {});
   }
