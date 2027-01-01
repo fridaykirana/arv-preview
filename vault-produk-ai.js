@@ -24,7 +24,9 @@
     ".pa-vault-aksi{display:flex;gap:8px;flex-wrap:wrap}",
     ".pa-vault-salin{flex:1 1 150px;border:0;border-radius:11px;padding:13px 10px;font-size:14.5px;font-weight:800;background:#c81f1e;color:#fff;cursor:pointer;font-family:inherit}",
     ".pa-vault-mailbox{flex:1 1 120px;border-radius:11px;padding:13px 10px;font-size:14.5px;font-weight:800;background:transparent;color:inherit;border:1.5px solid rgba(255,200,26,.8);cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;box-sizing:border-box}",
-    ".pa-vault-cara{font-size:12.5px;opacity:.78;line-height:1.55;margin:10px 0 0}"
+    ".pa-vault-cara{font-size:12.5px;opacity:.85;line-height:1.6;margin:12px 0 0;padding-left:18px}",
+    ".pa-vault-cara li{margin:0 0 3px}",
+    ".pa-vault-aman{font-size:12.5px;opacity:.78;line-height:1.55;margin:8px 0 0}"
   ].join("");
   document.head.appendChild(gaya);
 
@@ -66,9 +68,22 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  function linkMailbox(teks) {
-    var m = /https?:\/\/[^\s|]+/.exec(teks || "");
+  /* Delivery asli formatnya: email |tempmail.plus
+     Situs tempmail.plus membaca alamat sesudah tanda tanya di URL
+     (terbukti dari index.js situs itu sendiri, readEmail), jadi
+     https://tempmail.plus/?email@domain langsung membuka inbox
+     alamat itu. @ harus tetap apa adanya, jangan di-encode. */
+  function emailAkun(teks) {
+    var m = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.exec(teks || "");
     return m ? m[0] : "";
+  }
+  function formatSalin(teks) {
+    var email = emailAkun(teks);
+    return email ? email + " |tempmail.plus" : String(teks || "");
+  }
+  function linkMailbox(teks) {
+    var email = emailAkun(teks);
+    return email ? "https://tempmail.plus/?" + email : "";
   }
 
   function kartu(e) {
@@ -76,6 +91,7 @@
     var garansiSampai = e.delivered_at + 36e5;
     var tampilSampai = e.delivered_at + SEHARI;
     var link = linkMailbox(e.delivery);
+    var format = formatSalin(e.delivery);
     var d = document.createElement("div");
     d.className = "pa-vault-kartu";
     d.innerHTML =
@@ -88,16 +104,25 @@
       '<button type="button" class="pa-vault-salin">Salin format akun</button>' +
       (link ? '<a class="pa-vault-mailbox" target="_blank" rel="noopener">Buka mailbox</a>' : "") +
       "</div>" +
-      '<p class="pa-vault-cara">Login: buka muse.ai, masukkan email di atas, ambil kode OTP dari link mailbox. Simpan format ini baik-baik, jangan dibagikan ke orang lain.</p>';
-    d.querySelector(".pa-vault-akun").textContent = e.delivery;
+      (link ?
+        '<ol class="pa-vault-cara">' +
+        "<li>Buka muse.ai, masukkan email akunmu, minta kode.</li>" +
+        "<li>Klik tombol Buka mailbox di atas, inbox emailmu langsung terbuka.</li>" +
+        "<li>Email kode dari Muse masuk di situ, salin kodenya. Belum muncul? Tunggu sebentar lalu refresh.</li>" +
+        "<li>Balik ke muse.ai, tempel kodenya.</li>" +
+        "<li>Selesai login. Pakai VPN US supaya bisa buat video.</li>" +
+        "</ol>" +
+        '<p class="pa-vault-aman">Simpan format ini baik-baik, jangan dibagikan ke orang lain.</p>'
+        : "");
+    d.querySelector(".pa-vault-akun").textContent = format;
     var salin = d.querySelector(".pa-vault-salin");
     salin.addEventListener("click", function () {
       function beres() { salin.textContent = "Tersalin ✓"; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(e.delivery).then(beres, function () { salin.textContent = "Salin manual ya"; });
+        navigator.clipboard.writeText(format).then(beres, function () { salin.textContent = "Salin manual ya"; });
       } else {
         var ta = document.createElement("textarea");
-        ta.value = e.delivery; document.body.appendChild(ta);
+        ta.value = format; document.body.appendChild(ta);
         ta.select();
         try { document.execCommand("copy"); beres(); } catch (err) { salin.textContent = "Salin manual ya"; }
         ta.remove();
