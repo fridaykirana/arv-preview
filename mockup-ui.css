@@ -1,0 +1,13 @@
+/* Preview teknik UI ringan: odometer harga, glow kartu, easing lembut */
+:root{--mk-ease:cubic-bezier(.22,1,.36,1)}
+button,a,[class*="card"],[class*="btn"]{transition:transform .35s var(--mk-ease),box-shadow .35s var(--mk-ease)!important}
+button:active,a:active{transform:scale(.96)!important;transition-duration:.12s}
+.mk-glow{position:relative;overflow:hidden}
+.mk-glow::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--mk-ease);background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,210,90,.28),transparent 65%)}
+.mk-glow.mk-on::after{opacity:1}
+.mk-odo{display:inline-flex;margin-left:.06em;letter-spacing:0;overflow:hidden;vertical-align:baseline;font-variant-numeric:tabular-nums}
+.mk-odo .d{display:inline-block;height:1em;line-height:1em;overflow:hidden}
+.mk-odo .d i{display:block;font-style:normal;transition:transform .9s var(--mk-ease)}
+.mk-odo .d i span{display:block;height:1em;line-height:1em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+s .mk-odo .d i span,del .mk-odo .d i span{text-decoration:line-through}

@@ -8,3 +8,6 @@ html.tema-siang .cd2027{background:#fffdf6}
 html.tema-siang .cd2027 .cd2027-teks em{color:#b51b32}
 .cd2027 .cd2027-waktu{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--tb-redup,#b7bcc4)}
 .cd2027 .cd2027-angka{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--tb-teks,#f1efe8);letter-spacing:.04em}
+/* Promo 2027: kartu Flash disembunyikan via hidden, tapi .flash-wrap
+   display:flex menimpa hidden. Aturan ini memastikan benar-benar hilang. */
+.flash-wrap[hidden],.judul-katalog[hidden],#bundle-card[hidden],#bundle-pagi-card[hidden],#bundle-detail-extra[hidden]{display:none!important}
