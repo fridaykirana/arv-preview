@@ -131,6 +131,23 @@
     return d;
   }
 
+
+  /* Demo preview saja: ?demo-vault=1 mengisi kartu contoh berisi
+     email tes bos sendiri supaya bisa dicoba di HP. File ini hanya
+     ada di preview, tidak dipasang ke live. */
+  try {
+    if (/[?&]demo-vault=1(&|$)/.test(location.search)) {
+      var sisa = baca().filter(function (e) { return e.order_id !== "demo-tes-bos"; });
+      sisa.unshift({ order_id: "demo-tes-bos", product: "akun-claude-muse",
+        delivery: "atmb11x5j7@any.pink |tempmail.plus", delivered_at: Date.now() - 6 * 60000 });
+      tulis(sisa);
+      setTimeout(function () {
+        var t = document.querySelector("[data-tab='peti']");
+        if (t) t.click(); gambar();
+      }, 900);
+    }
+  } catch (e) {}
+
   var menggambar = false;
   function gambar() {
     var wadah = document.getElementById("peti-layar-isi");
